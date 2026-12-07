@@ -4,9 +4,15 @@ import { BOOKING } from '../config';
 import { ui, NB, type Lang } from '../i18n';
 import { courses } from '../data/offer';
 import { trainingPaths } from '../data/training';
+import PhotoStrip from './PhotoStrip.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const v = t.v2;
+const ph = v.photos;
+const coursePhotos = [
+  { src: 'pizarra', alt: ph.pizarra.alt, caption: ph.pizarra.c, w: 1600, h: 1067 },
+  { src: 'aula-selfie-1', alt: ph.aula1.alt, caption: ph.aula1.c, w: 1000, h: 1250 },
+];
 ---
 <Base lang={lang} title={`${v.courseTitle} · Ricardo Dulanto`} description={v.courseLead} altHref={lang === 'es' ? '/en/courses/' : '/cursos/'}>
   <header class="wrap page-head">
@@ -17,6 +23,7 @@ const v = t.v2;
       {courses[lang].map((c, i) => <a href={`#${c.id}`}><span class="mono">{String(i + 1).padStart(2, '0')}</span>{c.title}</a>)}
       <a href="#a-medida"><span class="mono">+</span>{v.courseCustom}</a>
     </nav>
+    <div class="c-photos"><PhotoStrip photos={coursePhotos} layout="pair" /></div>
   </header>
   <section class="tsims" aria-labelledby="tsims-t">
     <div class="wrap">
@@ -111,6 +118,7 @@ const v = t.v2;
     .tsims-grid { grid-template-columns: 1fr; }
   }
 
+  .c-photos { margin-top: 40px; }
   .toc { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
   .toc a { display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: baseline; padding: 12px 0; min-height: 44px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; }
   .toc a .mono { color: var(--accent); }
