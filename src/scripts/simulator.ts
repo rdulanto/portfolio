@@ -3,17 +3,17 @@
 
 type Any = Record<string, any>;
 
-const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+export const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const pick = (v: any, r: string) => (v && typeof v === 'object' && !Array.isArray(v) ? v[r] : v);
-const pad = (n: number) => String(n).padStart(2, '0');
-const track = (name: string, params: Any = {}) => {
+export const pad = (n: number) => String(n).padStart(2, '0');
+export const track = (name: string, params: Any = {}) => {
   const w = window as any;
   if (typeof w.gtag === 'function') w.gtag('event', name, params);
 };
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Cambia el contenido del escenario con un fundido corto y lleva el foco al título nuevo. */
-function swap(stage: HTMLElement, html: string, focus = true) {
+export function swap(stage: HTMLElement, html: string, focus = true) {
   const apply = () => {
     stage.innerHTML = html;
     stage.classList.remove('out');
@@ -28,14 +28,14 @@ function swap(stage: HTMLElement, html: string, focus = true) {
   setTimeout(apply, 140);
 }
 
-function progress(i: number, n: number, label: string) {
+export function progress(i: number, n: number, label: string) {
   return `<div class="sim-progress" role="group" aria-label="${esc(label)}">
     <span class="mono">${pad(i)} / ${pad(n)}</span>
     <span class="bar" aria-hidden="true"><span style="transform:scaleX(${(i / n).toFixed(3)})"></span></span>
   </div>`;
 }
 
-function ladder(levels: { t: string }[], current: number, label: string) {
+export function ladder(levels: { t: string }[], current: number, label: string) {
   return `<ol class="ladder" aria-label="${esc(label)}">${levels
     .map((l, i) => `<li class="${i === current ? 'on' : i < current ? 'past' : ''}"${i === current ? ' aria-current="step"' : ''}><span class="mono">${pad(i + 1)}</span>${esc(l.t)}</li>`)
     .join('')}</ol>`;
@@ -56,11 +56,18 @@ const ICONS: Record<string, string> = {
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   chart: '<path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/>',
   clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  spark: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  rules: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
 };
-const icon = (id: string) => `<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id] ?? ''}</svg>`;
+export const icon = (id: string) => `<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id] ?? ''}</svg>`;
 
-function stepsList(steps: { t: string; d: string }[]) {
+export function stepsList(steps: { t: string; d: string }[]) {
   return `<ol class="work-steps">${steps.map((s, k) => `<li><span class="mono">${pad(k + 1)}</span><div><strong>${esc(s.t)}</strong><p>${esc(s.d)}</p></div></li>`).join('')}</ol>`;
 }
 
@@ -239,7 +246,7 @@ export function initSme(root: HTMLElement) {
 /* Madurez en datos e IA                                               */
 /* ------------------------------------------------------------------ */
 
-function radar(dims: Any[], scores: number[], label: string) {
+export function radar(dims: Any[], scores: number[], label: string) {
   const W = 320, C = W / 2, R = 125, n = dims.length;
   const pt = (i: number, v: number) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / n, r = (R * v) / 5;

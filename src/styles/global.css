@@ -112,5 +112,15 @@ section.alt { background: var(--sand); }
   *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; animation: none !important; }
 }
 
+/* Ilustraciones a plumón (PNG/WebP transparentes). En oscuro se invierten conservando el amarillo. */
+.ilus, .draw { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ilus, .draw) { filter: invert(1) hue-rotate(180deg) brightness(.92); } }
+:root[data-theme="dark"] :is(.ilus, .draw) { filter: invert(1) hue-rotate(180deg) brightness(.92); }
+/* Efecto de dibujo: barrido suave de izquierda a derecha, solo si hay JS y movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .draw { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.65, 0, .35, 1); }
+  .js .draw.drawn { clip-path: inset(0 0 0 0); }
+}
+
 /* Texto solo para lectores de pantalla. */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

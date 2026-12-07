@@ -89,6 +89,15 @@ export const ui = {
     consent: { text: 'Uso Google Analytics para saber qué contenido es útil. ¿Aceptas cookies de analítica?', yes: 'Aceptar', no: 'Rechazar' },
     cats: { guia: 'Guía práctica', investigacion: 'Investigación' },
     v2: {
+      trainSims: {
+        k: 'Antes de elegir un curso', t: '¿No sabes por dónde empezar?', d: 'Tres simuladores rápidos para saber qué necesita tu equipo. Te dan un resultado al instante y, si quieres, lo revisamos juntos en 20 minutos.',
+        items: [
+          { id: 'finder', icon: '01', k: '2 min · 6 preguntas', t: '¿Qué curso necesita tu equipo?', d: 'Una ruta de 3 cursos según quiénes son, con qué trabajan y qué quieren lograr.', cta: 'Armar mi ruta' },
+          { id: 'readiness', icon: '02', k: '2 min · 9 afirmaciones', t: '¿Tu equipo está listo para usar IA?', d: 'Habilidades, reglas y liderazgo: tu nivel y un plan de formación en 3 etapas.', cta: 'Evaluar a mi equipo' },
+          { id: 'gap', icon: '03', k: 'En vivo · mapa de calor', t: '¿Dónde están las brechas de tu equipo?', d: 'Marca el nivel de cada rol en 6 habilidades y mira qué cursos cierran más brechas.', cta: 'Ver mis brechas' },
+        ],
+        talk: '¿Prefieres ir directo?', talkLink: 'Agenda 20 minutos conmigo',
+      },
       sims: {
         k: 'Diagnóstico gratuito', t: 'Mide dónde estás antes de invertir', d: 'Dos simuladores interactivos que te dan un resultado al instante. No piden datos de contacto ni guardan tus respuestas.',
         items: [
@@ -233,6 +242,15 @@ export const ui = {
     consent: { text: 'I use Google Analytics to learn which content is useful. Accept analytics cookies?', yes: 'Accept', no: 'Decline' },
     cats: { guia: 'Practical guide', investigacion: 'Research' },
     v2: {
+      trainSims: {
+        k: 'Before choosing a course', t: 'Not sure where to start?', d: 'Three quick simulators to find out what your team needs. You get a result right away and, if you like, we review it together in 20 minutes.',
+        items: [
+          { id: 'finder', icon: '01', k: '2 min · 6 questions', t: 'Which course does your team need?', d: 'A 3-course path based on who they are, what they work with and what they want to achieve.', cta: 'Build my path' },
+          { id: 'readiness', icon: '02', k: '2 min · 9 statements', t: 'Is your team ready to use AI?', d: 'Skills, rules and leadership: your level and a 3-stage training plan.', cta: 'Assess my team' },
+          { id: 'gap', icon: '03', k: 'Live · heatmap', t: 'Where are your team’s skill gaps?', d: 'Mark each role’s level in 6 skills and see which courses close the most gaps.', cta: 'See my gaps' },
+        ],
+        talk: 'Rather go straight to it?', talkLink: 'Book 20 minutes with me',
+      },
       sims: {
         k: 'Free assessment', t: 'Measure where you stand before you invest', d: 'An interactive self-assessment with an instant result. It asks for no contact details and does not store your answers.',
         items: [
