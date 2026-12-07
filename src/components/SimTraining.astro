@@ -1,0 +1,168 @@
+---
+// Página de cada simulador de capacitación (ES y EN). `kind` elige cuál.
+import Base from '../layouts/Base.astro';
+import '../styles/sim.css';
+import { BOOKING } from '../config';
+import { type Lang } from '../i18n';
+import { courses, services, paths } from '../data/offer';
+import { finder, readiness, gapSkills, gapRoles, gapLevels, trainingPaths } from '../data/training';
+
+interface Props { lang: Lang; kind: 'finder' | 'readiness' | 'gap' }
+const { lang, kind } = Astro.props;
+const es = lang === 'es';
+const other: Lang = es ? 'en' : 'es';
+
+const common = es ? {
+  back: 'Atrás', next: 'Siguiente', seeResult: 'Ver mi resultado', restart: 'Volver a empezar', print: 'Guardar en PDF',
+  progress: 'Avance', step: 'Paso', ctaKicker: 'Siguiente paso', cta: 'Agendar 20 minutos conmigo',
+  talk: '¿Prefieres conversarlo directamente?', talkLink: 'Agenda 20 minutos', seeCourse: 'Ver el curso',
+} : {
+  back: 'Back', next: 'Next', seeResult: 'See my result', restart: 'Start over', print: 'Save as PDF',
+  progress: 'Progress', step: 'Step', ctaKicker: 'Next step', cta: 'Book 20 minutes with me',
+  talk: 'Would you rather talk it through?', talkLink: 'Book 20 minutes', seeCourse: 'See the course',
+};
+
+const page = {
+  finder: es ? {
+    eyebrow: 'Capacitación · 2 minutos', h1: '¿Qué curso necesita tu equipo?',
+    lead: 'Responde 6 preguntas y te armo una ruta de cursos según quiénes son, con qué trabajan y qué quieren lograr.',
+    facts: ['6 preguntas', 'Ruta de 3 cursos', 'No guardamos tus respuestas'],
+    ui: {
+      introTitle: '6 preguntas para armar la ruta de tu equipo', introLead: 'Piensa en el grupo que quieres capacitar y responde por cómo trabaja hoy. Al final ves el curso por dónde empezar, la ruta completa y el formato que te recomiendo.',
+      start: 'Armar mi ruta', sampleTitle: 'Así se ve tu resultado', sampleNote: 'Ejemplo para un equipo de analistas. Tu ruta sale de tus respuestas.',
+      resultEyebrow: 'La ruta de tu equipo', mainIs: 'Empezaría por', statCourses: 'cursos en la ruta', statHours: 'horas en total',
+      statModules: 'módulos prácticos', routeTitle: 'Tu ruta recomendada', formatTitle: 'Formato que te propongo',
+      disclaimer: 'Recomendación orientativa a partir de tus respuestas. El temario final lo ajustamos juntos a tu equipo y a sus datos.',
+      ctaTitle: 'Armemos la capacitación de tu equipo',
+    },
+  } : {
+    eyebrow: 'Training · 2 minutes', h1: 'Which course does your team need?',
+    lead: 'Answer 6 questions and I’ll put together a course path based on who they are, what they work with and what they want to achieve.',
+    facts: ['6 questions', 'A 3-course path', 'Your answers are not stored'],
+    ui: {
+      introTitle: '6 questions to build your team’s path', introLead: 'Think of the group you want to train and answer for how they work today. At the end you see the course to start with, the full path and the format I recommend.',
+      start: 'Build my path', sampleTitle: 'What your result looks like', sampleNote: 'Example for a team of analysts. Your path comes from your answers.',
+      resultEyebrow: 'Your team’s path', mainIs: 'I would start with', statCourses: 'courses in the path', statHours: 'hours in total',
+      statModules: 'hands-on modules', routeTitle: 'Your recommended path', formatTitle: 'The format I suggest',
+      disclaimer: 'An indicative recommendation based on your answers. We adjust the final syllabus together to your team and its data.',
+      ctaTitle: 'Let’s plan your team’s training',
+    },
+  },
+  readiness: es ? {
+    eyebrow: 'Capacitación · 2 minutos', h1: '¿Tu equipo está listo para usar IA?',
+    lead: 'Nueve afirmaciones sobre habilidades, reglas y liderazgo. Ves el nivel de tu equipo y un plan de formación en 3 etapas.',
+    facts: ['9 afirmaciones', 'Plan en 3 etapas', 'No guardamos tus respuestas'],
+    ui: {
+      introTitle: '9 afirmaciones, 3 dimensiones, unos 2 minutos', introLead: 'Califica de 1 a 5 qué tan cierta es cada afirmación hoy en tu equipo. Responde por lo que pasa, no por lo que está planeado.',
+      start: 'Evaluar a mi equipo', sampleTitle: 'Así se ve tu resultado', sampleNote: 'Ejemplo con datos ficticios. Al final recibes tu mapa, tu nivel y por dónde empezar.',
+      radarLabel: 'Gráfico de radar con el puntaje de cada dimensión', howTrue: '¿Qué tan cierto es hoy en tu equipo?',
+      resultEyebrow: 'Tu resultado', levelIs: 'Tu equipo está:', ladder: 'Niveles de preparación',
+      firstTitle: 'Por dónde empezaría', planTitle: 'Plan de formación en 3 etapas',
+      disclaimer: 'Autoevaluación orientativa, no una certificación. El plan final se ajusta a las tareas reales de tu equipo.',
+      ctaTitle: 'Armemos el plan de tu equipo', ctaLead: 'En 20 minutos revisamos tu resultado y te digo qué haría primero, con qué grupo y en cuánto tiempo.',
+      consultNote: '¿Además de capacitar, quieres un piloto con tus datos?', consultLink: 'Mira la consultoría de IA generativa',
+    },
+  } : {
+    eyebrow: 'Training · 2 minutes', h1: 'Is your team ready to use AI?',
+    lead: 'Nine statements on skills, rules and leadership. You see your team’s level and a 3-stage training plan.',
+    facts: ['9 statements', '3-stage plan', 'Your answers are not stored'],
+    ui: {
+      introTitle: '9 statements, 3 dimensions, about 2 minutes', introLead: 'Rate from 1 to 5 how true each statement is in your team today. Answer for what happens, not for what is planned.',
+      start: 'Assess my team', sampleTitle: 'What your result looks like', sampleNote: 'Example with made-up data. At the end you get your map, your level and where to start.',
+      radarLabel: 'Radar chart with the score of each dimension', howTrue: 'How true is this in your team today?',
+      resultEyebrow: 'Your result', levelIs: 'Your team is:', ladder: 'Readiness levels',
+      firstTitle: 'Where I would start', planTitle: '3-stage training plan',
+      disclaimer: 'An indicative self-assessment, not a certification. The final plan is adjusted to your team’s real tasks.',
+      ctaTitle: 'Let’s plan your team’s training', ctaLead: 'In 20 minutes we review your result and I tell you what I would do first, with which group and how long it takes.',
+      consultNote: 'Beyond training, want a pilot on your own data?', consultLink: 'See the generative AI service',
+    },
+  },
+  gap: es ? {
+    eyebrow: 'Capacitación · en vivo', h1: '¿Dónde están las brechas de tu equipo?',
+    lead: 'Elige los roles de tu equipo y marca su nivel actual en 6 habilidades. El mapa de calor y los cursos se actualizan mientras respondes.',
+    facts: ['5 roles', '6 habilidades', 'No guardamos tus respuestas'],
+    ui: {
+      rolesTitle: '1. ¿Qué roles hay en tu equipo?', levelsTitle: '2. ¿En qué nivel están hoy?', resultTitle: '3. Tus brechas',
+      pickRole: 'Elige al menos un rol para empezar.', need: 'Esperado', now: 'Hoy',
+      statGaps: 'brechas', statPct: 'del mapa con brecha', statCourses: 'cursos para cerrarlas',
+      heatCaption: 'Mapa de calor de brechas por rol y habilidad', legendOk: 'al nivel esperado', legendGap: 'niveles por debajo',
+      coursesTitle: 'Los cursos que más brechas cierran', closes: 'Cierra {n} niveles de brecha en: {roles}.',
+      noGap: 'Tu equipo ya está al nivel esperado en todo lo que marcaste.',
+      ctaTitle: 'Cerremos estas brechas juntos', ctaTitleOk: 'Llevemos a tu equipo al siguiente nivel',
+      ctaLead: 'En 20 minutos revisamos tu mapa y te propongo qué curso dictar primero y a qué grupo.',
+      expected: 'El nivel esperado de cada rol es una referencia mía, basada en equipos de datos con los que he trabajado.',
+    },
+  } : {
+    eyebrow: 'Training · live', h1: 'Where are your team’s skill gaps?',
+    lead: 'Pick the roles in your team and mark their current level in 6 skills. The heatmap and the courses update as you answer.',
+    facts: ['5 roles', '6 skills', 'Your answers are not stored'],
+    ui: {
+      rolesTitle: '1. Which roles are on your team?', levelsTitle: '2. What level are they at today?', resultTitle: '3. Your gaps',
+      pickRole: 'Pick at least one role to start.', need: 'Expected', now: 'Today',
+      statGaps: 'gaps', statPct: 'of the map with a gap', statCourses: 'courses to close them',
+      heatCaption: 'Heatmap of gaps by role and skill', legendOk: 'at the expected level', legendGap: 'levels below',
+      coursesTitle: 'The courses that close the most gaps', closes: 'Closes {n} gap levels for: {roles}.',
+      noGap: 'Your team is already at the expected level in everything you marked.',
+      ctaTitle: 'Let’s close these gaps together', ctaTitleOk: 'Let’s take your team to the next level',
+      ctaLead: 'In 20 minutes we review your map and I suggest which course to run first and for which group.',
+      expected: 'The expected level for each role is my own reference, based on data teams I have worked with.',
+    },
+  },
+}[kind];
+
+const courseList = courses[lang].map((c) => ({ id: c.id, title: c.title, hours: c.hours, format: c.format, outcome: c.outcome, modules: c.modules.length }));
+const base = { ui: { ...common, ...page.ui }, booking: BOOKING, lang, courses: courseList, coursesHref: paths.courses(lang) };
+const genai = services[lang].find((s) => s.id === 'genai')!;
+const payload = kind === 'finder' ? { ...base, data: finder[lang] }
+  : kind === 'readiness' ? { ...base, data: readiness[lang], consultHref: paths.service(lang, genai.slug) }
+  : { ...base, skills: gapSkills.map((s) => ({ id: s.id, course: s.course, t: s[lang] })), roles: gapRoles.map((r) => ({ id: r.id, t: r[lang], need: r.need })), levels: gapLevels[lang] };
+const title = `${page.h1} · Ricardo Dulanto`;
+---
+<Base lang={lang} title={title} description={page.lead} altHref={trainingPaths[kind](other)}>
+  <header class="wrap page-head t-head">
+    <div>
+      <p class="eyebrow">{page.eyebrow}</p>
+      <h1>{page.h1}</h1>
+      <p class="lead">{page.lead}</p>
+      <ul class="facts mono">{page.facts.map((f) => <li>{f}</li>)}</ul>
+    </div>
+    <img class="t-ilus draw" src="/img/ilus/simuladores.webp" alt="" width="1200" height="797" loading="eager" decoding="async" />
+  </header>
+  <div class="wrap sim-wrap">
+    {kind === 'gap' ? (
+      <section class="sim gap" id="simulador" aria-label={page.h1} data-sim="gap">
+        <script type="application/json" set:html={JSON.stringify(payload)} />
+        <h2 class="gap-h">{page.ui.rolesTitle}</h2>
+        <div class="role-chips">
+          {gapRoles.map((r) => <label class="chip"><input type="checkbox" value={r.id} /><span>{r[lang]}</span></label>)}
+        </div>
+        <h2 class="gap-h">{page.ui.levelsTitle}</h2>
+        <div class="gap-matrix" aria-live="off"></div>
+        <h2 class="gap-h">{page.ui.resultTitle}</h2>
+        <div class="gap-result" aria-live="polite"></div>
+        <p class="fine">{page.ui.expected}</p>
+        <noscript><p>{es ? 'Activa JavaScript para usar el simulador.' : 'Enable JavaScript to use the simulator.'}</p></noscript>
+      </section>
+    ) : (
+      <section class="sim" id="simulador" aria-label={page.h1} data-sim={kind}>
+        <script type="application/json" set:html={JSON.stringify(payload)} />
+        <div class="sim-stage" aria-live="polite"></div>
+        <noscript><p>{es ? 'Activa JavaScript para usar el simulador, o ' : 'Enable JavaScript to use the simulator, or '}<a href={BOOKING}>{common.talkLink}</a>.</p></noscript>
+      </section>
+    )}
+  </div>
+</Base>
+<script>
+  import { initFinder, initReadiness, initGap } from '../scripts/training';
+  document.querySelectorAll<HTMLElement>('[data-sim="finder"]').forEach(initFinder);
+  document.querySelectorAll<HTMLElement>('[data-sim="readiness"]').forEach(initReadiness);
+  document.querySelectorAll<HTMLElement>('[data-sim="gap"]').forEach(initGap);
+</script>
+<style>
+  .facts { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .facts li::before { content: '✓ '; color: var(--accent); }
+  .page-head { border-bottom: 0; padding-bottom: 0; }
+  .t-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; }
+  .t-ilus { width: 100%; height: auto; max-width: 460px; justify-self: end; }
+  @media (max-width: 900px) { .t-head { grid-template-columns: 1fr; } .t-ilus { max-width: 360px; justify-self: start; } }
+</style>

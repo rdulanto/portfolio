@@ -89,11 +89,39 @@ export const ui = {
     consent: { text: 'Uso Google Analytics para saber qué contenido es útil. ¿Aceptas cookies de analítica?', yes: 'Aceptar', no: 'Rechazar' },
     cats: { guia: 'Guía práctica', investigacion: 'Investigación' },
     v2: {
+      mural: {
+        k: 'Cómo trabajo', t: 'De datos sueltos a decisiones que sí se usan.',
+        d: 'Casi todos los proyectos que he liderado siguen el mismo camino. Primero ordeno las fuentes, después pongo reglas y dueños, y recién ahí construyo el tablero, el modelo o el asistente.',
+        alt: 'Dibujo a plumón: bases de datos, hojas de cálculo y documentos pasan por un catálogo, un control de calidad y un dueño, y terminan en un tablero, un modelo y un asistente.',
+        steps: [
+          { t: 'Ordenar las fuentes', d: 'Qué datos hay, dónde viven y cuáles importan para la decisión.' },
+          { t: 'Gobernar', d: 'Catálogo, reglas de calidad y un dueño de negocio para cada dato crítico.' },
+          { t: 'Construir lo que se usa', d: 'Tableros, modelos en producción o asistentes con IA, medidos contra el negocio.' },
+        ],
+        cta: 'Cuéntame tu caso en 20 minutos',
+      },
+      trainSims: {
+        k: 'Antes de elegir un curso', t: '¿No sabes por dónde empezar?', d: 'Tres simuladores rápidos para saber qué necesita tu equipo. Te dan un resultado al instante y, si quieres, lo revisamos juntos en 20 minutos.',
+        items: [
+          { id: 'finder', icon: '01', k: '2 min · 6 preguntas', t: '¿Qué curso necesita tu equipo?', d: 'Una ruta de 3 cursos según quiénes son, con qué trabajan y qué quieren lograr.', cta: 'Armar mi ruta' },
+          { id: 'readiness', icon: '02', k: '2 min · 9 afirmaciones', t: '¿Tu equipo está listo para usar IA?', d: 'Habilidades, reglas y liderazgo: tu nivel y un plan de formación en 3 etapas.', cta: 'Evaluar a mi equipo' },
+          { id: 'gap', icon: '03', k: 'En vivo · mapa de calor', t: '¿Dónde están las brechas de tu equipo?', d: 'Marca el nivel de cada rol en 6 habilidades y mira qué cursos cierran más brechas.', cta: 'Ver mis brechas' },
+        ],
+        talk: '¿Prefieres ir directo?', talkLink: 'Agenda 20 minutos conmigo',
+      },
+      photos: {
+        k: 'Fuera de la pantalla', t: 'Donde hago el trabajo', d: 'Clases, laboratorio y código. Fotos reales, sin bancos de imágenes.',
+        pizarra: { alt: 'Ricardo Dulanto frente a una pizarra con el ciclo de machine learning dibujado a mano', c: 'Semana 5 en clase: de la ingesta de datos al dashboard.' },
+        aula2: { alt: 'Ricardo Dulanto con sus alumnos en un laboratorio de cómputo', c: 'Laboratorio con mis alumnos.' },
+        aula1: { alt: 'Ricardo Dulanto con un grupo de alumnos en un laboratorio de cómputo', c: 'Otra sección, otro laboratorio.' },
+        campus: { alt: 'Ricardo Dulanto trabajando con su laptop al aire libre, de noche', c: 'Con la laptop, al aire libre.' },
+        laptop: { alt: 'Laptop con un notebook de Python que detecta outliers con la regla del IQR', c: 'Python en pantalla: outliers con la regla del IQR.' },
+      },
       sims: {
         k: 'Diagnóstico gratuito', t: 'Mide dónde estás antes de invertir', d: 'Dos simuladores interactivos que te dan un resultado al instante. No piden datos de contacto ni guardan tus respuestas.',
         items: [
           { id: 'sme', k: 'Pymes · 2 min', t: '¿Qué tan claro tienes tu negocio en números?', d: 'Para restaurantes, farmacias, hoteles y bodegas. Tu nivel y tus 3 oportunidades principales.', cta: 'Hacer el autodiagnóstico' },
-          { id: 'maturity', k: 'Empresas · 5 min', t: '¿Qué tan madura está tu empresa en datos e IA?', d: 'Seis dimensiones, un mapa de brechas y 3 prioridades para los próximos 90 días.', cta: 'Evaluar mi empresa' },
+          { id: 'maturity', k: 'Empresas · 3 min', t: '¿Qué tan madura está tu empresa en datos e IA?', d: 'Cuatro dimensiones, un mapa de brechas y 3 prioridades para los próximos 90 días.', cta: 'Evaluar mi empresa' },
         ],
       },
       doors: [
@@ -233,10 +261,38 @@ export const ui = {
     consent: { text: 'I use Google Analytics to learn which content is useful. Accept analytics cookies?', yes: 'Accept', no: 'Decline' },
     cats: { guia: 'Practical guide', investigacion: 'Research' },
     v2: {
+      mural: {
+        k: 'How I work', t: 'From scattered data to decisions people actually use.',
+        d: 'Almost every project I have led follows the same path. First I put the sources in order, then I add rules and owners, and only then do I build the dashboard, the model or the assistant.',
+        alt: 'Marker drawing: databases, spreadsheets and documents go through a catalog, a quality check and an owner, and end in a dashboard, a model and an assistant.',
+        steps: [
+          { t: 'Sort out the sources', d: 'What data exists, where it lives and which of it matters for the decision.' },
+          { t: 'Govern', d: 'A catalog, quality rules and a business owner for every critical data element.' },
+          { t: 'Build what gets used', d: 'Dashboards, models in production or AI assistants, measured against the business.' },
+        ],
+        cta: 'Tell me about your case in 20 minutes',
+      },
+      trainSims: {
+        k: 'Before choosing a course', t: 'Not sure where to start?', d: 'Three quick simulators to find out what your team needs. You get a result right away and, if you like, we review it together in 20 minutes.',
+        items: [
+          { id: 'finder', icon: '01', k: '2 min · 6 questions', t: 'Which course does your team need?', d: 'A 3-course path based on who they are, what they work with and what they want to achieve.', cta: 'Build my path' },
+          { id: 'readiness', icon: '02', k: '2 min · 9 statements', t: 'Is your team ready to use AI?', d: 'Skills, rules and leadership: your level and a 3-stage training plan.', cta: 'Assess my team' },
+          { id: 'gap', icon: '03', k: 'Live · heatmap', t: 'Where are your team’s skill gaps?', d: 'Mark each role’s level in 6 skills and see which courses close the most gaps.', cta: 'See my gaps' },
+        ],
+        talk: 'Rather go straight to it?', talkLink: 'Book 20 minutes with me',
+      },
+      photos: {
+        k: 'Off screen', t: 'Where the work happens', d: 'Classes, labs and code. Real photos, no stock images.',
+        pizarra: { alt: 'Ricardo Dulanto in front of a whiteboard with the machine learning cycle drawn by hand', c: 'Week 5 in class: from data ingestion to the dashboard.' },
+        aula2: { alt: 'Ricardo Dulanto with students in a computer lab', c: 'Lab session with my students.' },
+        aula1: { alt: 'Ricardo Dulanto with a group of students in a computer lab', c: 'Another section, another lab.' },
+        campus: { alt: 'Ricardo Dulanto working on a laptop outdoors at night', c: 'Laptop out, outdoors.' },
+        laptop: { alt: 'Laptop showing a Python notebook that flags outliers with the IQR rule', c: 'Python on screen: outliers with the IQR rule.' },
+      },
       sims: {
         k: 'Free assessment', t: 'Measure where you stand before you invest', d: 'An interactive self-assessment with an instant result. It asks for no contact details and does not store your answers.',
         items: [
-          { id: 'maturity', k: 'Companies · 5 min', t: 'How mature is your company in data and AI?', d: 'Six dimensions, a gap map and 3 priorities for the next 90 days.', cta: 'Assess my company' },
+          { id: 'maturity', k: 'Companies · 3 min', t: 'How mature is your company in data and AI?', d: 'Four dimensions, a gap map and 3 priorities for the next 90 days.', cta: 'Assess my company' },
         ],
       },
       doors: [

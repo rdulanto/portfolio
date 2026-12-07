@@ -14,7 +14,8 @@ const serviceHref = {
   genai: paths.service(lang, slug('genai')), courses: paths.courses(lang),
 };
 const ui = es ? {
-  progress: 'Avance de la evaluación', introTitle: '18 afirmaciones, 6 dimensiones, unos 5 minutos',
+  progress: 'Avance de la evaluación', introTitle: '12 afirmaciones, 4 dimensiones, unos 3 minutos',
+  sampleTitle: 'Así se ve tu resultado', sampleNote: 'Ejemplo con datos ficticios. Al final recibes tu propio mapa, tu nivel y 3 prioridades para los próximos 90 días.', sampleScores: [3.3, 2, 2.7, 1.7],
   introLead: 'Califica qué tan cierta es cada afirmación hoy en tu empresa, de 1 (no existe) a 5 (se mide y se mejora). Responde por lo que pasa, no por lo que está planeado.',
   start: 'Empezar evaluación', dimension: 'Dimensión', howTrue: '¿Qué tan cierto es hoy en tu empresa?',
   back: 'Atrás', next: 'Siguiente', seeResult: 'Ver mi resultado', restart: 'Volver a empezar',
@@ -23,8 +24,11 @@ const ui = es ? {
   disclaimer: 'Escala inspirada en modelos de madurez como DAMA-DMBOK y CMMI. Es una autoevaluación orientativa, no una certificación.',
   svcTitle: 'Por dónde empezaría', svcLead: 'En 20 minutos revisamos tu resultado juntos y te digo qué haría primero en tu caso, sin compromiso.',
   cta: 'Revisar mi resultado (20 min)', print: 'Guardar en PDF',
+  engTitle: 'Cómo lo trabajaría contigo', engDuration: 'Duración', engGet: 'Te llevas', engMore: 'Ver la consultoría completa',
+  teamNote: '¿Tu equipo necesita ponerse al día primero?', teamLink: 'Mira los cursos para equipos',
 } : {
-  progress: 'Assessment progress', introTitle: '18 statements, 6 dimensions, about 5 minutes',
+  progress: 'Assessment progress', introTitle: '12 statements, 4 dimensions, about 3 minutes',
+  sampleTitle: 'What your result looks like', sampleNote: 'Example with made-up data. At the end you get your own map, your level and 3 priorities for the next 90 days.', sampleScores: [3.3, 2, 2.7, 1.7],
   introLead: 'Rate how true each statement is in your company today, from 1 (not in place) to 5 (measured and improved). Answer for what happens, not for what is planned.',
   start: 'Start assessment', dimension: 'Dimension', howTrue: 'How true is this in your company today?',
   back: 'Back', next: 'Next', seeResult: 'See my result', restart: 'Start over',
@@ -33,21 +37,27 @@ const ui = es ? {
   disclaimer: 'Scale inspired by maturity models such as DAMA-DMBOK and CMMI. It is an indicative self-assessment, not a certification.',
   svcTitle: 'Where I would start', svcLead: 'In 20 minutes we review your result together and I tell you what I would do first in your case, no strings attached.',
   cta: 'Review my result (20 min)', print: 'Save as PDF',
+  engTitle: 'How I would work with you', engDuration: 'Duration', engGet: 'You get', engMore: 'See the full service',
+  teamNote: 'Does your team need to catch up first?', teamLink: 'See the team courses',
 };
-const payload = { data: maturity[lang], ui, booking: BOOKING, lang, serviceHref };
+// Ficha de cada consultoría para el bloque "Cómo lo trabajaría contigo" del resultado.
+const engagement = Object.fromEntries(services[lang].filter((s) => s.id in serviceHref).map((s) => [s.id, {
+  t: s.title, purpose: s.purpose, duration: s.duration, steps: s.steps, deliverables: s.deliverables.map((d) => d.t),
+}]));
+const payload = { data: maturity[lang], ui, booking: BOOKING, lang, serviceHref, engagement };
 const title = es ? 'Madurez en datos e IA: autoevaluación · Ricardo Dulanto' : 'Data and AI maturity self-assessment · Ricardo Dulanto';
 const description = es
-  ? 'Evalúa en 5 minutos la madurez de tu empresa en estrategia, gobierno de datos, plataforma, modelos, IA generativa y cultura, y recibe 3 prioridades a 90 días.'
-  : 'Assess in 5 minutes your company’s maturity in strategy, data governance, platform, models, generative AI and culture, and get 3 priorities for the next 90 days.';
+  ? 'Evalúa en 3 minutos la madurez de tu empresa en estrategia, gobierno de datos, plataforma y modelos e IA generativa, y recibe 3 prioridades a 90 días.'
+  : 'Assess in 3 minutes your company’s maturity in strategy, data governance, platform and models, and generative AI, and get 3 priorities for the next 90 days.';
 ---
 <Base lang={lang} title={title} description={description} altHref={simPaths.maturity(es ? 'en' : 'es')}>
   <header class="wrap page-head">
-    <p class="eyebrow">{es ? 'Autoevaluación gratuita · 5 minutos' : 'Free self-assessment · 5 minutes'}</p>
+    <p class="eyebrow">{es ? 'Autoevaluación gratuita · 3 minutos' : 'Free self-assessment · 3 minutes'}</p>
     <h1>{es ? '¿Qué tan madura está tu empresa en datos e IA?' : 'How mature is your company in data and AI?'}</h1>
     <p class="lead">{es
-      ? 'Para gerentes y líderes de datos, TI u operaciones. Obtén tu nivel en 6 dimensiones, un mapa de brechas y 3 prioridades concretas para los próximos 90 días.'
-      : 'For managers and leaders in data, IT or operations. Get your level across 6 dimensions, a gap map and 3 concrete priorities for the next 90 days.'}</p>
-    <ul class="facts mono">{(es ? ['18 afirmaciones', 'Sin registrarte', 'No guardamos tus respuestas'] : ['18 statements', 'No sign-up', 'Your answers are not stored']).map((f) => <li>{f}</li>)}</ul>
+      ? 'Para gerentes y líderes de datos, TI u operaciones. Obtén tu nivel en 4 dimensiones, un mapa de brechas y 3 prioridades concretas para los próximos 90 días.'
+      : 'For managers and leaders in data, IT or operations. Get your level across 4 dimensions, a gap map and 3 concrete priorities for the next 90 days.'}</p>
+    <ul class="facts mono">{(es ? ['12 afirmaciones', 'Sin registrarte', 'No guardamos tus respuestas'] : ['12 statements', 'No sign-up', 'Your answers are not stored']).map((f) => <li>{f}</li>)}</ul>
   </header>
   <div class="wrap sim-wrap">
     <section class="sim" id="simulador" aria-label={es ? 'Autoevaluación de madurez' : 'Maturity self-assessment'} data-sim="maturity">

@@ -44,6 +44,7 @@ const here = Astro.url.pathname;
   <script is:inline>
     // Aplica el tema elegido antes de pintar, para que no parpadee.
     try { const th = localStorage.getItem('theme'); if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th; } catch {}
+    document.documentElement.classList.add('js');
   </script>
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Person', name: 'Ricardo Dulanto Ramírez',
@@ -107,6 +108,12 @@ const here = Astro.url.pathname;
       try { localStorage.setItem('theme', next); } catch {}
       sync();
     });
+    // Las ilustraciones .draw "se dibujan" de izquierda a derecha al entrar en pantalla.
+    const draws = document.querySelectorAll<HTMLElement>('.draw');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), { threshold: 0.1 });
+      draws.forEach((d) => io.observe(d));
+    } else draws.forEach((d) => d.classList.add('drawn'));
     // Cierra el menú móvil al elegir un enlace.
     document.querySelectorAll<HTMLAnchorElement>('.menu .sheet a').forEach((a) =>
       a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
