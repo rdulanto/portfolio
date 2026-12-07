@@ -30,7 +30,7 @@ export const ui = {
     services: [
       { t: 'Diagnóstico de datos y gobierno', d: 'Evalúo la madurez de tus datos, defino roles, políticas y calidad, y entrego una hoja de ruta priorizada.' },
       { t: 'Machine Learning y MLOps en Azure', d: 'Llevo modelos de la idea a producción con pipelines, validación automática de datos y monitoreo.' },
-      { t: 'Adopción de IA generativa', d: 'Identifico casos de uso con retorno, construyo pilotos con LLM y defino reglas de uso responsable.' },
+      { t: 'Adopción de IA generativa', d: 'Busco casos de uso que se paguen solos, construyo pilotos con LLM y defino reglas de uso responsable.' },
       { t: 'Formación para equipos', d: 'Talleres prácticos de Python, ML, IA generativa y analítica, adaptados a tu industria.' },
     ],
     projectsTitle: 'Proyectos',
@@ -118,7 +118,7 @@ export const ui = {
       seeRoles: 'Ver roles',
       // Consultoría
       consTitle: 'Consultoría en datos e IA',
-      consLead: 'Cuatro servicios para pasar de ideas a resultados medibles. Todos empiezan con una llamada de 20 minutos y pueden adaptarse a tu caso.',
+      consLead: 'Cuatro servicios, cada uno para un problema concreto. Todos empiezan con una llamada de 20 minutos y pueden adaptarse a tu caso.',
       forWhom: 'Para quién es', youGet: 'Qué recibes', howWeWork: 'Cómo trabajamos', faq: 'Preguntas frecuentes',
       duration: 'Duración referencial', format: 'Modalidad', related: 'Proyecto relacionado', otherServices: 'Otras consultorías',
       backCons: '← Todas las consultorías',
@@ -129,12 +129,12 @@ export const ui = {
       courseCustom: 'Cursos a medida', courseCustomD: 'Armo el temario según el nivel y los datos de tu equipo: desde una charla de 2 horas hasta un programa de varias semanas.',
       // Roles
       rolesTitle: 'Roles de liderazgo en Datos e IA',
-      rolesLead: 'Busco posiciones donde los datos y la IA lleguen a producción y generen resultados medibles. Disponible en Lima o en remoto.',
+      rolesLead: 'Busco un puesto donde los modelos lleguen a producción y se mida lo que aportan al negocio. Disponible en Lima o en remoto.',
       rolesWhat: 'Qué aporto', rolesProof: 'Evidencia',
       rolesHow: 'Para conversar sobre un rol', rolesHowD: 'Envíame por LinkedIn las responsabilidades, el equipo y la modalidad, o agenda una llamada de 20 minutos.',
       // Sobre mí
       aboutTitle: 'Sobre mí',
-      aboutLead: 'Soy Ricardo Dulanto. Llevo más de 14 años convirtiendo datos en decisiones en banca y microfinanzas, y desde 2009 enseño lo que aplico.',
+      aboutLead: 'Soy Ricardo Dulanto. Llevo más de 14 años trabajando con datos en banca y microfinanzas, y desde 2009 doy clases en la universidad.',
       aboutBody: ['He liderado ingeniería de datos, MLOps y experiencia del cliente en entidades financieras, con equipos que llevaron modelos de machine learning a producción en Azure.', 'Hoy combino la consultoría con la docencia universitaria y una maestría en Inteligencia Artificial. Me interesa que la IA se use con datos ordenados, con reglas claras y midiendo su resultado.'],
       stagesTitle: 'Trayectoria',
       stages: [
@@ -174,7 +174,7 @@ export const ui = {
     services: [
       { t: 'Data & governance assessment', d: 'I assess your data maturity, define roles, policies and quality, and deliver a prioritized roadmap.' },
       { t: 'Machine Learning & MLOps on Azure', d: 'I take models from idea to production with pipelines, automated data validation and monitoring.' },
-      { t: 'Generative AI adoption', d: 'I identify use cases with real return, build LLM pilots and set rules for responsible use.' },
+      { t: 'Generative AI adoption', d: 'I find use cases that pay off, build LLM pilots and set rules for responsible use.' },
       { t: 'Team training', d: 'Hands-on workshops on Python, ML, generative AI and analytics, tailored to your industry.' },
     ],
     projectsTitle: 'Projects',
@@ -260,7 +260,7 @@ export const ui = {
       closeLead: 'For a project, tell me the business problem. For a role, review my experience and let’s talk.',
       seeRoles: 'See roles',
       consTitle: 'Data & AI consulting',
-      consLead: 'Four services to go from ideas to measurable results. All start with a 20-minute call and can be adapted to your case.',
+      consLead: 'Four services, each for a specific problem. All start with a 20-minute call and can be adapted to your case.',
       forWhom: 'Who it’s for', youGet: 'What you get', howWeWork: 'How we work', faq: 'FAQ',
       duration: 'Typical duration', format: 'Format', related: 'Related project', otherServices: 'Other services',
       backCons: '← All consulting services',
@@ -269,11 +269,11 @@ export const ui = {
       courseFor: 'Who it’s for', courseOutcome: 'By the end', courseModules: 'Modules', courseSample: 'See sample material',
       courseCustom: 'Tailored courses', courseCustomD: 'I build the syllabus around your team’s level and data: from a 2-hour talk to a multi-week program.',
       rolesTitle: 'Data & AI leadership roles',
-      rolesLead: 'I’m looking for roles where data and AI reach production and deliver measurable results. Available in Lima or remote.',
+      rolesLead: 'I’m looking for a role where models reach production and their business impact is measured. Available in Lima or remote.',
       rolesWhat: 'What I bring', rolesProof: 'Evidence',
       rolesHow: 'To discuss a role', rolesHowD: 'Send me the responsibilities, team and working arrangement on LinkedIn, or book a 20-minute call.',
       aboutTitle: 'About',
-      aboutLead: 'I’m Ricardo Dulanto. For 14+ years I’ve turned data into decisions in banking and microfinance, and since 2009 I’ve taught what I apply.',
+      aboutLead: 'I’m Ricardo Dulanto. I have worked with data in banking and microfinance for 14+ years, and I have taught at university since 2009.',
       aboutBody: ['I have led data engineering, MLOps and customer experience at financial institutions, with teams that took machine learning models to production on Azure.', 'Today I combine consulting with university teaching and a master’s in Artificial Intelligence. I care about AI being used on well-governed data, with clear rules and measured results.'],
       stagesTitle: 'Career',
       stages: [

@@ -72,7 +72,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'genai', slug: 'adopcion-ia-generativa', n: '03', cat: 'Adopción',
       title: 'Adopción de IA generativa',
-      purpose: 'Elegir uno o dos casos de uso con retorno, construir el piloto y fijar reglas de uso responsable.',
+      purpose: 'Elegir uno o dos casos de uso que se paguen solos, construir el piloto y fijar reglas de uso responsable.',
       forWhom: [
         'El equipo ya usa ChatGPT o Copilot por su cuenta, sin reglas ni medición.',
         'Quieres un asistente sobre tus documentos, normas o procesos internos.',
@@ -178,7 +178,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'genai', slug: 'generative-ai-adoption', n: '03', cat: 'Adopt',
       title: 'Generative AI adoption',
-      purpose: 'Pick one or two use cases with real return, build the pilot and set rules for responsible use.',
+      purpose: 'Pick one or two use cases that pay off, build the pilot and set rules for responsible use.',
       forWhom: [
         'Your team already uses ChatGPT or Copilot on its own, with no rules or measurement.',
         'You want an assistant over your documents, regulations or internal processes.',
