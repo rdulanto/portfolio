@@ -19,10 +19,13 @@ const v = t.v2;
         <a class="btn btn-ghost" href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a>
       </div>
     </div>
-    <picture class="portrait">
-      <source srcset="/img/ricardo-dulanto-sobre-mi.webp" type="image/webp" />
-      <img src="/img/ricardo-dulanto-sobre-mi.jpg" alt={lang === 'es' ? 'Ricardo Dulanto trabajando con su laptop' : 'Ricardo Dulanto working on his laptop'} width="800" height="1000" />
-    </picture>
+    <div class="portrait">
+      <picture>
+        <source srcset="/img/ricardo-dulanto-sobre-mi.webp" type="image/webp" />
+        <img src="/img/ricardo-dulanto-sobre-mi.jpg" alt={lang === 'es' ? 'Ricardo Dulanto trabajando con su laptop' : 'Ricardo Dulanto working on his laptop'} width="800" height="1000" />
+      </picture>
+      <img class="sticker draw" src="/img/trazos/banca.webp" alt="" width="360" height="360" loading="lazy" aria-hidden="true" />
+    </div>
   </header>
 
   <section>
@@ -65,7 +68,8 @@ const v = t.v2;
   .head-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   .lead.strong { color: var(--ink); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; }
   .head-grid .lead + .lead { margin-top: 16px; }
-  .portrait img { width: 100%; max-width: 360px; margin-left: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+  .portrait { position: relative; width: 100%; max-width: 360px; margin-left: auto; }
+  .portrait picture img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
   .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .stages li { border-top: 1px solid var(--ink); padding-top: 16px; }
   .stages .mono { color: var(--accent); }
@@ -86,7 +90,7 @@ const v = t.v2;
   @media (max-width: 720px) {
     .head-grid { grid-template-columns: 1fr; }
     .portrait { order: -1; }
-    .portrait img { max-width: 200px; margin: 0; }
+    .portrait { max-width: 200px; margin: 0; }
     .stages, .creds { grid-template-columns: 1fr; }
   }
 </style>

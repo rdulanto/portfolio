@@ -6,6 +6,12 @@ import { sme } from '../data/simulators';
 
 const ui = {
   progress: 'Avance del diagnóstico',
+  introTitle: '7 preguntas rápidas, unos 2 minutos',
+  introLead: 'Elige tu rubro y responde cómo trabajas hoy, no cómo te gustaría trabajar. Al final ves tu nivel, tus 3 oportunidades y cómo empezar.',
+  start: 'Empezar diagnóstico',
+  sampleTitle: 'Así se ve tu resultado',
+  sampleNote: 'Ejemplo con un restaurante ficticio. El tuyo sale de tus respuestas.',
+  stepsTitle: 'Cómo trabajaríamos juntos',
   rubroQ: '¿Qué tipo de negocio tienes?',
   back: 'Atrás',
   restart: 'Volver a empezar',
@@ -23,14 +29,14 @@ const ui = {
 };
 const payload = { data: sme, ui, booking: BOOKING };
 const title = 'Autodiagnóstico para tu negocio · Ricardo Dulanto';
-const description = 'Responde 9 preguntas en 2 minutos y descubre cuánto puedes ganar ordenando tus números: restaurantes, farmacias, hoteles y bodegas de Lima.';
+const description = 'Responde 7 preguntas en 2 minutos y descubre cuánto puedes ganar ordenando tus números: restaurantes, farmacias, hoteles y bodegas de Lima.';
 ---
 <Base lang="es" title={title} description={description} altHref="/en/assessment/">
   <header class="wrap page-head">
     <p class="eyebrow">Diagnóstico gratuito · 2 minutos</p>
     <h1>¿Qué tan claro tienes tu negocio en números?</h1>
-    <p class="lead">Para restaurantes, farmacias, hoteles y bodegas. Responde 9 preguntas rápidas y mira tu nivel, tus 3 oportunidades principales y por dónde empezar.</p>
-    <ul class="facts mono"><li>9 preguntas</li><li>Sin registrarte</li><li>No guardamos tus respuestas</li></ul>
+    <p class="lead">Para restaurantes, farmacias, hoteles y bodegas. Responde 7 preguntas rápidas y mira tu nivel, tus 3 oportunidades principales y por dónde empezar.</p>
+    <ul class="facts mono"><li>7 preguntas</li><li>Sin registrarte</li><li>No guardamos tus respuestas</li></ul>
   </header>
   <div class="wrap sim-wrap">
     <section class="sim" id="simulador" aria-label="Autodiagnóstico" data-sim="sme">

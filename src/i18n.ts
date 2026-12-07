@@ -16,6 +16,8 @@ export const ui = {
     switchLang: 'EN', switchHref: '/en/',
     eyebrow: 'Analytics & ML Lead · Consultor en IA',
     headline: 'Convierto datos en modelos que mueven los indicadores del negocio.',
+    headlineMark: 'indicadores',
+    heroFlow: ['datos', 'modelo', 'KPI'],
     lead: 'Líder en Analytics, Machine Learning e IA con más de 14 años en banca y microfinanzas: modelos de riesgo, cobranzas, fraude y clientes llevados a producción, sobre datos gobernados.',
     ctaPrimary: 'Agenda una llamada de 20 min',
     proofs: [
@@ -71,9 +73,10 @@ export const ui = {
     contactLead: 'Busco posiciones de liderazgo en Analytics, Machine Learning e IA, y proyectos de consultoría. La forma más rápida es una llamada de 20 minutos.',
     footer: 'Hecho con Astro. Sin cookies hasta que aceptes la analítica.',
     chat: {
-      open: 'Pregunta sobre mi trabajo',
-      eyebrow: 'Asistente · IA',
-      title: 'Pregúntale a este sitio',
+      open: 'Pregúntale a Outlier',
+      eyebrow: 'Asistente del sitio · IA',
+      title: 'Outlier',
+      tagline: 'Respuestas fuera de lo común',
       intro: 'Respondo con lo que está publicado aquí: servicios, proyectos, experiencia, cursos y roles. Para lo demás, mejor una llamada.',
       suggestions: ['¿Qué modelos de machine learning ha llevado a producción?', '¿Qué servicios de consultoría ofrece?', '¿Encaja como Head of Analytics?', '¿Cómo empiezo un diagnóstico?'],
       placeholder: 'Escribe tu pregunta',
@@ -89,18 +92,52 @@ export const ui = {
     consent: { text: 'Uso Google Analytics para saber qué contenido es útil. ¿Aceptas cookies de analítica?', yes: 'Aceptar', no: 'Rechazar' },
     cats: { guia: 'Guía práctica', investigacion: 'Investigación' },
     v2: {
+      mural: {
+        k: 'Cómo trabajo', t: 'De datos sueltos a decisiones que sí se usan.',
+        d: 'Casi todos los proyectos que he liderado siguen el mismo camino. Primero ordeno las fuentes, después pongo reglas y dueños, y recién ahí construyo el tablero, el modelo o el asistente.',
+        alt: 'Dibujo a plumón: bases de datos, hojas de cálculo y documentos pasan por un catálogo, un control de calidad y un dueño, y terminan en un tablero, un modelo y un asistente.',
+        steps: [
+          { t: 'Ordenar las fuentes', d: 'Qué datos hay, dónde viven y cuáles importan para la decisión.' },
+          { t: 'Gobernar', d: 'Catálogo, reglas de calidad y un dueño de negocio para cada dato crítico.' },
+          { t: 'Construir lo que se usa', d: 'Tableros, modelos en producción o asistentes con IA, medidos contra el negocio.' },
+        ],
+        cta: 'Cuéntame tu caso en 20 minutos',
+      },
+      trainSims: {
+        k: 'Antes de elegir un curso', t: '¿No sabes por dónde empezar?', d: 'Tres simuladores rápidos para saber qué necesita tu equipo. Te dan un resultado al instante y, si quieres, lo revisamos juntos en 20 minutos.',
+        items: [
+          { id: 'finder', icon: '01', k: '2 min · 6 preguntas', t: '¿Qué curso necesita tu equipo?', d: 'Una ruta de 3 cursos según quiénes son, con qué trabajan y qué quieren lograr.', cta: 'Armar mi ruta' },
+          { id: 'readiness', icon: '02', k: '2 min · 9 afirmaciones', t: '¿Tu equipo está listo para usar IA?', d: 'Habilidades, reglas y liderazgo: tu nivel y un plan de formación en 3 etapas.', cta: 'Evaluar a mi equipo' },
+          { id: 'gap', icon: '03', k: 'En vivo · mapa de calor', t: '¿Dónde están las brechas de tu equipo?', d: 'Marca el nivel de cada rol en 6 habilidades y mira qué cursos cierran más brechas.', cta: 'Ver mis brechas' },
+        ],
+        talk: '¿Prefieres ir directo?', talkLink: 'Agenda 20 minutos conmigo',
+      },
+      photos: {
+        k: 'Fuera de la pantalla', t: 'Donde hago el trabajo', d: 'Clases, laboratorio y código. Fotos reales, sin bancos de imágenes.',
+        pizarra: { alt: 'Ricardo Dulanto frente a una pizarra con el ciclo de machine learning dibujado a mano', c: 'Semana 5 en clase: de la ingesta de datos al dashboard.' },
+        aula2: { alt: 'Ricardo Dulanto con sus alumnos en un laboratorio de cómputo', c: 'Laboratorio con mis alumnos.' },
+        aula1: { alt: 'Ricardo Dulanto con un grupo de alumnos en un laboratorio de cómputo', c: 'Otra sección, otro laboratorio.' },
+        campus: { alt: 'Ricardo Dulanto trabajando con su laptop al aire libre, de noche', c: 'Con la laptop, al aire libre.' },
+        laptop: { alt: 'Laptop con un notebook de Python que detecta outliers con la regla del IQR', c: 'Python en pantalla: outliers con la regla del IQR.' },
+      },
       sims: {
         k: 'Diagnóstico gratuito', t: 'Mide dónde estás antes de invertir', d: 'Dos simuladores interactivos que te dan un resultado al instante. No piden datos de contacto ni guardan tus respuestas.',
         items: [
           { id: 'sme', k: 'Pymes · 2 min', t: '¿Qué tan claro tienes tu negocio en números?', d: 'Para restaurantes, farmacias, hoteles y bodegas. Tu nivel y tus 3 oportunidades principales.', cta: 'Hacer el autodiagnóstico' },
-          { id: 'maturity', k: 'Empresas · 5 min', t: '¿Qué tan madura está tu empresa en datos e IA?', d: 'Seis dimensiones, un mapa de brechas y 3 prioridades para los próximos 90 días.', cta: 'Evaluar mi empresa' },
+          { id: 'maturity', k: 'Empresas · 3 min', t: '¿Qué tan madura está tu empresa en datos e IA?', d: 'Cuatro dimensiones, un mapa de brechas y 3 prioridades para los próximos 90 días.', cta: 'Evaluar mi empresa' },
         ],
       },
-      doors: [
-        { k: 'Para empresas', t: 'Consultoría y cursos para llevar datos e IA a producción.', cta: 'Ver consultorías' },
-        { k: 'Para reclutadores', t: 'Roles de liderazgo en Analytics, Machine Learning e IA que puedo asumir.', cta: 'Ver roles' },
-        { k: 'Evidencia', t: 'Proyectos con código, paso a paso técnico y resultados.', cta: 'Ver proyectos' },
-      ],
+      guide: {
+        k: 'Qué vas a encontrar aquí',
+        t: 'Tres caminos, según lo que buscas.',
+        paths: [
+          { k: 'Para tu empresa', t: 'Resolver un problema con datos o IA.', links: ['Consultorías', 'Diagnóstico gratis en 3 min'] },
+          { k: 'Para tu equipo', t: 'Formar a tu gente en datos e IA.', links: ['Cursos', '¿Qué curso necesitas?'] },
+          { k: 'Para conocerme', t: 'Ver cómo trabajo y qué he hecho.', links: ['Proyectos', 'Blog', 'Roles', 'Sobre mí'] },
+        ],
+        help: '¿No sabes por dónde empezar? Pregúntale a Outlier, el asistente del sitio, o',
+        book: 'agenda 20 minutos conmigo',
+      },
       ctaServices: 'Ver consultorías',
       servicesTitle: 'Cuatro consultorías, o una a tu medida.',
       servicesLead: 'Cada una resuelve un problema distinto y empieza con una llamada de 20 minutos. Si tu necesidad no encaja, la diseñamos juntos.',
@@ -116,6 +153,7 @@ export const ui = {
       closeTitle: '¿Un proyecto o un rol?',
       closeLead: 'Para un proyecto, cuéntame el problema de negocio. Para un rol, revisa mi experiencia y conversemos.',
       seeRoles: 'Ver roles',
+      askOutlier: '¿Prefieres escribir primero? Pregúntale a Outlier',
       // Consultoría
       consTitle: 'Consultoría en datos e IA',
       consLead: 'Cuatro servicios para pasar de ideas a resultados medibles. Todos empiezan con una llamada de 20 minutos y pueden adaptarse a tu caso.',
@@ -160,6 +198,8 @@ export const ui = {
     switchLang: 'ES', switchHref: '/',
     eyebrow: 'Analytics & ML Lead · AI Consultant',
     headline: 'I turn data into models that move business metrics.',
+    headlineMark: 'metrics',
+    heroFlow: ['data', 'model', 'KPI'],
     lead: 'Analytics, Machine Learning and AI leader with 14+ years in banking and microfinance: risk, collections, fraud and customer models taken to production, on governed data.',
     ctaPrimary: 'Book a 20-min call',
     proofs: [
@@ -215,9 +255,10 @@ export const ui = {
     contactLead: 'I’m open to Analytics, Machine Learning and AI leadership roles and consulting projects. The fastest way is a 20-minute call.',
     footer: 'Built with Astro. No cookies unless you accept analytics.',
     chat: {
-      open: 'Ask about my work',
-      eyebrow: 'Assistant · AI',
-      title: 'Ask this site',
+      open: 'Ask Outlier',
+      eyebrow: 'Site assistant · AI',
+      title: 'Outlier',
+      tagline: 'Answers outside the norm',
       intro: "I answer from what's published here: services, projects, experience, courses and roles. For anything else, a call works better.",
       suggestions: ['Which machine learning models has he taken to production?', 'What consulting services does he offer?', 'Is he a fit for Head of Analytics?', 'How do I start an assessment?'],
       placeholder: 'Type your question',
@@ -233,17 +274,51 @@ export const ui = {
     consent: { text: 'I use Google Analytics to learn which content is useful. Accept analytics cookies?', yes: 'Accept', no: 'Decline' },
     cats: { guia: 'Practical guide', investigacion: 'Research' },
     v2: {
+      mural: {
+        k: 'How I work', t: 'From scattered data to decisions people actually use.',
+        d: 'Almost every project I have led follows the same path. First I put the sources in order, then I add rules and owners, and only then do I build the dashboard, the model or the assistant.',
+        alt: 'Marker drawing: databases, spreadsheets and documents go through a catalog, a quality check and an owner, and end in a dashboard, a model and an assistant.',
+        steps: [
+          { t: 'Sort out the sources', d: 'What data exists, where it lives and which of it matters for the decision.' },
+          { t: 'Govern', d: 'A catalog, quality rules and a business owner for every critical data element.' },
+          { t: 'Build what gets used', d: 'Dashboards, models in production or AI assistants, measured against the business.' },
+        ],
+        cta: 'Tell me about your case in 20 minutes',
+      },
+      trainSims: {
+        k: 'Before choosing a course', t: 'Not sure where to start?', d: 'Three quick simulators to find out what your team needs. You get a result right away and, if you like, we review it together in 20 minutes.',
+        items: [
+          { id: 'finder', icon: '01', k: '2 min · 6 questions', t: 'Which course does your team need?', d: 'A 3-course path based on who they are, what they work with and what they want to achieve.', cta: 'Build my path' },
+          { id: 'readiness', icon: '02', k: '2 min · 9 statements', t: 'Is your team ready to use AI?', d: 'Skills, rules and leadership: your level and a 3-stage training plan.', cta: 'Assess my team' },
+          { id: 'gap', icon: '03', k: 'Live · heatmap', t: 'Where are your team’s skill gaps?', d: 'Mark each role’s level in 6 skills and see which courses close the most gaps.', cta: 'See my gaps' },
+        ],
+        talk: 'Rather go straight to it?', talkLink: 'Book 20 minutes with me',
+      },
+      photos: {
+        k: 'Off screen', t: 'Where the work happens', d: 'Classes, labs and code. Real photos, no stock images.',
+        pizarra: { alt: 'Ricardo Dulanto in front of a whiteboard with the machine learning cycle drawn by hand', c: 'Week 5 in class: from data ingestion to the dashboard.' },
+        aula2: { alt: 'Ricardo Dulanto with students in a computer lab', c: 'Lab session with my students.' },
+        aula1: { alt: 'Ricardo Dulanto with a group of students in a computer lab', c: 'Another section, another lab.' },
+        campus: { alt: 'Ricardo Dulanto working on a laptop outdoors at night', c: 'Laptop out, outdoors.' },
+        laptop: { alt: 'Laptop showing a Python notebook that flags outliers with the IQR rule', c: 'Python on screen: outliers with the IQR rule.' },
+      },
       sims: {
         k: 'Free assessment', t: 'Measure where you stand before you invest', d: 'An interactive self-assessment with an instant result. It asks for no contact details and does not store your answers.',
         items: [
-          { id: 'maturity', k: 'Companies · 5 min', t: 'How mature is your company in data and AI?', d: 'Six dimensions, a gap map and 3 priorities for the next 90 days.', cta: 'Assess my company' },
+          { id: 'maturity', k: 'Companies · 3 min', t: 'How mature is your company in data and AI?', d: 'Four dimensions, a gap map and 3 priorities for the next 90 days.', cta: 'Assess my company' },
         ],
       },
-      doors: [
-        { k: 'For companies', t: 'Consulting and courses to take data and AI to production.', cta: 'See consulting' },
-        { k: 'For recruiters', t: 'Analytics, Machine Learning and AI leadership roles I can take on.', cta: 'See roles' },
-        { k: 'Evidence', t: 'Projects with code, technical step-by-step and results.', cta: 'See projects' },
-      ],
+      guide: {
+        k: "What you'll find here",
+        t: 'Three paths, depending on what you need.',
+        paths: [
+          { k: 'For your company', t: 'Solve a problem with data or AI.', links: ['Consulting', 'Free 3-minute assessment'] },
+          { k: 'For your team', t: 'Train your people in data and AI.', links: ['Courses', 'Which course do you need?'] },
+          { k: 'To get to know me', t: "See how I work and what I've built.", links: ['Projects', 'Blog', 'Roles', 'About'] },
+        ],
+        help: 'Not sure where to start? Ask Outlier, the site assistant, or',
+        book: 'book 20 minutes with me',
+      },
       ctaServices: 'See consulting',
       servicesTitle: 'Four consulting services, or one built for you.',
       servicesLead: 'Each solves a different problem and starts with a 20-minute call. If your need doesn’t fit, we design it together.',
@@ -259,6 +334,7 @@ export const ui = {
       closeTitle: 'A project or a role?',
       closeLead: 'For a project, tell me the business problem. For a role, review my experience and let’s talk.',
       seeRoles: 'See roles',
+      askOutlier: 'Rather write first? Ask Outlier',
       consTitle: 'Data & AI consulting',
       consLead: 'Four services to go from ideas to measurable results. All start with a 20-minute call and can be adapted to your case.',
       forWhom: 'Who it’s for', youGet: 'What you get', howWeWork: 'How we work', faq: 'FAQ',

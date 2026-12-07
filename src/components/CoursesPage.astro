@@ -3,9 +3,16 @@ import Base from '../layouts/Base.astro';
 import { BOOKING } from '../config';
 import { ui, NB, type Lang } from '../i18n';
 import { courses } from '../data/offer';
+import { trainingPaths } from '../data/training';
+import PhotoStrip from './PhotoStrip.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const v = t.v2;
+const ph = v.photos;
+const coursePhotos = [
+  { src: 'pizarra', alt: ph.pizarra.alt, caption: ph.pizarra.c, w: 1600, h: 1067 },
+  { src: 'aula-selfie-1', alt: ph.aula1.alt, caption: ph.aula1.c, w: 1000, h: 1250 },
+];
 ---
 <Base lang={lang} title={`${v.courseTitle} · Ricardo Dulanto`} description={v.courseLead} altHref={lang === 'es' ? '/en/courses/' : '/cursos/'}>
   <header class="wrap page-head">
@@ -16,7 +23,32 @@ const v = t.v2;
       {courses[lang].map((c, i) => <a href={`#${c.id}`}><span class="mono">{String(i + 1).padStart(2, '0')}</span>{c.title}</a>)}
       <a href="#a-medida"><span class="mono">+</span>{v.courseCustom}</a>
     </nav>
+    <div class="c-photos"><PhotoStrip photos={coursePhotos} layout="pair" /></div>
   </header>
+  <section class="tsims" aria-labelledby="tsims-t">
+    <div class="wrap">
+      <div class="tsims-head">
+        <div>
+          <p class="eyebrow">{v.trainSims.k}</p>
+          <h2 id="tsims-t">{v.trainSims.t}</h2>
+          <p class="lead">{v.trainSims.d}</p>
+          <p class="tsims-talk">{v.trainSims.talk} <a class="link" href={BOOKING} rel="noopener" target="_blank">{v.trainSims.talkLink} <span aria-hidden="true">→</span></a></p>
+        </div>
+        <img class="draw tsims-ilus" src="/img/ilus/cursos.webp" alt="" width="1400" height="930" loading="lazy" decoding="async" />
+      </div>
+      <div class="tsims-grid">
+        {v.trainSims.items.map((s) => (
+          <a class="tsim card" href={trainingPaths[s.id as 'finder'](lang)}>
+            <span class="mono n">{s.icon}</span>
+            <p class="mono k">{s.k}</p>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            <span class="go">{s.cta} <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
   <div class="wrap list">
     {courses[lang].map((c, i) => (
       <article id={c.id} class="course">
@@ -61,6 +93,32 @@ const v = t.v2;
   </section>
 </Base>
 <style>
+  .tsims { background: var(--sand); padding: 72px 0; }
+  .tsims-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; margin-bottom: 40px; }
+  .tsims-head h2 { margin: 0 0 12px; }
+  .tsims-talk { margin: 16px 0 0; color: var(--muted); }
+  .tsims-ilus { width: 100%; height: auto; max-width: 480px; justify-self: end; }
+  .tsims-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .tsim { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink); padding: 28px; position: relative; overflow: hidden;
+    transition: transform .2s var(--ease-out), box-shadow .2s ease, border-color .2s ease; }
+  .tsim .n { position: absolute; top: 20px; right: 24px; font-size: 2.4rem; font-weight: 700; color: color-mix(in srgb, var(--mark) 55%, transparent); line-height: 1; }
+  .tsim .k { margin: 0; color: var(--accent); }
+  .tsim h3 { margin: 4px 0 0; font-size: 1.25rem; line-height: 1.25; padding-right: 48px; }
+  .tsim p:not(.k) { margin: 0; color: var(--muted); flex: 1; }
+  .tsim .go { margin-top: 12px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+  .tsim .arrow { transition: transform .2s var(--ease-out); }
+  .tsim:active { transform: scale(0.99); }
+  @media (hover: hover) and (pointer: fine) {
+    .tsim:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--muted); }
+    .tsim:hover .arrow { transform: translateX(4px); }
+  }
+  @media (max-width: 900px) {
+    .tsims-head { grid-template-columns: 1fr; }
+    .tsims-ilus { max-width: 380px; justify-self: start; }
+    .tsims-grid { grid-template-columns: 1fr; }
+  }
+
+  .c-photos { margin-top: 40px; }
   .toc { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
   .toc a { display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: baseline; padding: 12px 0; min-height: 44px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; }
   .toc a .mono { color: var(--accent); }
