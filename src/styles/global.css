@@ -8,6 +8,7 @@
   --mark: #FFC72C; --mark-hover: #F2B600; --on-mark: #16181D; /* amarillo: botón principal, punto del logo */
   --marker: #FFDA6B; /* subrayado tipo resaltador en cifras */
   --ink: #16181D; --muted: #5F646B; --bg: #FFFFFF; --card: #FFFFFF; --line: #E8E8E6; --sand: #F6F6F4;
+  --board: #EEEDE8; /* fondo claro para ilustraciones a plumón, en ambos temas */
   --radius: 14px; --max: 1160px; --header: 64px;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -114,8 +115,8 @@ section.alt { background: var(--sand); }
 
 /* Ilustraciones a plumón (WebP transparentes). En oscuro van sobre una "pizarra" clara para que el amarillo no pierda fuerza. */
 .ilus, .draw { display: block; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ilus, .draw) { background: #EEEDE8; border-radius: var(--radius); padding: 3%; box-sizing: border-box; filter: brightness(.94); } }
-:root[data-theme="dark"] :is(.ilus, .draw) { background: #EEEDE8; border-radius: var(--radius); padding: 3%; box-sizing: border-box; filter: brightness(.94); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ilus, .draw) { background: var(--board); border-radius: var(--radius); padding: 3%; box-sizing: border-box; filter: brightness(.94); } }
+:root[data-theme="dark"] :is(.ilus, .draw) { background: var(--board); border-radius: var(--radius); padding: 3%; box-sizing: border-box; filter: brightness(.94); }
 /* Efecto de dibujo: barrido suave de izquierda a derecha, solo si hay JS y movimiento. */
 @media (prefers-reduced-motion: no-preference) {
   /* Máscara con borde suave (no clip-path: IntersectionObserver no ve elementos recortados al 100 %). */

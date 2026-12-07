@@ -10,6 +10,7 @@ import { services, courses, paths } from '../data/offer';
 import { ILUS } from '../data/illustrations';
 import { publishedNotes, notePath, notesIndex } from '../lib/notes';
 import { simPaths } from '../data/simulators';
+import { trainingPaths } from '../data/training';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -19,7 +20,13 @@ const projects = (await getCollection('projects', (p) => p.data.lang === lang))
 const notes = (await publishedNotes(lang)).slice(0, 3);
 const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 const simHref = (id: string) => (id === 'sme' ? simPaths.sme : simPaths.maturity(lang));
-const doorHref = [paths.consulting(lang), paths.roles(lang), paths.projects(lang)];
+const g = v.guide;
+const guideHref = [
+  [paths.consulting(lang), simPaths.maturity(lang)],
+  [paths.courses(lang), trainingPaths.finder(lang)],
+  [paths.projects(lang), notesIndex(lang), paths.roles(lang), paths.about(lang)],
+];
+const guideIco = ['M4 20V10l8-6 8 6v10h-5v-6H9v6H4Z', 'M12 4 2 9l10 5 10-5-10-5Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5', 'M4 19h16M7 16V9m5 7V5m5 11v-4'];
 const order = ['services', 'projects', 'courses', ...(notes.length ? ['notes'] : [])];
 const ph = v.photos;
 const homePhotos = [
@@ -48,15 +55,25 @@ const idx = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
   </div>
 
   <div class="wrap">
-    <nav class="doors" aria-label={lang === 'es' ? 'Por dónde empezar' : 'Where to start'}>
-      {v.doors.map((d, i) => (
-        <a href={doorHref[i]}>
-          <span class="mono">{String(i + 1).padStart(2, '0')} · {d.k}</span>
-          <strong>{d.t}</strong>
-          <span class="go">{d.cta} <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-      ))}
-    </nav>
+    <section class="guide" aria-labelledby="guia-t">
+      <header class="guide-head">
+        <p class="eyebrow">{g.k}</p>
+        <h2 id="guia-t">{g.t}</h2>
+      </header>
+      <ol class="guide-paths">
+        {g.paths.map((p, i) => (
+          <li>
+            <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d={guideIco[i]} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p class="mono">{String(i + 1).padStart(2, '0')} · {p.k}</p>
+            <strong>{p.t}</strong>
+            <ul>
+              {p.links.map((l, j) => <li><a href={guideHref[i][j]}>{l} <span class="arrow" aria-hidden="true">→</span></a></li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <p class="guide-help"><img src="/img/outlier.webp" alt="" width="28" height="28" loading="lazy" /> <span>{g.help} <a href={BOOKING} rel="noopener" target="_blank">{g.book}</a>.</span></p>
+    </section>
     <dl class="proofs">
       {t.proofs.map((p) => (
         <div><dt class="num hl">{p.k}</dt><dd>{p.t}</dd></div>
@@ -249,12 +266,21 @@ const idx = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
   .arrow { display: inline-block; transition: transform .18s var(--ease-out); }
 
   /* Tres puertas */
-  .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; }
-  .doors a { display: flex; flex-direction: column; gap: 12px; padding: 24px 28px; color: var(--ink); text-decoration: none; transition: background-color .15s ease; }
-  .doors a + a { border-left: 1px solid var(--line); }
-  .doors strong { font-size: 1.1rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
-  .doors .go { margin-top: auto; color: var(--link); font-weight: 600; font-size: .92rem; display: inline-flex; gap: 6px; }
-  @media (hover: hover) and (pointer: fine) { .doors a:hover { background: var(--sand); } .doors a:hover .arrow { transform: translateX(3px); } }
+  .guide { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 28px; }
+  .guide-head h2 { margin: 4px 0 0; font-size: 1.35rem; }
+  .guide-paths { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .guide-paths > li { display: flex; flex-direction: column; gap: 8px; padding: 0 24px; }
+  .guide-paths > li:first-child { padding-left: 0; }
+  .guide-paths > li + li { border-left: 1px solid var(--line); }
+  .g-ico { width: 40px; height: 40px; border-radius: 50%; background: var(--sand); color: var(--ink); display: grid; place-items: center; }
+  .guide-paths .mono { margin: 4px 0 0; }
+  .guide-paths strong { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+  .guide-paths ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .guide-paths a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--link); font-weight: 600; font-size: .95rem; text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .guide-paths a:hover { text-decoration: underline; } .guide-paths a:hover .arrow { transform: translateX(3px); } }
+  .guide-help { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+  .guide-help img { flex: none; border-radius: 50%; background: var(--board); }
+  .guide-help a { color: var(--link); font-weight: 600; }
 
   .proofs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 0; }
   .proofs div { padding: 8px 24px 8px 0; }
@@ -300,11 +326,13 @@ const idx = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
     .hero { padding-top: 72px; grid-template-columns: 1fr; gap: 32px; }
     .hero-photo { order: -1; }
     .hero-photo img { max-width: 200px; }
-    .doors { grid-template-columns: 1fr; }
+    .guide { padding: 20px; }
+    .guide-paths { grid-template-columns: 1fr; }
+    .guide-paths > li { padding: 20px 0 0; }
+    .guide-paths > li + li { border-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
     .proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
     .proofs div + div:nth-child(3) { padding-left: 0; border-left: 0; }
     .creds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .doors a + a { border-left: 0; border-top: 1px solid var(--line); }
     .projects { grid-template-columns: 1fr 1fr; }
     .course-list { grid-template-columns: 1fr; }
   }
