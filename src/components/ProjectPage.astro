@@ -49,7 +49,7 @@ const home = lang === 'es' ? '/proyectos/' : '/en/projects/';
   .article { max-width: 780px; padding-top: 40px; padding-bottom: 96px; }
   .back { margin-bottom: 16px; }
   .meta { margin: 0; color: var(--muted); font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-  h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; margin: 12px 0 16px; text-wrap: balance; }
+  h1 { font-size: clamp(2.25rem, 4.6vw, 3.1rem); margin: 12px 0 16px; text-wrap: balance; }
   .summary { font-size: 1.15rem; line-height: 1.55; color: var(--muted); margin: 0 0 24px; max-width: 65ch; }
   .kpi { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .kpi strong { font-size: 1.75rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
@@ -59,7 +59,7 @@ const home = lang === 'es' ? '/proyectos/' : '/en/projects/';
   :global([data-theme="dark"]) .shot img { filter: brightness(.85); }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .shot img { filter: brightness(.85); } }
   .arch { padding: 0; border: 0; margin: 0 0 48px; }
-  .arch h2 { font-size: 1.35rem; margin: 0 0 20px; }
+  .arch h2 { font-size: 1.35rem; font-family: 'Inter Variable', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 20px; }
   .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 24px; counter-reset: s; }
   .flow li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
   .flow li + li::before { content: '→'; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 600; font-size: .95rem; line-height: 1; }
@@ -73,7 +73,7 @@ const home = lang === 'es' ? '/proyectos/' : '/en/projects/';
   .prose :global(pre) { font-family: var(--mono); font-size: .82rem; line-height: 1.6; background: var(--sand) !important; color: var(--ink) !important; border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; }
   .prose :global(pre span) { color: inherit !important; }
   .prose :global(:not(pre) > code) { font-family: var(--mono); font-size: .85em; background: var(--sand); padding: 1px 6px; border-radius: 4px; }
-  .prose :global(h2) { font-size: 1.35rem; margin-top: 2.2em; }
+  .prose :global(h2) { font-size: 1.85rem; line-height: 1.12; margin-top: 2.2em; }
   .prose :global(table) { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 16px 0; display: block; overflow-x: auto; }
   .prose :global(th), .prose :global(td) { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .prose :global(th) { color: var(--muted); font-weight: 600; font-size: .85rem; }

@@ -11,15 +11,19 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
 <div class="chat" data-chat>
   <script type="application/json" set:html={JSON.stringify(cfg)} />
   <button type="button" class="chat-fab" aria-expanded="false" aria-controls="chat-panel" data-chat-open>
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <img class="chat-ava" src="/img/outlier.webp" alt="" width="32" height="32" />
     <span>{t.open}</span>
   </button>
 
   <div id="chat-panel" class="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
     <header class="chat-head">
-      <div>
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h2 id="chat-title">{t.title}</h2>
+      <div class="chat-id">
+        <img class="chat-ava big" src="/img/outlier.webp" alt="" width="48" height="48" />
+        <div>
+          <p class="eyebrow">{t.eyebrow}</p>
+          <h2 id="chat-title">{t.title}</h2>
+          <p class="chat-tag">{t.tagline}</p>
+        </div>
       </div>
       <button type="button" class="chat-x" aria-label={t.close} data-chat-close>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -176,10 +180,13 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
 </script>
 
 <style>
-  .chat-fab { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px;
+  .chat-fab { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px 0 8px;
     border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--bg); font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
     box-shadow: var(--shadow-hover); transition: transform .14s var(--ease-out), background-color .15s ease, opacity .2s ease; }
-  .chat-fab svg { color: var(--mark); flex: none; }
+  .chat-ava { flex: none; display: block; width: 32px; height: 32px; border-radius: 50%; background: var(--board); padding: 2px; box-sizing: border-box; }
+  .chat-ava.big { width: 48px; height: 48px; padding: 3px; }
+  .chat-id { display: flex; align-items: center; gap: 12px; }
+  .chat-tag { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
   .chat-fab:active { transform: scale(0.97); }
   .chat-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) { .chat-fab:hover { transform: translateY(-2px); } }
@@ -196,7 +203,7 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
 
   .chat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 20px 20px 16px; border-bottom: 1px solid var(--line); }
   .chat-head .eyebrow { margin: 0 0 4px; }
-  .chat-head h2 { font-size: 1.1rem; letter-spacing: -0.01em; margin: 0; }
+  .chat-head h2 { font-size: 1.1rem; letter-spacing: -0.01em; font-family: 'Inter Variable', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
   .chat-x { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer;
     transition: color .15s ease, background-color .15s ease, transform .12s var(--ease-out); }
   .chat-x:active { transform: scale(0.95); }
