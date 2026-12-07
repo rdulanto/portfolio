@@ -24,6 +24,8 @@ const ui = es ? {
   disclaimer: 'Escala inspirada en modelos de madurez como DAMA-DMBOK y CMMI. Es una autoevaluación orientativa, no una certificación.',
   svcTitle: 'Por dónde empezaría', svcLead: 'En 20 minutos revisamos tu resultado juntos y te digo qué haría primero en tu caso, sin compromiso.',
   cta: 'Revisar mi resultado (20 min)', print: 'Guardar en PDF',
+  engTitle: 'Cómo lo trabajaría contigo', engDuration: 'Duración', engGet: 'Te llevas', engMore: 'Ver la consultoría completa',
+  teamNote: '¿Tu equipo necesita ponerse al día primero?', teamLink: 'Mira los cursos para equipos',
 } : {
   progress: 'Assessment progress', introTitle: '12 statements, 4 dimensions, about 3 minutes',
   sampleTitle: 'What your result looks like', sampleNote: 'Example with made-up data. At the end you get your own map, your level and 3 priorities for the next 90 days.', sampleScores: [3.3, 2, 2.7, 1.7],
@@ -35,8 +37,14 @@ const ui = es ? {
   disclaimer: 'Scale inspired by maturity models such as DAMA-DMBOK and CMMI. It is an indicative self-assessment, not a certification.',
   svcTitle: 'Where I would start', svcLead: 'In 20 minutes we review your result together and I tell you what I would do first in your case, no strings attached.',
   cta: 'Review my result (20 min)', print: 'Save as PDF',
+  engTitle: 'How I would work with you', engDuration: 'Duration', engGet: 'You get', engMore: 'See the full service',
+  teamNote: 'Does your team need to catch up first?', teamLink: 'See the team courses',
 };
-const payload = { data: maturity[lang], ui, booking: BOOKING, lang, serviceHref };
+// Ficha de cada consultoría para el bloque "Cómo lo trabajaría contigo" del resultado.
+const engagement = Object.fromEntries(services[lang].filter((s) => s.id in serviceHref).map((s) => [s.id, {
+  t: s.title, purpose: s.purpose, duration: s.duration, steps: s.steps, deliverables: s.deliverables.map((d) => d.t),
+}]));
+const payload = { data: maturity[lang], ui, booking: BOOKING, lang, serviceHref, engagement };
 const title = es ? 'Madurez en datos e IA: autoevaluación · Ricardo Dulanto' : 'Data and AI maturity self-assessment · Ricardo Dulanto';
 const description = es
   ? 'Evalúa en 3 minutos la madurez de tu empresa en estrategia, gobierno de datos, plataforma y modelos e IA generativa, y recibe 3 prioridades a 90 días.'

@@ -16,10 +16,11 @@ export interface SmeQuestion {
   hint?: string;
   options: SmeOption[] | Record<Rubro, SmeOption[]>;
   opp?: string; // oportunidad que se activa si el puntaje es 0 o 1
+  opp2?: string; // oportunidad alternativa cuando el puntaje es 1 o más
   scored: boolean;
 }
 export interface SmeOpportunity {
-  id: string; title: string | Record<Rubro, string>; gain: string | Record<Rubro, string>;
+  id: string; icon: string; title: string | Record<Rubro, string>; gain: string | Record<Rubro, string>;
   service: 'diag' | 'board' | 'auto';
 }
 
@@ -27,14 +28,14 @@ const o = (...t: string[]): SmeOption[] => t.map((x, i) => ({ t: x, pts: i }));
 
 export const sme = {
   rubros: [
-    { id: 'resto', t: 'Restaurante', d: 'Cevichería, pollería, menú, café' },
-    { id: 'farma', t: 'Farmacia', d: 'Botica o cadena pequeña' },
-    { id: 'hotel', t: 'Hotel', d: 'Hostal, hotel o casa de huéspedes' },
-    { id: 'bodega', t: 'Bodega', d: 'Bodega, minimarket o tienda' },
-  ] as { id: Rubro; t: string; d: string }[],
+    { id: 'resto', icon: 'utensils', t: 'Restaurante', d: 'Cevichería, pollería, menú, café' },
+    { id: 'farma', icon: 'pill', t: 'Farmacia', d: 'Botica o cadena pequeña' },
+    { id: 'hotel', icon: 'bed', t: 'Hotel', d: 'Hostal, hotel o casa de huéspedes' },
+    { id: 'bodega', icon: 'store', t: 'Bodega', d: 'Bodega, minimarket o tienda' },
+  ] as { id: Rubro; icon: string; t: string; d: string }[],
   questions: [
     {
-      id: 'ventas', scored: true, opp: 'registro',
+      id: 'ventas', scored: true, opp: 'registro', opp2: 'tablero',
       q: '¿Cómo registras tus ventas?',
       options: o('En un cuaderno', 'En Excel', 'En una caja o POS, sin mirar reportes', 'En un sistema y reviso sus reportes'),
     },
@@ -60,11 +61,6 @@ export const sme = {
       options: o('A mano, y a veces se pierden', 'A mano, sin perder ninguno', 'Con respuestas rápidas guardadas', 'Con un sistema que responde solo'),
     },
     {
-      id: 'numeros', scored: true, opp: 'tablero',
-      q: '¿Cada cuánto revisas los números de tu negocio?',
-      options: o('Casi nunca', 'A fin de mes', 'Cada semana', 'Cada día'),
-    },
-    {
       id: 'rubro', scored: true, opp: 'rubro',
       q: { resto: '¿Mides cuánto insumo se pierde (merma)?', farma: '¿Cómo controlas las fechas de vencimiento?', hotel: '¿Conoces tu ocupación y tarifa promedio por canal (Booking, directo, agencias)?', bodega: '¿Cómo controlas el fiado?' },
       options: {
@@ -74,20 +70,7 @@ export const sme = {
         bodega: o('De memoria', 'En un cuaderno', 'En Excel', 'En una app'),
       },
     },
-    {
-      id: 'prioridad', scored: false,
-      q: '¿Qué te gustaría resolver primero?',
-      hint: 'Esto pone tu prioridad en primer lugar del resultado.',
-      options: [
-        { t: 'Ganar más con lo que ya vendo', pts: 0 },
-        { t: 'No quedarme sin stock ni botar producto', pts: 1 },
-        { t: 'Cuadrar caja rápido y sin errores', pts: 2 },
-        { t: 'No perder pedidos ni clientes', pts: 3 },
-      ],
-    },
   ] as SmeQuestion[],
-  // prioridad elegida (índice de opción) → oportunidad que sube al primer lugar
-  priorityOpp: ['margen', 'stock', 'caja', 'whatsapp'],
   // Desempate: qué pesa más en cada rubro (primero = más importante)
   weight: {
     resto: ['margen', 'rubro', 'whatsapp', 'stock', 'caja', 'tablero', 'registro'],
@@ -98,24 +81,32 @@ export const sme = {
   // Minutos de cuadre según la respuesta a "caja" (para estimar horas al mes).
   cajaMinutes: [75, 45, 20, 5],
   opportunities: [
-    { id: 'registro', service: 'diag', title: 'Registra tus ventas sin esfuerzo', gain: 'Ver las ventas del día en tu celular, sin sumar a mano.' },
-    { id: 'margen', service: 'board', title: { resto: 'Conoce el margen de cada plato', farma: 'Conoce el margen de cada producto', hotel: 'Conoce qué canal te deja más', bodega: 'Conoce el margen de cada producto' }, gain: { resto: 'Saber qué platos empujar, cuáles subir de precio y cuáles sacar de la carta.', farma: 'Saber qué productos empujar y qué precios revisar.', hotel: 'Saber dónde invertir en publicidad y qué tarifas ajustar.', bodega: 'Saber qué productos empujar y dónde ajustar precios.' } },
-    { id: 'caja', service: 'board', title: 'Cuadra caja en minutos', gain: 'CAJA' },
-    { id: 'stock', service: 'auto', title: 'Alertas antes de que falte algo', gain: { resto: 'Comprar a tiempo y no decir “se acabó” en plena hora punta.', farma: 'Reponer a tiempo y no perder ventas por quiebre de stock.', hotel: 'Reponer antes de que el huésped lo note.', bodega: 'Reponer lo que más sale antes de que se acabe.' } },
-    { id: 'whatsapp', service: 'auto', title: 'Pedidos por WhatsApp sin perder ninguno', gain: 'Respuestas al instante y cada pedido anotado, aunque estés ocupado.' },
-    { id: 'tablero', service: 'board', title: 'Un tablero semanal de 5 minutos', gain: 'Ventas, margen y gastos en una sola vista, sin esperar al cierre de mes.' },
-    { id: 'rubro', service: 'board', title: { resto: 'Controla la merma de insumos', farma: 'Alertas de vencimiento', hotel: 'Ocupación y tarifa por canal', bodega: 'Fiado bajo control' }, gain: { resto: 'Saber cuánto se pierde y en qué insumo, para comprar mejor.', farma: 'Rotar a tiempo lo que está por vencer en vez de botarlo.', hotel: 'Ver cada semana ocupación, tarifa promedio y qué canal te trae reservas.', bodega: 'Saber quién te debe, cuánto y desde cuándo, sin depender de la memoria.' } },
+    { id: 'registro', icon: 'receipt', service: 'diag', title: 'Registra tus ventas sin esfuerzo', gain: 'Ver las ventas del día en tu celular, sin sumar a mano.' },
+    { id: 'margen', icon: 'coins', service: 'board', title: { resto: 'Conoce el margen de cada plato', farma: 'Conoce el margen de cada producto', hotel: 'Conoce qué canal te deja más', bodega: 'Conoce el margen de cada producto' }, gain: { resto: 'Saber qué platos empujar, cuáles subir de precio y cuáles sacar de la carta.', farma: 'Saber qué productos empujar y qué precios revisar.', hotel: 'Saber dónde invertir en publicidad y qué tarifas ajustar.', bodega: 'Saber qué productos empujar y dónde ajustar precios.' } },
+    { id: 'caja', icon: 'wallet', service: 'board', title: 'Cuadra caja en minutos', gain: 'CAJA' },
+    { id: 'stock', icon: 'bell', service: 'auto', title: 'Alertas antes de que falte algo', gain: { resto: 'Comprar a tiempo y no decir “se acabó” en plena hora punta.', farma: 'Reponer a tiempo y no perder ventas por quiebre de stock.', hotel: 'Reponer antes de que el huésped lo note.', bodega: 'Reponer lo que más sale antes de que se acabe.' } },
+    { id: 'whatsapp', icon: 'chat', service: 'auto', title: 'Pedidos por WhatsApp sin perder ninguno', gain: 'Respuestas al instante y cada pedido anotado, aunque estés ocupado.' },
+    { id: 'tablero', icon: 'chart', service: 'board', title: 'Un tablero semanal de 5 minutos', gain: 'Ventas, margen y gastos en una sola vista, sin esperar al cierre de mes.' },
+    { id: 'rubro', icon: 'clipboard', service: 'board', title: { resto: 'Controla la merma de insumos', farma: 'Alertas de vencimiento', hotel: 'Ocupación y tarifa por canal', bodega: 'Fiado bajo control' }, gain: { resto: 'Saber cuánto se pierde y en qué insumo, para comprar mejor.', farma: 'Rotar a tiempo lo que está por vencer en vez de botarlo.', hotel: 'Ver cada semana ocupación, tarifa promedio y qué canal te trae reservas.', bodega: 'Saber quién te debe, cuánto y desde cuándo, sin depender de la memoria.' } },
   ] as SmeOpportunity[],
   services: {
     diag: { t: 'Diagnóstico Express', d: 'En una semana reviso cómo trabajas hoy y te muestro tus 3 mejores oportunidades, con su ahorro estimado.' },
     board: { t: 'Tablero de Gestión', d: 'Un tablero con tus datos reales (ventas, margen, caja) que revisas en 5 minutos desde el celular.' },
     auto: { t: 'Automatización e IA', d: 'Alertas, respuestas y registros que trabajan solos: WhatsApp, stock, vencimientos.' },
   },
+  // Cómo trabajaríamos juntos (se muestra en el resultado)
+  steps: [
+    { t: 'Café de 30 minutos', d: 'Revisamos tu resultado y me cuentas cómo trabajas hoy. Sin costo.' },
+    { t: 'Diagnóstico Express', d: 'En una semana reviso tus números reales y confirmo cuál de las 3 oportunidades rinde más.' },
+    { t: 'Primera mejora en marcha', d: 'Implementamos esa oportunidad con tus datos y te enseño a usarla en el día a día.' },
+  ],
+  // Ejemplo ficticio que se muestra antes de empezar
+  sample: { rubro: 'Restaurante', level: 1, opps: ['margen', 'caja', 'whatsapp'] },
   levels: [
-    { max: 5, n: 1, t: 'A ojo', d: 'Tu negocio funciona por experiencia. Hay mucho por ganar con poco esfuerzo.' },
-    { max: 11, n: 2, t: 'Con registros', d: 'Ya anotas, pero tus números todavía no te dicen qué hacer.' },
-    { max: 16, n: 3, t: 'Con control', d: 'Tienes orden. El siguiente paso es verlo todo en un tablero y ahorrar tiempo.' },
-    { max: 21, n: 4, t: 'Decide con datos', d: 'Vas adelante. Lo que sigue es automatizar y sumar IA.' },
+    { max: 4, n: 1, t: 'A ojo', d: 'Tu negocio funciona por experiencia. Hay mucho por ganar con poco esfuerzo.' },
+    { max: 9, n: 2, t: 'Con registros', d: 'Ya anotas, pero tus números todavía no te dicen qué hacer.' },
+    { max: 13, n: 3, t: 'Con control', d: 'Tienes orden. El siguiente paso es verlo todo en un tablero y ahorrar tiempo.' },
+    { max: 18, n: 4, t: 'Decide con datos', d: 'Vas adelante. Lo que sigue es automatizar y sumar IA.' },
   ],
 };
 

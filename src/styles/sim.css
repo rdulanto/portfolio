@@ -109,7 +109,40 @@
 .bars .track span { display: block; height: 100%; background: var(--ink); transform-origin: left; }
 .bars li.low .track span { background: var(--mark); }
 
+
+/* Íconos en rubros y oportunidades */
+.tile-ico { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--sand); color: var(--ink); transition: background-color .15s ease; }
+.tile-ico .ico { color: inherit; width: 22px; height: 22px; }
+.opt:has(input:checked) .tile-ico { background: var(--mark); color: var(--on-mark); }
+.opp-ico { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--mark) 22%, transparent); }
+.opp-ico .ico { color: var(--ink); }
+.opps.mini li { padding: 12px; gap: 12px; align-items: center; background: var(--card); }
+.opps.mini strong { font-size: .92rem; }
+.opps.mini .opp-ico { width: 32px; height: 32px; }
+.sample-level { margin: 4px 0 0; font-weight: 600; }
+.sample .ladder { margin: 0 0 8px; }
+.sample .ladder li { font-size: .72rem; padding: 8px 4px 4px; }
+
+/* Cómo trabajaríamos (consultoría) */
+.work-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.work-steps li { display: grid; gap: 8px; align-content: start; padding: 16px 0 0; border-top: 2px solid var(--ink); }
+.work-steps .mono { color: var(--accent); }
+.work-steps strong { display: block; font-weight: 600; line-height: 1.3; }
+.work-steps p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.engage-card { padding: 28px; display: grid; gap: 4px; }
+.engage-card > .mono { color: var(--muted); margin: 0 0 4px; }
+.engage-card h4 { font-size: 1.3rem; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+.engage-card > p:not(.mono) { color: var(--muted); margin: 4px 0 20px; max-width: 60ch; }
+.engage-card .work-steps { margin-bottom: 24px; }
+.gets { list-style: none; padding: 0; margin: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.gets li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .88rem; font-weight: 500; }
+.engage-card .link { justify-self: start; min-height: 40px; display: inline-flex; align-items: center; }
+.team-note { margin: 20px 0 0; color: var(--muted); }
+.team-note .link { display: inline-flex; align-items: center; min-height: 40px; }
+
 @media (max-width: 720px) {
+  .work-steps { grid-template-columns: 1fr; }
+  .engage-card { padding: 20px; }
   .sim-wrap { padding-top: 24px; padding-bottom: 64px; }
   .sim { padding: 24px 20px; border-radius: 12px; }
   .opts.grid-2, .intro-grid, .viz { grid-template-columns: 1fr; }
@@ -139,7 +172,7 @@
 
 /* Guardar en PDF: solo el resultado */
 @media print {
-  header.top, footer, .consent, .page-head .ctas, .sim-nav, .band-box .ctas, .skip { display: none !important; }
+  header.top, footer, .consent, .page-head .ctas, .sim-nav, .band-box .ctas, .skip, .team-note { display: none !important; }
   body { background: #fff; color: #000; }
   .sim { border: 0; padding: 0; max-width: none; }
   .band-box { background: none; color: #000; border: 1px solid #ccc; }
