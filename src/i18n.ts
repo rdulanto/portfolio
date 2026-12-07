@@ -153,6 +153,7 @@ export const ui = {
       closeTitle: '¿Un proyecto o un rol?',
       closeLead: 'Para un proyecto, cuéntame el problema de negocio. Para un rol, revisa mi experiencia y conversemos.',
       seeRoles: 'Ver roles',
+      askOutlier: '¿Prefieres escribir primero? Pregúntale a Outlier',
       // Consultoría
       consTitle: 'Consultoría en datos e IA',
       consLead: 'Cuatro servicios para pasar de ideas a resultados medibles. Todos empiezan con una llamada de 20 minutos y pueden adaptarse a tu caso.',
@@ -333,6 +334,7 @@ export const ui = {
       closeTitle: 'A project or a role?',
       closeLead: 'For a project, tell me the business problem. For a role, review my experience and let’s talk.',
       seeRoles: 'See roles',
+      askOutlier: 'Rather write first? Ask Outlier',
       consTitle: 'Data & AI consulting',
       consLead: 'Four services to go from ideas to measurable results. All start with a 20-minute call and can be adapted to your case.',
       forWhom: 'Who it’s for', youGet: 'What you get', howWeWork: 'How we work', faq: 'FAQ',

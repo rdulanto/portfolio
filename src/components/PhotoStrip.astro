@@ -2,6 +2,11 @@
 // Franja de fotos reales (sin IA generativa: solo desenfoque de fondo y retoques puntuales).
 export interface Photo { src: string; alt: string; caption: string; w: number; h: number }
 const { photos, layout = 'mosaic' } = Astro.props as { photos: Photo[]; layout?: 'mosaic' | 'pair' };
+// Cada foto lleva un trazo distinto, en una esquina distinta.
+const doodles: Record<string, [string, string]> = {
+  pizarra: ['pizarra', 's-tl'], 'aula-selfie-2': ['aula2', 's-tl'], 'campus-noche': ['campus', 's-tr'],
+  'laptop-codigo': ['laptop', 's-br'], 'aula-selfie-1': ['aula1', 's-tr'],
+};
 ---
 <div class={`strip ${layout}`}>
   {photos.map((p, i) => (
@@ -10,13 +15,14 @@ const { photos, layout = 'mosaic' } = Astro.props as { photos: Photo[]; layout?:
         <source srcset={`/img/fotos/${p.src}.webp`} type="image/webp" />
         <img src={`/img/fotos/${p.src}.jpg`} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
       </picture>
+      {doodles[p.src] && <img class={`sticker draw ${doodles[p.src][1]}`} src={`/img/trazos/${doodles[p.src][0]}.webp`} alt="" width="360" height="360" loading="lazy" aria-hidden="true" />}
       <figcaption>{p.caption}</figcaption>
     </figure>
   ))}
 </div>
 <style>
   .strip { display: grid; gap: 16px; margin: 0; }
-  figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  figure { position: relative; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   picture { display: block; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--sand); }
   img { display: block; width: 100%; height: 100%; object-fit: cover; }
   figcaption { font-size: .85rem; line-height: 1.4; color: var(--muted); }

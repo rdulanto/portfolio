@@ -22,10 +22,13 @@ const fitData = { groups: R.fit.groups, ui: R.fit.ui, linkedin: SITE.linkedin, u
         <a class="btn btn-ghost" href={BOOKING} rel="noopener" target="_blank">{t.ctaShort}</a>
       </div>
     </div>
-    <picture class="portrait">
-      <source srcset="/img/ricardo-dulanto-roles.webp" type="image/webp" />
-      <img src="/img/ricardo-dulanto-roles.jpg" alt="Ricardo Dulanto" width="800" height="1000" />
-    </picture>
+    <div class="portrait">
+      <picture>
+        <source srcset="/img/ricardo-dulanto-roles.webp" type="image/webp" />
+        <img src="/img/ricardo-dulanto-roles.jpg" alt="Ricardo Dulanto" width="800" height="1000" />
+      </picture>
+      <img class="sticker draw" src="/img/trazos/audifonos.webp" alt="" width="360" height="360" loading="lazy" aria-hidden="true" />
+    </div>
   </header>
   <div class="wrap">
     <section class="card-30" aria-labelledby="ficha">
@@ -186,7 +189,8 @@ const fitData = { groups: R.fit.groups, ui: R.fit.ui, linkedin: SITE.linkedin, u
     .fit-result { padding: 20px; }
   }
   .head-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: end; }
-  .portrait img { width: 100%; max-width: 320px; margin-left: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+  .portrait { position: relative; width: 100%; max-width: 320px; margin-left: auto; }
+  .portrait picture img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
   .proofs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 32px 0; }
   .proofs div { padding-right: 24px; }
   .proofs div + div { padding-left: 24px; border-left: 1px solid var(--line); }
@@ -211,7 +215,7 @@ const fitData = { groups: R.fit.groups, ui: R.fit.ui, linkedin: SITE.linkedin, u
   @media (max-width: 720px) {
     .head-grid { grid-template-columns: 1fr; }
     .portrait { order: -1; }
-    .portrait img { max-width: 200px; margin: 0; }
+    .portrait { max-width: 200px; margin: 0; }
     .proofs { grid-template-columns: 1fr; }
     .proofs div, .proofs div + div { padding: 16px 0; border-left: 0; border-top: 1px solid var(--line); }
   }

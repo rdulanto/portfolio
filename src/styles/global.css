@@ -132,3 +132,15 @@ section.alt { background: var(--sand); }
 
 /* Texto solo para lectores de pantalla. */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Stickers a plumón junto a cada foto real: cada foto lleva su propio trazo (Higgsfield, sin tocar la foto). */
+:root .sticker.draw { position: absolute; z-index: 2; left: -24px; bottom: -20px; width: clamp(72px, 34%, 128px); height: auto; aspect-ratio: 1;
+  padding: 14px; box-sizing: border-box; background: var(--board); border-radius: 50%; filter: none; box-shadow: var(--shadow-hover); rotate: -6deg; pointer-events: none; }
+:root .sticker.s-tr { left: auto; bottom: auto; right: -18px; top: -18px; rotate: 7deg; }
+:root .sticker.s-tl { bottom: auto; top: -18px; rotate: -8deg; }
+:root .sticker.s-br { left: auto; right: -18px; rotate: 5deg; }
+@media (max-width: 960px) {
+  :root .sticker.draw { width: 72px; padding: 9px; left: 8px; top: 8px; bottom: auto; }
+  :root .sticker.s-tr, :root .sticker.s-br { left: auto; right: 8px; top: 8px; bottom: auto; }
+  :root .portrait .sticker.draw { width: 64px; left: auto; right: -12px; top: auto; bottom: -12px; }
+}
