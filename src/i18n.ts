@@ -145,7 +145,7 @@ export const ui = {
       ],
     },
     back: '← Volver a proyectos',
-    code: 'Código', demo: 'Dashboard en vivo', archTitle: 'Cómo está construido', stackTitle: 'Stack',
+    code: 'Código', demo: 'Dashboard en vivo', dashboard: 'Ver el dashboard', archTitle: 'Cómo está construido', stackTitle: 'Stack',
   },
   en: {
     htmlTitle: 'Ricardo Dulanto · AI, ML & Data Governance Consultant',
@@ -284,6 +284,6 @@ export const ui = {
       ],
     },
     back: '← Back to projects',
-    code: 'Code', demo: 'Live dashboard', archTitle: 'How it is built', stackTitle: 'Stack',
+    code: 'Code', demo: 'Live dashboard', dashboard: 'See the dashboard', archTitle: 'How it is built', stackTitle: 'Stack',
   },
 } as const;

@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { ui, type Lang } from '../i18n';
+import RecDashboard from './RecDashboard.astro';
 const { entry, altHref } = Astro.props;
 const lang = entry.data.lang as Lang;
 const t = ui[lang];
@@ -18,8 +19,9 @@ const home = lang === 'es' ? '/proyectos/' : '/en/projects/';
       <p class="kpi"><strong class="num hl">{entry.data.kpi}</strong><span>{entry.data.kpiText}</span></p>
     )}
     <div class="links">
+      {entry.data.dashboard && <a class="btn btn-primary" href="#dashboard">{t.dashboard} <span class="arrow" aria-hidden="true">↓</span></a>}
       {entry.data.demo && <a class="btn btn-primary" href={entry.data.demo} rel="noopener" target="_blank">{t.demo} <span class="arrow" aria-hidden="true">→</span></a>}
-      {entry.data.repo && <a class={`btn ${entry.data.demo ? 'btn-ghost' : 'btn-primary'}`} href={entry.data.repo} rel="noopener" target="_blank">{t.code}</a>}
+      {entry.data.repo && <a class={`btn ${entry.data.demo || entry.data.dashboard ? 'btn-ghost' : 'btn-primary'}`} href={entry.data.repo} rel="noopener" target="_blank">{t.code}</a>}
     </div>
     {entry.data.image && <div class="shot"><img src={entry.data.image} alt={entry.data.title} /></div>}
     {entry.data.pipeline.length > 0 && (
@@ -39,6 +41,7 @@ const home = lang === 'es' ? '/proyectos/' : '/en/projects/';
         )}
       </section>
     )}
+    {entry.data.dashboard === 'recomendador' && <RecDashboard lang={lang} />}
     <div class="prose"><Content /></div>
   </article>
 </Base>
