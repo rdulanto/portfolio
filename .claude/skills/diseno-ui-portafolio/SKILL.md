@@ -18,7 +18,8 @@ marca de Rick ya están tomadas.
   oscuro `--accent #8A6400` solo para etiquetas e índices. Los enlaces usan `--link` (grafito). Nunca
   texto amarillo sobre fondo blanco.
   (hover `--accent-ink #0B4855`). Modo oscuro opcional con los tokens de `src/styles/global.css`.
-- Tipografía: **Inter Variable** (`@fontsource-variable/inter`) para todo el texto, y **JetBrains Mono
+- Tipografía: títulos H1 y H2 en **Instrument Serif** 400 (`--display`, aprobada por Rick el 2026-12-07);
+  el resto en **Inter Variable** (`@fontsource-variable/inter`) para todo el texto, y **JetBrains Mono
   Variable** (`--mono`) solo para etiquetas técnicas: categorías, índices 01/02, fechas, duraciones y stack
   (clases `.eyebrow`, `.mono`, `.tag`). Aprobado por Rick el 2026-11-23. No añadir otra familia.
 - Minimalista y muy profesional. Bilingüe ES/EN: toda vista existe en los dos idiomas y ambas

@@ -221,7 +221,7 @@ const idx = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
   .status { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; padding: 4px 12px 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font-size: .82rem; font-weight: 500; line-height: 1.5; }
   .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--mark); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark) 30%, transparent); flex: none; }
-  h1 { font-size: clamp(2.5rem, 6.4vw, 4.75rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; max-width: 17ch; margin-bottom: 24px; text-wrap: balance; }
+  h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1; max-width: 17ch; margin-bottom: 24px; text-wrap: balance; }
   .hero-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; color: var(--muted); max-width: 56ch; margin: 0 0 40px; }
   .arrow { display: inline-block; transition: transform .18s var(--ease-out); }
 
@@ -265,7 +265,7 @@ const idx = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
   .note .arrow { color: var(--link); }
   @media (hover: hover) and (pointer: fine) { .note:hover h3 { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 4px; } .note:hover .arrow { transform: translateX(3px); } }
 
-  .close h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); letter-spacing: -0.03em; margin-bottom: 16px; max-width: 18ch; }
+  .close h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); margin-bottom: 16px; max-width: 18ch; }
   .close .lead { margin-bottom: 32px; }
 
   @media (max-width: 1279px) {
