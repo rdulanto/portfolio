@@ -93,7 +93,7 @@ export const ui = {
         k: 'Diagnóstico gratuito', t: 'Mide dónde estás antes de invertir', d: 'Dos simuladores interactivos que te dan un resultado al instante. No piden datos de contacto ni guardan tus respuestas.',
         items: [
           { id: 'sme', k: 'Pymes · 2 min', t: '¿Qué tan claro tienes tu negocio en números?', d: 'Para restaurantes, farmacias, hoteles y bodegas. Tu nivel y tus 3 oportunidades principales.', cta: 'Hacer el autodiagnóstico' },
-          { id: 'maturity', k: 'Empresas · 5 min', t: '¿Qué tan madura está tu empresa en datos e IA?', d: 'Seis dimensiones, un mapa de brechas y 3 prioridades para los próximos 90 días.', cta: 'Evaluar mi empresa' },
+          { id: 'maturity', k: 'Empresas · 3 min', t: '¿Qué tan madura está tu empresa en datos e IA?', d: 'Cuatro dimensiones, un mapa de brechas y 3 prioridades para los próximos 90 días.', cta: 'Evaluar mi empresa' },
         ],
       },
       doors: [
@@ -236,7 +236,7 @@ export const ui = {
       sims: {
         k: 'Free assessment', t: 'Measure where you stand before you invest', d: 'An interactive self-assessment with an instant result. It asks for no contact details and does not store your answers.',
         items: [
-          { id: 'maturity', k: 'Companies · 5 min', t: 'How mature is your company in data and AI?', d: 'Six dimensions, a gap map and 3 priorities for the next 90 days.', cta: 'Assess my company' },
+          { id: 'maturity', k: 'Companies · 3 min', t: 'How mature is your company in data and AI?', d: 'Four dimensions, a gap map and 3 priorities for the next 90 days.', cta: 'Assess my company' },
         ],
       },
       doors: [
