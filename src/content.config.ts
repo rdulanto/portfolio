@@ -17,6 +17,7 @@ const projects = defineCollection({
     thumb: z.string().optional(),
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
+    dashboard: z.enum(['recomendador']).optional(), // dashboard estático dentro de la página del proyecto
     kpi: z.string().optional(), // cifra principal que se destaca en la tarjeta
     kpiText: z.string().optional(),
     // Diagrama de arquitectura: etapas de datos → proceso → modelo → producto.
