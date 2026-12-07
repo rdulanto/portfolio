@@ -186,6 +186,15 @@ export function initSme(root: HTMLElement) {
 /* Madurez en datos e IA                                               */
 /* ------------------------------------------------------------------ */
 
+// Íconos de trazo fino (estilo Lucide, licencia ISC), en currentColor.
+const ICONS: Record<string, string> = {
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+};
+const icon = (id: string) => `<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id] ?? ''}</svg>`;
+
 function radar(dims: Any[], scores: number[], label: string) {
   const W = 320, C = W / 2, R = 125, n = dims.length;
   const pt = (i: number, v: number) => {
@@ -221,8 +230,17 @@ export function initMaturity(root: HTMLElement) {
       <div class="intro">
         <h2 tabindex="-1" data-focus>${esc(D.ui.introTitle)}</h2>
         <p class="lead">${esc(D.ui.introLead)}</p>
-        <ol class="dim-list">${dims.map((d, i) => `<li><span class="mono">${pad(i + 1)}</span>${esc(d.t)}</li>`).join('')}</ol>
-        <div class="ctas"><button type="button" class="btn btn-primary" data-start>${esc(D.ui.start)} <span class="arrow" aria-hidden="true">→</span></button></div>
+        <div class="intro-grid">
+          <div>
+            <ol class="dim-list">${dims.map((d) => `<li>${icon(d.icon)}<span>${esc(d.t)}</span></li>`).join('')}</ol>
+            <div class="ctas"><button type="button" class="btn btn-primary" data-start>${esc(D.ui.start)} <span class="arrow" aria-hidden="true">→</span></button></div>
+          </div>
+          <figure class="sample" aria-label="${esc(D.ui.sampleTitle)}">
+            <p class="mono">${esc(D.ui.sampleTitle)}</p>
+            ${radar(dims, D.ui.sampleScores, D.ui.radarLabel)}
+            <figcaption>${esc(D.ui.sampleNote)}</figcaption>
+          </figure>
+        </div>
       </div>`, false);
   }
 
@@ -232,7 +250,7 @@ export function initMaturity(root: HTMLElement) {
     swap(stage, `
       ${progress(i + 1, dims.length, D.ui.progress)}
       <div class="q">
-        <p class="eyebrow">${esc(D.ui.dimension)} ${pad(i + 1)}</p>
+        <p class="eyebrow q-eyebrow">${icon(d.icon)}${esc(D.ui.dimension)} ${pad(i + 1)} / ${pad(dims.length)}</p>
         <h2 tabindex="-1" data-focus>${esc(d.t)}</h2>
         <p class="hint">${esc(D.ui.howTrue)}</p>
         <ol class="scale-legend mono" aria-hidden="true">${scale.map((s, k) => `<li><b>${k + 1}</b> ${esc(s)}</li>`).join('')}</ol>
@@ -277,7 +295,7 @@ export function initMaturity(root: HTMLElement) {
         <div class="viz">
           ${radar(dims, scores, D.ui.radarLabel)}
           <ul class="bars">
-            ${dims.map((d, i) => `<li class="${prio.includes(i) ? 'low' : ''}"><span>${esc(d.t)}</span><span class="num">${fmt.format(scores[i])}</span><span class="track" aria-hidden="true"><span style="transform:scaleX(${(scores[i] / 5).toFixed(3)})"></span></span></li>`).join('')}
+            ${dims.map((d, i) => `<li class="${prio.includes(i) ? 'low' : ''}"><span class="bar-name">${icon(d.icon)}${esc(d.t)}</span><span class="num">${fmt.format(scores[i])}</span><span class="track" aria-hidden="true"><span style="transform:scaleX(${(scores[i] / 5).toFixed(3)})"></span></span></li>`).join('')}
           </ul>
         </div>
         <h3 class="sub">${esc(D.ui.prioTitle)}</h3>

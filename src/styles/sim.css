@@ -39,9 +39,19 @@
 .sim-nav .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 
 /* Intro de madurez */
-.dim-list { list-style: none; padding: 0; margin: 0 0 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
-.dim-list li { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 500; }
-.dim-list .mono { color: var(--accent); }
+.intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; margin-top: 24px; }
+.dim-list { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 0; }
+.dim-list li { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 500; }
+.ico { flex: none; color: var(--accent); }
+.sample { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sand); display: grid; gap: 8px; }
+.sample .mono { margin: 0; }
+.sample .radar { max-width: 300px; }
+.sample .radar .area { fill: color-mix(in srgb, var(--mark) 25%, transparent); stroke-dasharray: 4 3; }
+.sample figcaption { color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.q-eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.q-eyebrow .ico { width: 18px; height: 18px; }
+.bar-name { display: inline-flex; align-items: center; gap: 8px; }
+.bar-name .ico { width: 18px; height: 18px; }
 
 /* Escala 1-5 */
 .scale-legend { list-style: none; padding: 0; margin: 16px 0 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; text-transform: none; letter-spacing: 0; }
@@ -102,7 +112,7 @@
 @media (max-width: 720px) {
   .sim-wrap { padding-top: 24px; padding-bottom: 64px; }
   .sim { padding: 24px 20px; border-radius: 12px; }
-  .opts.grid-2, .dim-list, .viz { grid-template-columns: 1fr; }
+  .opts.grid-2, .intro-grid, .viz { grid-template-columns: 1fr; }
   .opt.tile { min-height: 0; }
   .ladder li { font-size: .75rem; padding: 10px 4px 8px; }
   .sim-nav .btn, .band-box .btn { width: 100%; }
