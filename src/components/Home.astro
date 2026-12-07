@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
 import ServiceCard from './ServiceCard.astro';
+import PhotoStrip from './PhotoStrip.astro';
 import { BOOKING, SITE } from '../config';
 import { ui, type Lang } from '../i18n';
 import { services, courses, paths } from '../data/offer';
@@ -19,6 +20,13 @@ const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { year: '
 const simHref = (id: string) => (id === 'sme' ? simPaths.sme : simPaths.maturity(lang));
 const doorHref = [paths.consulting(lang), paths.roles(lang), paths.projects(lang)];
 const order = ['services', 'projects', 'courses', ...(notes.length ? ['notes'] : [])];
+const ph = v.photos;
+const homePhotos = [
+  { src: 'pizarra', alt: ph.pizarra.alt, caption: ph.pizarra.c, w: 1600, h: 1067 },
+  { src: 'aula-selfie-2', alt: ph.aula2.alt, caption: ph.aula2.c, w: 1000, h: 1250 },
+  { src: 'campus-noche', alt: ph.campus.alt, caption: ph.campus.c, w: 1000, h: 1250 },
+  { src: 'laptop-codigo', alt: ph.laptop.alt, caption: ph.laptop.c, w: 1200, h: 900 },
+];
 const idx = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
 ---
 <Base lang={lang}>
@@ -57,6 +65,16 @@ const idx = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
       {t.credLine.map((c) => <li class="mono">{c}</li>)}
     </ul>
   </div>
+
+  <section class="photos-sec" aria-labelledby="fotos-t">
+    <div class="wrap">
+      <header class="sec-head">
+        <div><p class="eyebrow">{ph.k}</p><h2 id="fotos-t">{ph.t}</h2></div>
+        <p class="lead">{ph.d}</p>
+      </header>
+      <PhotoStrip photos={homePhotos} />
+    </div>
+  </section>
 
   <section id="diagnostico" class="sims-sec">
     <div class="wrap">

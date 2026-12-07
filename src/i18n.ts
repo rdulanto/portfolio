@@ -89,6 +89,14 @@ export const ui = {
     consent: { text: 'Uso Google Analytics para saber qué contenido es útil. ¿Aceptas cookies de analítica?', yes: 'Aceptar', no: 'Rechazar' },
     cats: { guia: 'Guía práctica', investigacion: 'Investigación' },
     v2: {
+      photos: {
+        k: 'Fuera de la pantalla', t: 'Donde hago el trabajo', d: 'Clases, laboratorio y código. Fotos reales, sin bancos de imágenes.',
+        pizarra: { alt: 'Ricardo Dulanto frente a una pizarra con el ciclo de machine learning dibujado a mano', c: 'Semana 5 en clase: de la ingesta de datos al dashboard.' },
+        aula2: { alt: 'Ricardo Dulanto con sus alumnos en un laboratorio de cómputo', c: 'Laboratorio con mis alumnos.' },
+        aula1: { alt: 'Ricardo Dulanto con un grupo de alumnos en un laboratorio de cómputo', c: 'Otra sección, otro laboratorio.' },
+        campus: { alt: 'Ricardo Dulanto trabajando con su laptop al aire libre, de noche', c: 'Con la laptop, al aire libre.' },
+        laptop: { alt: 'Laptop con un notebook de Python que detecta outliers con la regla del IQR', c: 'Python en pantalla: outliers con la regla del IQR.' },
+      },
       sims: {
         k: 'Diagnóstico gratuito', t: 'Mide dónde estás antes de invertir', d: 'Dos simuladores interactivos que te dan un resultado al instante. No piden datos de contacto ni guardan tus respuestas.',
         items: [
@@ -233,6 +241,14 @@ export const ui = {
     consent: { text: 'I use Google Analytics to learn which content is useful. Accept analytics cookies?', yes: 'Accept', no: 'Decline' },
     cats: { guia: 'Practical guide', investigacion: 'Research' },
     v2: {
+      photos: {
+        k: 'Off screen', t: 'Where the work happens', d: 'Classes, labs and code. Real photos, no stock images.',
+        pizarra: { alt: 'Ricardo Dulanto in front of a whiteboard with the machine learning cycle drawn by hand', c: 'Week 5 in class: from data ingestion to the dashboard.' },
+        aula2: { alt: 'Ricardo Dulanto with students in a computer lab', c: 'Lab session with my students.' },
+        aula1: { alt: 'Ricardo Dulanto with a group of students in a computer lab', c: 'Another section, another lab.' },
+        campus: { alt: 'Ricardo Dulanto working on a laptop outdoors at night', c: 'Laptop out, outdoors.' },
+        laptop: { alt: 'Laptop showing a Python notebook that flags outliers with the IQR rule', c: 'Python on screen: outliers with the IQR rule.' },
+      },
       sims: {
         k: 'Free assessment', t: 'Measure where you stand before you invest', d: 'An interactive self-assessment with an instant result. It asks for no contact details and does not store your answers.',
         items: [
