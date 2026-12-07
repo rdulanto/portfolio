@@ -112,14 +112,17 @@ section.alt { background: var(--sand); }
   *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; animation: none !important; }
 }
 
-/* Ilustraciones a plumón (PNG/WebP transparentes). En oscuro se invierten conservando el amarillo. */
+/* Ilustraciones a plumón (WebP transparentes). En oscuro van sobre una "pizarra" clara para que el amarillo no pierda fuerza. */
 .ilus, .draw { display: block; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ilus, .draw) { filter: invert(1) hue-rotate(180deg) brightness(.92); } }
-:root[data-theme="dark"] :is(.ilus, .draw) { filter: invert(1) hue-rotate(180deg) brightness(.92); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ilus, .draw) { background: #EEEDE8; border-radius: var(--radius); padding: 3%; box-sizing: border-box; filter: brightness(.94); } }
+:root[data-theme="dark"] :is(.ilus, .draw) { background: #EEEDE8; border-radius: var(--radius); padding: 3%; box-sizing: border-box; filter: brightness(.94); }
 /* Efecto de dibujo: barrido suave de izquierda a derecha, solo si hay JS y movimiento. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .draw { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.65, 0, .35, 1); }
-  .js .draw.drawn { clip-path: inset(0 0 0 0); }
+  /* Máscara con borde suave (no clip-path: IntersectionObserver no ve elementos recortados al 100 %). */
+  .js .draw { -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0; transition: -webkit-mask-position 1.6s cubic-bezier(.65, 0, .35, 1), mask-position 1.6s cubic-bezier(.65, 0, .35, 1); }
+  .js .draw.drawn { -webkit-mask-position: 0 0; mask-position: 0 0; }
 }
 
 /* Texto solo para lectores de pantalla. */

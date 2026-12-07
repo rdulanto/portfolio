@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { ui, type Lang } from '../i18n';
 import { publishedNotes, notePath } from '../lib/notes';
+import { noteCovers, ILUS } from '../data/illustrations';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const notes = await publishedNotes(lang);
@@ -14,10 +15,13 @@ const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { year: '
     <p class="lead">{t.notesLead}</p>
     {notes.length === 0 && <p>{lang === 'es' ? 'El primer artículo llega muy pronto.' : 'The first article is coming soon.'}</p>}
     {notes.map((n) => (
-      <a class="item" href={notePath(lang, n.data.slug)}>
+      <a class={`item${noteCovers[n.data.ref] ? ' has-cover' : ''}`} href={notePath(lang, n.data.slug)}>
+        {noteCovers[n.data.ref] && <img class="thumb draw" src={noteCovers[n.data.ref]} alt="" width={ILUS.w} height={ILUS.h} loading="lazy" decoding="async" />}
+        <div>
         <p class="mono"><span class="cat">{t.cats[n.data.category]}</span> · <time datetime={n.data.date.toISOString()}>{fmt.format(n.data.date)}</time></p>
         <h2>{n.data.title}{n.data.draft && <span class="tag">draft</span>}</h2>
         <p>{n.data.summary}</p>
+        </div>
       </a>
     ))}
   </section>
@@ -32,5 +36,9 @@ const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { year: '
   @media (hover: hover) and (pointer: fine) { .item:hover h2 { color: var(--accent); } }
   .item p { color: var(--muted); margin: 0; }
   .mono { margin: 0; }
+  .item.has-cover { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: center; }
+  .thumb { width: 100%; height: auto; transition: transform .3s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .item:hover .thumb { transform: rotate(-1.5deg) scale(1.03); } }
+  @media (max-width: 600px) { .item.has-cover { grid-template-columns: 1fr; gap: 12px; } .thumb { max-width: 260px; } }
   .cat { color: var(--accent); }
 </style>

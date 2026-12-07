@@ -89,6 +89,17 @@ export const ui = {
     consent: { text: 'Uso Google Analytics para saber qué contenido es útil. ¿Aceptas cookies de analítica?', yes: 'Aceptar', no: 'Rechazar' },
     cats: { guia: 'Guía práctica', investigacion: 'Investigación' },
     v2: {
+      mural: {
+        k: 'Cómo trabajo', t: 'De datos sueltos a decisiones que sí se usan.',
+        d: 'Casi todos los proyectos que he liderado siguen el mismo camino. Primero ordeno las fuentes, después pongo reglas y dueños, y recién ahí construyo el tablero, el modelo o el asistente.',
+        alt: 'Dibujo a plumón: bases de datos, hojas de cálculo y documentos pasan por un catálogo, un control de calidad y un dueño, y terminan en un tablero, un modelo y un asistente.',
+        steps: [
+          { t: 'Ordenar las fuentes', d: 'Qué datos hay, dónde viven y cuáles importan para la decisión.' },
+          { t: 'Gobernar', d: 'Catálogo, reglas de calidad y un dueño de negocio para cada dato crítico.' },
+          { t: 'Construir lo que se usa', d: 'Tableros, modelos en producción o asistentes con IA, medidos contra el negocio.' },
+        ],
+        cta: 'Cuéntame tu caso en 20 minutos',
+      },
       trainSims: {
         k: 'Antes de elegir un curso', t: '¿No sabes por dónde empezar?', d: 'Tres simuladores rápidos para saber qué necesita tu equipo. Te dan un resultado al instante y, si quieres, lo revisamos juntos en 20 minutos.',
         items: [
@@ -242,6 +253,17 @@ export const ui = {
     consent: { text: 'I use Google Analytics to learn which content is useful. Accept analytics cookies?', yes: 'Accept', no: 'Decline' },
     cats: { guia: 'Practical guide', investigacion: 'Research' },
     v2: {
+      mural: {
+        k: 'How I work', t: 'From scattered data to decisions people actually use.',
+        d: 'Almost every project I have led follows the same path. First I put the sources in order, then I add rules and owners, and only then do I build the dashboard, the model or the assistant.',
+        alt: 'Marker drawing: databases, spreadsheets and documents go through a catalog, a quality check and an owner, and end in a dashboard, a model and an assistant.',
+        steps: [
+          { t: 'Sort out the sources', d: 'What data exists, where it lives and which of it matters for the decision.' },
+          { t: 'Govern', d: 'A catalog, quality rules and a business owner for every critical data element.' },
+          { t: 'Build what gets used', d: 'Dashboards, models in production or AI assistants, measured against the business.' },
+        ],
+        cta: 'Tell me about your case in 20 minutes',
+      },
       trainSims: {
         k: 'Before choosing a course', t: 'Not sure where to start?', d: 'Three quick simulators to find out what your team needs. You get a result right away and, if you like, we review it together in 20 minutes.',
         items: [
