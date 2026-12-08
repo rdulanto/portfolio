@@ -9,7 +9,7 @@ tags: [Regulation, Responsible AI, Data governance]
 category: guia
 ---
 
-When I led data engineering at a microfinance bank, we had ten machine learning models in production: risk, collections, sales, customers and FX. If I were in that seat today, the first thing I would ask is which of those models fall into the new regulation’s high-risk category. And the answer would not be "none".
+When I was Deputy Manager of Data Engineering at a microfinance bank, we had ten machine learning models in production: risk, collections, sales, customers and FX. If I were in that seat today, the first thing I would ask is which of those models fall into the new regulation’s high-risk category. And the answer would not be "none".
 
 That is why I am writing this. On 9 September 2025 Peru published [Supreme Decree 115-2025-PCM](https://busquedas.elperuano.pe/dispositivo/NL/2436426-1), the regulation of Law 31814 on artificial intelligence. It took effect in January 2026, and for companies in finance, health, education, justice and security the one-year compliance window already closed in September 2026.
 

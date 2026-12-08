@@ -7,6 +7,7 @@ import { ui, type Lang } from '../i18n';
 import { SITE, BOOKING } from '../config';
 import { paths } from '../data/offer';
 import { notesIndex } from '../lib/notes';
+import { simPaths } from '../data/simulators';
 
 interface Props { lang: Lang; title?: string; description?: string; altHref?: string; image?: string }
 const { lang, title, description, altHref, image = '/img/ricardo-dulanto.jpg' } = Astro.props;
@@ -15,11 +16,15 @@ const home = lang === 'es' ? '/' : '/en/';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const links = [
   { href: paths.consulting(lang), label: t.nav.services },
+  { href: paths.projects(lang), label: t.nav.cases },
+  { href: simPaths.maturity(lang), label: t.nav.diag },
   { href: paths.courses(lang), label: t.nav.courses },
-  { href: paths.projects(lang), label: t.nav.projects },
+  { href: paths.about(lang), label: t.nav.about },
+];
+const footLinks = [
+  ...links,
   { href: notesIndex(lang), label: t.nav.notes },
   { href: paths.roles(lang), label: t.nav.roles },
-  { href: paths.about(lang), label: t.nav.about },
 ];
 const here = Astro.url.pathname;
 ---
@@ -87,7 +92,7 @@ const here = Astro.url.pathname;
         <p>{t.footerTag}</p>
       </div>
       <nav class="foot-links" aria-label={t.nav.footer}>
-        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        {footLinks.map((l) => <a href={l.href}>{l.label}</a>)}
         <a href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a>
         <a href={SITE.github} rel="noopener" target="_blank">GitHub</a>
       </nav>
