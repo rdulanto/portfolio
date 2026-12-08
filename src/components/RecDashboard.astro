@@ -1,0 +1,303 @@
+---
+// Dashboard estático del proyecto de recomendación. Los datos salen del repo recomendador-retail
+// (reports/dashboard.json) y los gráficos se dibujan en SVG al compilar: no necesita servidor.
+import d from '../data/recomendador.json';
+import { type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+const nf = new Intl.NumberFormat(es ? 'es-PE' : 'en-US');
+const n = (x: number) => nf.format(x);
+const pct = (x: number, dig = 1) => `${(x * 100).toFixed(dig)}%`;
+const gbp = (x: number) => `£${n(Math.round(x))}`;
+
+const t = es ? {
+  title: 'Dashboard', lead: 'Todo lo que sigue se calculó con el código del repositorio. Los nombres de producto están en inglés, como en la fuente.',
+  kpi: ['Líneas de factura', 'Clientes', 'Productos', 'Ventas (GBP)'], kpiNote: 'de 1.07 millones de líneas crudas',
+  clean: '1. Limpieza: de dónde se van las filas', rows: 'filas',
+  steps: { 'Datos crudos': 'Datos crudos', 'Sin código de cliente': 'Sin código de cliente', 'Facturas anuladas (empiezan con C)': 'Facturas anuladas', 'Cantidad o precio no positivos': 'Cantidad o precio no positivos', 'Códigos que no son productos (envío, comisiones, ajustes)': 'Envíos, comisiones y ajustes', 'Filas duplicadas exactas': 'Duplicados exactos' } as Record<string, string>,
+  monthly: '2. Ventas por mes', monthlyNote: 'Noviembre es el pico de ambos años: la tienda vende sobre todo artículos de regalo y decoración.',
+  hist: '3. Valor del pedido y atípicos (IQR)', histNote: (u: string, p: string, s: string) => `Todo pedido sobre ${u} es atípico por la regla de 1.5 × IQR. Son el ${p} de los pedidos pero el ${s} de las ventas: no son errores, son compras mayoristas, así que se quedan en el análisis.`,
+  histAxis: 'Valor del pedido (GBP, escala logarítmica)', out: 'Atípicos',
+  anova: '4. ¿El ticket cambia según el país? (ANOVA)', median: 'Mediana del pedido',
+  anovaNote: (f: string, e: string) => `ANOVA de una vía sobre el logaritmo del valor: F = ${f}, p < 0.001. La diferencia es real, pero pequeña: el país explica el ${e} de la variación del ticket. Welch y Kruskal-Wallis dan lo mismo; Francia y Alemania no se distinguen entre sí.`,
+  models: '5. ¿Qué modelo recomienda mejor?', modelsNote: (k: string) => `Evaluado en compras de septiembre a diciembre de 2011, que ningún modelo vio. Se mide si acierta productos que el cliente compra por primera vez. Hit@10: el cliente compró al menos uno de los 10 recomendados.`,
+  cols: ['Modelo', 'Hit@10', 'Precisión@10', 'NDCG@10', 'Catálogo cubierto'],
+  models_es: { 'Popularidad reciente': 'Popularidad reciente', 'Filtrado colaborativo ítem-ítem': 'Filtrado colaborativo ítem-ítem', 'Factorización de matrices (ALS)': 'Factorización de matrices (ALS)' } as Record<string, string>,
+  tune: '6. Ajuste de hiperparámetros (ALS)', tuneNote: (c: number) => `${c} combinaciones probadas en una validación previa (junio a agosto de 2011). Cada celda es el mejor NDCG@10 para ese par; la marcada es la elegida.`, factors: 'Factores', alpha: 'Alpha',
+  who: '7. Predicción: recomendaciones por cliente', pick: 'Elige un cliente', buys: 'Lo que más compra', times: 'pedidos', recs: 'Top 10 recomendado', because: 'porque compró',
+  orders: 'pedidos', clientLabel: (id: number, c: string, o: number) => `Cliente ${id} · ${c} · ${o} pedidos`,
+} : {
+  title: 'Dashboard', lead: 'Everything below was computed with the code in the repository. Product names are in English, as in the source.',
+  kpi: ['Invoice lines', 'Customers', 'Products', 'Sales (GBP)'], kpiNote: 'out of 1.07 million raw lines',
+  clean: '1. Cleaning: where the rows go', rows: 'rows',
+  steps: { 'Datos crudos': 'Raw data', 'Sin código de cliente': 'No customer ID', 'Facturas anuladas (empiezan con C)': 'Cancelled invoices', 'Cantidad o precio no positivos': 'Non-positive quantity or price', 'Códigos que no son productos (envío, comisiones, ajustes)': 'Postage, fees and adjustments', 'Filas duplicadas exactas': 'Exact duplicates' } as Record<string, string>,
+  monthly: '2. Sales by month', monthlyNote: 'November is the peak in both years: the store mostly sells gifts and home decor.',
+  hist: '3. Order value and outliers (IQR)', histNote: (u: string, p: string, s: string) => `Any order above ${u} is an outlier by the 1.5 × IQR rule. They are ${p} of orders but ${s} of sales: not errors but wholesale buying, so they stay in the analysis.`,
+  histAxis: 'Order value (GBP, log scale)', out: 'Outliers',
+  anova: '4. Does order value change by country? (ANOVA)', median: 'Median order',
+  anovaNote: (f: string, e: string) => `One-way ANOVA on log order value: F = ${f}, p < 0.001. The difference is real but small: country explains ${e} of the variation. Welch and Kruskal-Wallis agree; France and Germany are not different from each other.`,
+  models: '5. Which model recommends best?', modelsNote: (k: string) => `Evaluated on September to December 2011 purchases, which no model saw. It measures hits on products the customer buys for the first time. Hit@10: the customer bought at least one of the 10 recommended.`,
+  cols: ['Model', 'Hit@10', 'Precision@10', 'NDCG@10', 'Catalog coverage'],
+  models_es: { 'Popularidad reciente': 'Recent popularity', 'Filtrado colaborativo ítem-ítem': 'Item-item collaborative filtering', 'Factorización de matrices (ALS)': 'Matrix factorization (ALS)' } as Record<string, string>,
+  tune: '6. Hyperparameter tuning (ALS)', tuneNote: (c: number) => `${c} combinations tested on an earlier validation window (June to August 2011). Each cell is the best NDCG@10 for that pair; the marked one was chosen.`, factors: 'Factors', alpha: 'Alpha',
+  who: '7. Prediction: recommendations per customer', pick: 'Pick a customer', buys: 'What they buy most', times: 'orders', recs: 'Top 10 recommended', because: 'because they bought',
+  orders: 'orders', clientLabel: (id: number, c: string, o: number) => `Customer ${id} · ${c} · ${o} orders`,
+};
+
+const country: Record<string, string> = es
+  ? { 'United Kingdom': 'Reino Unido', Germany: 'Alemania', France: 'Francia', EIRE: 'Irlanda', Otros: 'Otros', Spain: 'España', Belgium: 'Bélgica', Netherlands: 'Países Bajos', Switzerland: 'Suiza', Portugal: 'Portugal', Norway: 'Noruega', Italy: 'Italia', Australia: 'Australia', Sweden: 'Suecia', Denmark: 'Dinamarca', Finland: 'Finlandia', Austria: 'Austria', Japan: 'Japón', Cyprus: 'Chipre', 'Channel Islands': 'Islas del Canal' }
+  : { EIRE: 'Ireland', Otros: 'Other' };
+const cn = (c: string) => country[c] ?? c;
+
+// 2. Ventas por mes
+const months = d.mensual;
+const maxV = Math.max(...months.map((m) => m.ventas));
+const W = 720, H = 220, padB = 28, padT = 12, bw = W / months.length;
+const mlabel = (m: string) => new Date(`${m}-15`).toLocaleDateString(es ? 'es-PE' : 'en-US', { month: 'short', year: '2-digit' });
+
+// 3. Histograma
+const hist = d.histograma.filter((h) => h.pedidos > 0);
+const maxH = Math.max(...hist.map((h) => h.pedidos));
+const hb = W / hist.length;
+const cut = d.iqr.limite_superior;
+
+// 4. ANOVA
+const grp = d.anova.grupos;
+const maxM = Math.max(...grp.map((g) => g.mediana));
+
+// 5. Modelos
+const prueba = d.modelos.prueba;
+const best = prueba.reduce((a, b) => (b['ndcg@10'] > a['ndcg@10'] ? b : a));
+
+// 6. Rejilla
+const factores = [...new Set(d.modelos.als.map((r) => r.factores))].sort((a, b) => a - b);
+const alphas = [...new Set(d.modelos.als.map((r) => r.alpha))].sort((a, b) => a - b);
+const cell = (f: number, a: number) => Math.max(...d.modelos.als.filter((r) => r.factores === f && r.alpha === a).map((r) => r['ndcg@10']));
+const vals = factores.flatMap((f) => alphas.map((a) => cell(f, a)));
+const lo = Math.min(...vals), hi = Math.max(...vals);
+const chosen = d.modelos.mejor.als;
+
+// 7. Clientes
+const clientes = d.clientes.map((c) => ({ ...c, pais: cn(c.pais) }));
+const first = clientes[0];
+const payload = { clientes, because: t.because, times: t.times };
+---
+<section class="dash" id="dashboard" aria-labelledby="dash-title">
+  <h2 id="dash-title">{t.title}</h2>
+  <p class="note">{t.lead}</p>
+
+  <dl class="kpis">
+    <div><dt>{t.kpi[0]}</dt><dd class="num">{n(d.kpis.lineas_limpias)}</dd><span>{t.kpiNote}</span></div>
+    <div><dt>{t.kpi[1]}</dt><dd class="num">{n(d.kpis.clientes)}</dd></div>
+    <div><dt>{t.kpi[2]}</dt><dd class="num">{n(d.kpis.productos)}</dd></div>
+    <div><dt>{t.kpi[3]}</dt><dd class="num">{gbp(d.kpis.ventas)}</dd></div>
+  </dl>
+
+  <h3>{t.clean}</h3>
+  <ol class="funnel">
+    {d.limpieza.map((s, i) => (
+      <li>
+        <span class="lbl">{t.steps[s.regla] ?? s.regla}</span>
+        <span class="track"><span class="fill" style={`width:${(100 * s.filas_restantes) / d.kpis.lineas_crudas}%`}></span></span>
+        <span class="val num">{i === 0 ? n(s.filas_restantes) : `−${n(s.filas_quitadas)}`}</span>
+      </li>
+    ))}
+  </ol>
+
+  <h3>{t.monthly}</h3>
+  <figure class="chart">
+    <svg viewBox={`-28 0 ${W + 56} ${H}`} role="img" aria-label={t.monthly}>
+      {months.map((m, i) => {
+        const h = ((H - padB - padT) * m.ventas) / maxV;
+        const peak = m.mes.endsWith('-11');
+        return (
+          <g>
+            <rect x={i * bw + 3} y={H - padB - h} width={bw - 6} height={h} rx="2" class={peak ? 'bar hi' : 'bar'}><title>{`${mlabel(m.mes)}: ${gbp(m.ventas)}`}</title></rect>
+            {(i % 3 === 0) && <text x={i * bw + bw / 2} y={H - 8} text-anchor="middle" class={i % 6 === 0 ? 'ax' : 'ax odd'}>{mlabel(m.mes)}</text>}
+          </g>
+        );
+      })}
+    </svg>
+    <figcaption>{t.monthlyNote}</figcaption>
+  </figure>
+
+  <h3>{t.hist}</h3>
+  <figure class="chart">
+    <svg viewBox={`-28 0 ${W + 56} ${H}`} role="img" aria-label={t.histAxis}>
+      {hist.map((h, i) => {
+        const hh = ((H - padB - padT) * h.pedidos) / maxH;
+        const o = h.desde >= cut * 0.99;
+        return (
+          <g>
+            <rect x={i * hb + 2} y={H - padB - hh} width={hb - 4} height={hh} rx="2" class={o ? 'bar hi' : 'bar'}><title>{`${gbp(h.desde)} – ${gbp(h.hasta)}: ${n(h.pedidos)}`}</title></rect>
+            {(i % 2 === 0) && <text x={i * hb} y={H - 8} text-anchor="middle" class={i % 4 === 0 ? 'ax' : 'ax odd'}>{gbp(h.desde)}</text>}
+          </g>
+        );
+      })}
+    </svg>
+    <figcaption>
+      <span class="legend"><i class="sw"></i>{t.out} (&gt; {gbp(cut)})</span>
+      {t.histNote(gbp(cut), `${d.iqr.pct_atipicos}%`, `${d.iqr.pct_ventas_atipicos}%`)}
+    </figcaption>
+  </figure>
+
+  <h3>{t.anova}</h3>
+  <ul class="hbars">
+    {grp.map((g) => (
+      <li>
+        <span class="lbl">{cn(g.mercado)}</span>
+        <span class="track"><span class="fill" style={`width:${(100 * g.mediana) / maxM}%`}></span></span>
+        <span class="val num">{gbp(g.mediana)}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="cap">{t.median}. {t.anovaNote(String(d.anova.f), pct(d.anova.eta2, 0))}</p>
+
+  <h3>{t.models}</h3>
+  <div class="table">
+    <table>
+      <thead><tr>{t.cols.map((c, i) => <th scope="col" class={[i ? 'num' : '', i === 2 ? 'opt' : ''].join(' ')}>{c}</th>)}</tr></thead>
+      <tbody>
+        {prueba.map((m) => (
+          <tr class={m === best ? 'best' : ''}>
+            <th scope="row">{t.models_es[m.modelo] ?? m.modelo}</th>
+            <td class="num">{pct(m['hit@10'], 1)}</td>
+            <td class="num opt">{pct(m['precision@10'], 1)}</td>
+            <td class="num">{m['ndcg@10'].toFixed(3)}</td>
+            <td class="num">{pct(m.cobertura, 0)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">{t.modelsNote('10')}</p>
+
+  <h3>{t.tune}</h3>
+  <div class="table">
+    <table class="heat">
+      <thead><tr><th scope="col">{t.factors} \ {t.alpha}</th>{alphas.map((a) => <th scope="col" class="num">{a}</th>)}</tr></thead>
+      <tbody>
+        {factores.map((f) => (
+          <tr>
+            <th scope="row" class="num">{f}</th>
+            {alphas.map((a) => {
+              const v = cell(f, a);
+              const on = f === chosen.factores && a === chosen.alpha;
+              return <td class={on ? 'num on' : 'num'} style={`--o:${((v - lo) / (hi - lo || 1)).toFixed(2)}`}>{v.toFixed(3)}</td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">{t.tuneNote(d.modelos.als.length)}</p>
+
+  <h3>{t.who}</h3>
+  <div class="who" data-rec>
+    <label class="pick">
+      <span>{t.pick}</span>
+      <select>
+        {clientes.map((c, i) => <option value={i}>{t.clientLabel(c.id, c.pais, c.pedidos)}</option>)}
+      </select>
+    </label>
+    <div class="cols">
+      <div>
+        <p class="mono">{t.buys}</p>
+        <ol class="buys">{first.compra_mas.map((x) => <li><span>{x.producto}</span><span class="num">{x.veces} {t.times}</span></li>)}</ol>
+      </div>
+      <div>
+        <p class="mono">{t.recs}</p>
+        <ol class="recs">{first.recomendados.map((x) => <li><strong>{x.producto}</strong><span>{t.because} {x.porque}</span></li>)}</ol>
+      </div>
+    </div>
+    <script type="application/json" set:html={JSON.stringify(payload)} />
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rec]').forEach((box) => {
+    const data = JSON.parse(box.querySelector('script[type="application/json"]')!.textContent!);
+    const sel = box.querySelector('select')!;
+    const buys = box.querySelector('.buys')!;
+    const recs = box.querySelector('.recs')!;
+    const li = (a: string, b: string, strong = false) => {
+      const el = document.createElement('li');
+      const x = document.createElement(strong ? 'strong' : 'span');
+      x.textContent = a;
+      const y = document.createElement('span');
+      y.textContent = b;
+      if (!strong) y.className = 'num';
+      el.append(x, y);
+      return el;
+    };
+    sel.addEventListener('change', () => {
+      const c = data.clientes[Number(sel.value)];
+      buys.replaceChildren(...c.compra_mas.map((x: any) => li(x.producto, `${x.veces} ${data.times}`)));
+      recs.replaceChildren(...c.recomendados.map((x: any) => li(x.producto, `${data.because} ${x.porque}`, true)));
+    });
+  });
+</script>
+
+<style>
+  .dash { padding: 0; border: 0; margin: 0 0 48px; scroll-margin-top: calc(var(--header) + 16px); }
+  .dash h2 { font-size: 1.35rem; margin: 0 0 8px; }
+  .dash h3 { font-size: 1.05rem; margin: 48px 0 16px; }
+  .note, .cap, figcaption { color: var(--muted); font-size: .9rem; line-height: 1.5; max-width: 65ch; margin: 0; }
+  .cap { margin-top: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; }
+  .kpis div { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .kpis dt { font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .kpis dd { margin: 0; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+  .kpis span { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+
+  .funnel, .hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .funnel li, .hbars li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 6.5rem; gap: 12px; align-items: center; font-size: .9rem; }
+  .lbl { color: var(--ink); }
+  .val { text-align: right; color: var(--muted); }
+  .track { height: 12px; background: var(--sand); border-radius: 999px; overflow: hidden; }
+  .fill { display: block; height: 100%; background: var(--ink); border-radius: 999px; }
+  .hbars li:first-child .fill { background: var(--mark); }
+
+  .chart { margin: 0; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .bar { fill: var(--muted); opacity: .55; }
+  .bar.hi { fill: var(--mark); opacity: 1; }
+  .ax { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+  figcaption { margin-top: 12px; }
+  .legend { display: inline-flex; align-items: center; gap: 8px; margin-right: 8px; color: var(--ink); font-weight: 600; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; background: var(--mark); display: inline-block; }
+
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); }
+  thead th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  td.num, th.num { text-align: right; }
+  tbody th { font-weight: 500; }
+  tr.best th, tr.best td { font-weight: 650; }
+  tr.best th::after { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mark); margin-left: 8px; vertical-align: middle; }
+  .heat td { background: color-mix(in srgb, var(--mark) calc(var(--o) * 70%), transparent); color: var(--ink); }
+  .heat td.on { outline: 2px solid var(--ink); outline-offset: -2px; font-weight: 650; }
+
+  .who { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .pick { display: flex; flex-direction: column; gap: 8px; font-size: .85rem; font-weight: 600; margin-bottom: 24px; }
+  select { min-height: 44px; font: inherit; font-weight: 500; font-size: .95rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; max-width: 100%; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; }
+  .cols .mono { margin: 0 0 12px; }
+  /* :global porque el script reemplaza estos elementos al cambiar de cliente. */
+  .buys, .recs { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; font-size: .9rem; }
+  .buys :global(li span:first-child) { margin-right: 8px; }
+  .buys :global(li .num), .recs :global(li span) { color: var(--muted); }
+  .recs :global(li span) { display: block; font-size: .8rem; line-height: 1.4; }
+  .recs :global(strong) { font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .funnel li, .hbars li { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+    .funnel .track, .hbars .track { grid-column: 1 / -1; grid-row: 2; }
+    .cols { grid-template-columns: 1fr; gap: 24px; }
+    .who { padding: 16px; }
+    .ax { font-size: 22px; }
+    .ax.odd, .opt { display: none; }
+  }
+</style>

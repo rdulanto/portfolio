@@ -1,5 +1,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
 
 :root {
   /* Paleta D (Rick, 2026-11-23): fondo blanco, grafito y un toque de amarillo. */
@@ -8,7 +10,10 @@
   --mark: #FFC72C; --mark-hover: #F2B600; --on-mark: #16181D; /* amarillo: botón principal, punto del logo */
   --marker: #FFDA6B; /* subrayado tipo resaltador en cifras */
   --ink: #16181D; --muted: #5F646B; --bg: #FFFFFF; --card: #FFFFFF; --line: #E8E8E6; --sand: #F6F6F4;
+  --board: #EEEDE8; /* fondo claro para ilustraciones a plumón, en ambos temas */
+  --alert: #9A2B2B; --alert-bg: #FBE9E7; /* solo para avisos (un uso en la home) */
   --radius: 14px; --max: 1160px; --header: 64px;
+  --display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -25,6 +30,7 @@
     --ink: #ECECEA; --muted: #A0A4AA; --bg: #121316; --card: #1A1C20; --line: #2A2D33; --sand: #1F2126;
     --shadow-hover: 0 6px 20px -12px rgb(0 0 0 / .6);
     --band: #1F2126; --band-ink: #ECECEA; --band-muted: #A0A4AA; --band-line: #30333A; --band-accent: #FFC72C;
+    --alert: #F4A3A3; --alert-bg: rgb(240 138 138 / .14);
     color-scheme: dark;
   }
 }
@@ -34,6 +40,7 @@
   --ink: #ECECEA; --muted: #A0A4AA; --bg: #121316; --card: #1A1C20; --line: #2A2D33; --sand: #1F2126;
   --shadow-hover: 0 6px 20px -12px rgb(0 0 0 / .6);
   --band: #1F2126; --band-ink: #ECECEA; --band-muted: #A0A4AA; --band-line: #30333A; --band-accent: #FFC72C;
+  --alert: #F4A3A3; --alert-bg: rgb(240 138 138 / .14);
   color-scheme: dark;
 }
 
@@ -49,8 +56,9 @@ a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; height: auto; display: block; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .5em; font-weight: 650; }
-h1 { line-height: 1.08; letter-spacing: -0.025em; }
-h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); letter-spacing: -0.025em; }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+h1 { line-height: 1.04; }
+h2 { font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.08; }
 h3 { font-size: 1.1rem; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
 section { padding: 88px 0; border-top: 1px solid var(--line); }
 .lead { color: var(--muted); max-width: 65ch; margin: 0; font-size: 1.05rem; line-height: 1.55; }
@@ -61,7 +69,7 @@ section { padding: 88px 0; border-top: 1px solid var(--line); }
 section.alt { background: var(--sand); }
 /* Cabecera de páginas internas. */
 .page-head { padding-top: 72px; padding-bottom: 56px; border-bottom: 1px solid var(--line); }
-.page-head h1 { font-size: clamp(2.25rem, 5.2vw, 3.75rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; max-width: 20ch; margin: 0 0 20px; text-wrap: balance; }
+.page-head h1 { font-size: clamp(2.5rem, 5.8vw, 4.25rem); line-height: 1.02; max-width: 20ch; margin: 0 0 20px; text-wrap: balance; }
 .page-head .lead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); max-width: 60ch; }
 .page-head .ctas { margin-top: 32px; }
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -112,5 +120,30 @@ section.alt { background: var(--sand); }
   *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; animation: none !important; }
 }
 
+/* Ilustraciones a plumón (WebP transparentes). En oscuro van sobre una "pizarra" clara para que el amarillo no pierda fuerza. */
+.ilus, .draw { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ilus, .draw) { background: var(--board); border-radius: var(--radius); padding: 3%; box-sizing: border-box; filter: brightness(.94); } }
+:root[data-theme="dark"] :is(.ilus, .draw) { background: var(--board); border-radius: var(--radius); padding: 3%; box-sizing: border-box; filter: brightness(.94); }
+/* Efecto de dibujo: barrido suave de izquierda a derecha, solo si hay JS y movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Máscara con borde suave (no clip-path: IntersectionObserver no ve elementos recortados al 100 %). */
+  .js .draw { -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0; transition: -webkit-mask-position 1.6s cubic-bezier(.65, 0, .35, 1), mask-position 1.6s cubic-bezier(.65, 0, .35, 1); }
+  .js .draw.drawn { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
 /* Texto solo para lectores de pantalla. */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Stickers a plumón junto a cada foto real: cada foto lleva su propio trazo (Higgsfield, sin tocar la foto). */
+:root .sticker.draw { position: absolute; z-index: 2; left: -24px; bottom: -20px; width: clamp(72px, 34%, 128px); height: auto; aspect-ratio: 1;
+  padding: 14px; box-sizing: border-box; background: var(--board); border-radius: 50%; filter: none; box-shadow: var(--shadow-hover); rotate: -6deg; pointer-events: none; }
+:root .sticker.s-tr { left: auto; bottom: auto; right: -18px; top: -18px; rotate: 7deg; }
+:root .sticker.s-tl { bottom: auto; top: -18px; rotate: -8deg; }
+:root .sticker.s-br { left: auto; right: -18px; rotate: 5deg; }
+@media (max-width: 960px) {
+  :root .sticker.draw { width: 72px; padding: 9px; left: 8px; top: 8px; bottom: auto; }
+  :root .sticker.s-tr, :root .sticker.s-br { left: auto; right: 8px; top: 8px; bottom: auto; }
+  :root .portrait .sticker.draw { width: 64px; left: auto; right: -12px; top: auto; bottom: -12px; }
+}

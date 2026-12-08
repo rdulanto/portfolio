@@ -24,14 +24,34 @@ const v = t.v2;
       <div><p class="mono">{v.custom.k}</p><h2>{v.custom.t}</h2><p>{v.custom.d}</p></div>
       <a class="btn btn-ghost" href={BOOKING} rel="noopener" target="_blank">{v.custom.cta}</a>
     </div>
+    <section class="mural-sec" aria-labelledby="mural-t">
+      <p class="eyebrow">{v.mural.k}</p>
+      <h2 id="mural-t">{v.mural.t}</h2>
+      <p class="lead">{v.mural.d}</p>
+      <img class="mural draw" src="/img/ilus/mural.webp" alt={v.mural.alt} width="2000" height="857" loading="lazy" decoding="async" />
+      <ol class="mural-steps">
+        {v.mural.steps.map((st, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><strong>{st.t}</strong><p>{st.d}</p></li>)}
+      </ol>
+      <div class="ctas"><a class="btn btn-primary" href={BOOKING} rel="noopener" target="_blank">{v.mural.cta} <span aria-hidden="true">→</span></a></div>
+    </section>
   </div>
 </Base>
 <style>
   .body { padding-top: 56px; padding-bottom: 96px; }
   .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .custom { margin-top: 24px; display: flex; gap: 24px 48px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 32px; background: var(--sand); border-radius: var(--radius); }
-  .custom h2 { margin: 8px 0; font-size: 1.35rem; }
+  .custom h2 { margin: 8px 0; font-size: 1.35rem; font-family: 'Inter Variable', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.01em; }
   .custom p:not(.mono) { margin: 0; color: var(--muted); max-width: 60ch; }
   .custom .mono { margin: 0; color: var(--accent); }
+  .mural-sec { margin-top: 88px; padding-top: 56px; border-top: 1px solid var(--line); }
+  .mural-sec h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); max-width: 24ch; margin: 0 0 8px; }
+  .mural-sec .lead { margin: 0 0 32px; }
+  .mural { width: 100%; height: auto; margin: 0 auto 40px; }
+  .mural-steps { list-style: none; padding: 0; margin: 0 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .mural-steps li { border-top: 2px solid var(--ink); padding-top: 16px; display: grid; gap: 6px; }
+  .mural-steps .mono { color: var(--accent); }
+  .mural-steps strong { font-size: 1.1rem; font-weight: 600; }
+  .mural-steps p { margin: 0; color: var(--muted); }
+  @media (max-width: 720px) { .mural-steps { grid-template-columns: 1fr; } }
   @media (max-width: 720px) { .svc-grid { grid-template-columns: 1fr; } .custom { padding: 24px; } .custom .btn { width: 100%; } }
 </style>
