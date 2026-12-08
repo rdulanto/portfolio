@@ -4,8 +4,8 @@ export const NB = { github: 'https://github.com/rdulanto/material-docente-ia/blo
 
 export const ui = {
   es: {
-    htmlTitle: 'Ricardo Dulanto · Analytics, Machine Learning e IA',
-    description: 'Líder en Analytics, Machine Learning e IA con más de 14 años en banca y microfinanzas. Head of Analytics, ML/AI Manager y consultor. Proyectos con código y dashboards.',
+    htmlTitle: 'Ricardo Dulanto · Analytics y ML para finanzas y retail',
+    description: 'Modelos de riesgo, cobranza, fraude y ventas en producción para bancos, microfinancieras, fintech y retail. Más de 14 años en BI, analítica y ML.',
     nav: { cases: 'Casos', diag: 'Diagnóstico gratis', services: 'Consultoría', courses: 'Cursos', roles: 'Roles', about: 'Sobre mí', projects: 'Proyectos', notes: 'Blog', credentials: 'Credenciales', contact: 'Contacto', label: 'Principal', menu: 'Abrir menú', footer: 'Enlaces' },
     skip: 'Ir al contenido', switchLabel: 'Read in English', themeLabel: 'Cambiar tema claro u oscuro',
     ctaShort: 'Agendar llamada', ctaSecondary: 'Ver perfil en LinkedIn',
@@ -239,8 +239,8 @@ export const ui = {
     code: 'Código', demo: 'Dashboard en vivo', dashboard: 'Ver el dashboard', archTitle: 'Cómo está construido', stackTitle: 'Stack',
   },
   en: {
-    htmlTitle: 'Ricardo Dulanto · Analytics, Machine Learning & AI',
-    description: 'Analytics, Machine Learning and AI leader with 14+ years in banking and microfinance. Head of Analytics, ML/AI Manager and consultant. Projects with code and dashboards.',
+    htmlTitle: 'Ricardo Dulanto · Analytics & ML for finance and retail',
+    description: 'Risk, collections, fraud and sales models in production for banks, microfinance, fintech and retail. 14+ years in BI, analytics and ML.',
     nav: { cases: 'Case studies', diag: 'Free assessment', services: 'Consulting', courses: 'Courses', roles: 'Roles', about: 'About', projects: 'Projects', notes: 'Blog', credentials: 'Credentials', contact: 'Contact', label: 'Main', menu: 'Open menu', footer: 'Links' },
     skip: 'Skip to content', switchLabel: 'Leer en español', themeLabel: 'Switch light or dark theme',
     ctaShort: 'Book a call', ctaSecondary: 'View LinkedIn profile',
