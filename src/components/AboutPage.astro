@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { BOOKING, SITE } from '../config';
 import { ui, type Lang } from '../i18n';
 import { paths } from '../data/offer';
+import PhotoStrip from './PhotoStrip.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const v = t.v2;
@@ -51,10 +52,25 @@ const v = t.v2;
     </div>
   </section>
 
+  <section class="photos-sec" aria-labelledby="fotos-t">
+    <div class="wrap">
+      <header class="sec-head">
+        <div><p class="eyebrow">03 · {v.photos.k}</p><h2 id="fotos-t">{v.photos.t}</h2></div>
+        <p class="lead">{v.photos.d}</p>
+      </header>
+      <PhotoStrip photos={[
+        { src: 'pizarra', alt: v.photos.pizarra.alt, caption: v.photos.pizarra.c, w: 1600, h: 1067 },
+        { src: 'aula-selfie-2', alt: v.photos.aula2.alt, caption: v.photos.aula2.c, w: 1000, h: 1250 },
+        { src: 'campus-noche', alt: v.photos.campus.alt, caption: v.photos.campus.c, w: 1000, h: 1250 },
+        { src: 'laptop-codigo', alt: v.photos.laptop.alt, caption: v.photos.laptop.c, w: 1200, h: 900 },
+      ]} />
+    </div>
+  </section>
+
   <section id="credenciales">
     <div class="wrap">
       <header class="sec-head">
-        <div><p class="eyebrow">03 · {t.credTitle}</p><h2>{t.credTitle}</h2></div>
+        <div><p class="eyebrow">04 · {t.credTitle}</p><h2>{t.credTitle}</h2></div>
         <p class="lead">{t.credLead}</p>
       </header>
       <div class="creds">

@@ -11,6 +11,7 @@
   --marker: #FFDA6B; /* subrayado tipo resaltador en cifras */
   --ink: #16181D; --muted: #5F646B; --bg: #FFFFFF; --card: #FFFFFF; --line: #E8E8E6; --sand: #F6F6F4;
   --board: #EEEDE8; /* fondo claro para ilustraciones a plumón, en ambos temas */
+  --alert: #9A2B2B; --alert-bg: #FBE9E7; /* solo para avisos (un uso en la home) */
   --radius: 14px; --max: 1160px; --header: 64px;
   --display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -29,6 +30,7 @@
     --ink: #ECECEA; --muted: #A0A4AA; --bg: #121316; --card: #1A1C20; --line: #2A2D33; --sand: #1F2126;
     --shadow-hover: 0 6px 20px -12px rgb(0 0 0 / .6);
     --band: #1F2126; --band-ink: #ECECEA; --band-muted: #A0A4AA; --band-line: #30333A; --band-accent: #FFC72C;
+    --alert: #F4A3A3; --alert-bg: rgb(240 138 138 / .14);
     color-scheme: dark;
   }
 }
@@ -38,6 +40,7 @@
   --ink: #ECECEA; --muted: #A0A4AA; --bg: #121316; --card: #1A1C20; --line: #2A2D33; --sand: #1F2126;
   --shadow-hover: 0 6px 20px -12px rgb(0 0 0 / .6);
   --band: #1F2126; --band-ink: #ECECEA; --band-muted: #A0A4AA; --band-line: #30333A; --band-accent: #FFC72C;
+  --alert: #F4A3A3; --alert-bg: rgb(240 138 138 / .14);
   color-scheme: dark;
 }
 
