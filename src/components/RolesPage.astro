@@ -34,7 +34,7 @@ const fitData = { groups: R.fit.groups, ui: R.fit.ui, linkedin: SITE.linkedin, u
     <section class="card-30" aria-labelledby="ficha">
       <p class="eyebrow" id="ficha">{R.card.k}</p>
       <dl>
-        {R.card.rows.map((r) => <div><dt class="mono">{r.k}</dt><dd>{r.v}</dd></div>)}
+        {R.card.rows.map((r) => <div class={r.v.length > 40 ? 'wide' : undefined}><dt class="mono">{r.k}</dt><dd>{r.v}</dd></div>)}
       </dl>
     </section>
     <dl class="proofs">
@@ -214,5 +214,17 @@ const fitData = { groups: R.fit.groups, ui: R.fit.ui, linkedin: SITE.linkedin, u
     .portrait { max-width: 200px; margin: 0; }
     .proofs { grid-template-columns: 1fr; }
     .proofs div, .proofs div + div { padding: 16px 0; border-left: 0; border-top: 1px solid var(--line); }
+  }
+  /* Móvil: las cifras ya están en el inicio y en las competencias; la ficha va en 2 columnas */
+  @media (max-width: 720px) {
+    .proofs { display: none; }
+    .portrait { max-width: 140px; }
+    .card-30 dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+    .card-30 dl > div.wide { grid-column: 1 / -1; }
+    .card-30 dd { font-size: .92rem; }
+    .comp-row { padding: 14px 0; gap: 4px; }
+    .comp-row > span:nth-child(2) { font-size: .92rem; }
+    #competencias .sec-head .lead { display: none; }
+    .comp .link { min-height: 44px; }
   }
 </style>

@@ -33,7 +33,7 @@ export const recruiters = {
         { c: 'Plataforma de datos en Azure', e: 'Ingesta diaria de +30 GB y +100 tablas, de 10 horas a 45 minutos, con Data Factory, Databricks y Synapse.', l: null },
         { c: 'IA generativa', e: 'Asistente de búsqueda sobre la Ley 29733 y su reglamento, con búsqueda híbrida y evaluación medida.', l: { t: 'Proyecto: asistente de datos personales', h: proj('es', 'asistente-ley-datos-personales') } },
         { c: 'Gobierno de datos e IA', e: 'Reglas de calidad y validación antes de cada ejecución de modelos; datos personales según la Ley 29733; guías públicas sobre la Ley 31814 de IA.', l: { t: 'Nota: Ley 31814', h: '/blog/ley-31814-que-debe-hacer-una-empresa/' } },
-        { c: 'Liderazgo y formación', e: '10 personas a cargo directo en CRM y experiencia del cliente (7 canales); coordinación de 5 a 10 especialistas y proveedores en datos; 1,000+ profesionales formados desde 2009.', l: null },
+        { c: 'Liderazgo y formación', e: '10 personas a cargo directo en CRM y experiencia del cliente (7 canales); coordinación de 5 a 10 especialistas y proveedores en datos; 1,000+ profesionales formados desde 2009.', l: { t: 'Cursos que dicto', h: '/cursos/' } },
       ],
     },
     fit: {
@@ -113,7 +113,7 @@ export const recruiters = {
         { c: 'Data platform on Azure', e: 'Daily ingestion of 30+ GB and 100+ tables, cut from 10 hours to 45 minutes, with Data Factory, Databricks and Synapse.', l: null },
         { c: 'Generative AI', e: 'Search assistant over Peru’s data protection law and its regulation, with hybrid search and measured evaluation.', l: { t: 'Project: data protection assistant', h: proj('en', 'data-protection-assistant') } },
         { c: 'Data and AI governance', e: 'Quality rules and validation before every model run; personal data under Peru’s Law 29733; public guides on Peru’s AI Law 31814.', l: { t: 'Note: AI Law 31814', h: '/en/blog/peru-ai-law-31814-what-companies-must-do/' } },
-        { c: 'Leadership and enablement', e: '10 direct reports in CRM and customer experience (7 channels); coordinated 5 to 10 data specialists and vendors; 1,000+ professionals trained since 2009.', l: null },
+        { c: 'Leadership and enablement', e: '10 direct reports in CRM and customer experience (7 channels); coordinated 5 to 10 data specialists and vendors; 1,000+ professionals trained since 2009.', l: { t: 'Courses I teach', h: '/en/courses/' } },
       ],
     },
     fit: {
