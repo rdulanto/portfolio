@@ -36,6 +36,7 @@ const person = {
 };
 const graph = { '@context': 'https://schema.org', '@graph': [person, ...jsonld] };
 const links = [
+  { href: paths.roles(lang), label: t.nav.roles },
   { href: paths.consulting(lang), label: t.nav.services },
   { href: paths.projects(lang), label: t.nav.cases },
   { href: simPaths.maturity(lang), label: t.nav.diag },
@@ -45,7 +46,6 @@ const links = [
 const footLinks = [
   ...links,
   { href: notesIndex(lang), label: t.nav.notes },
-  { href: paths.roles(lang), label: t.nav.roles },
 ];
 const here = Astro.url.pathname;
 ---
