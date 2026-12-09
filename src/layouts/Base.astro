@@ -29,7 +29,7 @@ const enHref = lang === 'en' ? Astro.url.pathname : other;
 const ogImage = new URL(image, Astro.site);
 const person = {
   '@type': 'Person', '@id': `${Astro.site}#ricardo`, name: 'Ricardo Dulanto Ramírez', jobTitle: t.eyebrow, url: Astro.site?.toString(),
-  image: new URL('/img/ricardo-dulanto-inicio.jpg', Astro.site).toString(),
+  image: new URL('/img/ricardo-dulanto-profesional.jpg', Astro.site).toString(),
   address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
   sameAs: ['https://www.linkedin.com/in/rdulanto/', 'https://github.com/rdulanto'],
   knowsAbout: ['Machine Learning', 'Advanced Analytics', 'Credit Risk Modeling', 'Collections Analytics', 'Fraud Detection', 'Customer Analytics', 'Recommender Systems', 'Artificial Intelligence', 'MLOps', 'Data Governance', 'Business Intelligence', 'Microsoft Azure', 'Databricks'],
