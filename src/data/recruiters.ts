@@ -31,21 +31,18 @@ export const recruiters = {
         { c: 'Machine Learning y MLOps', e: '10 modelos en producción (riesgo, cobranzas, comercial, clientes y tipo de cambio) con validación automática de datos; modelos de fraude creados desde cero.', l: { t: 'Proyecto: deserción universitaria', h: proj('es', 'desercion-universitaria') } },
         { c: 'Analítica de clientes y recomendación', e: 'Segmentación, retención y fidelización en 7 canales; recomendador sobre 2 años de ventas retail: 45 de cada 100 clientes compran un producto nuevo recomendado, frente a 30 con los más vendidos.', l: { t: 'Proyecto: recomendador retail', h: proj('es', 'recomendador-retail') } },
         { c: 'Plataforma de datos en Azure', e: 'Ingesta diaria de +30 GB y +100 tablas, de 10 horas a 45 minutos, con Data Factory, Databricks y Synapse.', l: null },
-        { c: 'Gobierno y calidad de datos', e: 'Reglas de calidad y validación previa a cada ejecución de modelos; tratamiento de datos personales según la Ley 29733.', l: { t: 'Proyecto: morosidad en microfinanzas', h: proj('es', 'morosidad-microfinanzas') } },
         { c: 'IA generativa', e: 'Asistente de búsqueda sobre la Ley 29733 y su reglamento, con búsqueda híbrida y evaluación medida.', l: { t: 'Proyecto: asistente de datos personales', h: proj('es', 'asistente-ley-datos-personales') } },
-        { c: 'Liderazgo de equipos y proveedores', e: 'Equipo directo de 10 personas en CRM y experiencia del cliente; coordinación de 5 a 10 especialistas y proveedores en datos; +10 procesos de información automatizados.', l: null },
-        { c: 'Gobierno de IA', e: 'Guías públicas sobre la Ley 31814 de IA en Perú y el gobierno de datos para IA generativa, con las obligaciones de un modelo de crédito.', l: { t: 'Nota: Ley 31814', h: '/blog/ley-31814-que-debe-hacer-una-empresa/' } },
-        { c: 'CRM y experiencia del cliente', e: '+10,000 contratos y +5,000 clientes en 7 canales de atención, como jefe de CRM y experiencia del cliente.', l: null },
-        { c: 'Formar y comunicar', e: '1,000+ profesionales y estudiantes formados desde 2009; IEEE Senior Member y coautor en Scopus.', l: { t: 'Cursos', h: '/cursos/' } },
+        { c: 'Gobierno de datos e IA', e: 'Reglas de calidad y validación antes de cada ejecución de modelos; datos personales según la Ley 29733; guías públicas sobre la Ley 31814 de IA.', l: { t: 'Nota: Ley 31814', h: '/blog/ley-31814-que-debe-hacer-una-empresa/' } },
+        { c: 'Liderazgo y formación', e: '10 personas a cargo directo en CRM y experiencia del cliente (7 canales); coordinación de 5 a 10 especialistas y proveedores en datos; 1,000+ profesionales formados desde 2009.', l: null },
       ],
     },
     fit: {
       k: 'Simulador', t: '¿Encajo con tu vacante?', lead: 'Marca lo que pide tu vacante y mira al instante qué cubro, con la prueba de cada punto. También te digo con honestidad lo que no es mi fuerte.',
       groups: [
         { k: 'Liderazgo', items: [
-          { id: 'lead-team', t: 'Liderar un equipo de datos', fit: 'full', proof: 'Equipos de 5 a 10 especialistas y proveedores.' },
+          { id: 'lead-team', t: 'Liderar un equipo de datos', fit: 'full', proof: '10 personas a cargo directo; coordinación de 5 a 10 especialistas y proveedores en datos.' },
           { id: 'lead-strat', t: 'Definir estrategia y hoja de ruta de datos e IA', fit: 'full', proof: 'Portafolio de 10 modelos priorizados por valor de negocio.' },
-          { id: 'lead-big', t: 'Equipos de más de 20 personas', fit: 'no', proof: 'Mi mayor equipo fue de 10 personas entre especialistas y proveedores.' },
+          { id: 'lead-big', t: 'Equipos de más de 20 personas', fit: 'no', proof: 'Mi mayor equipo directo fue de 10 personas.' },
         ] },
         { k: 'Técnico', items: [
           { id: 'azure', t: 'Azure (Data Factory, Databricks, Synapse)', fit: 'full', proof: 'Ingesta de 10 horas a 45 minutos en Azure.' },
@@ -66,7 +63,7 @@ export const recruiters = {
         ] },
         { k: 'Condiciones', items: [
           { id: 'lima', t: 'Presencial o híbrido en Lima', fit: 'full', proof: 'Vivo en Lima.' },
-          { id: 'remote', t: 'Remoto para otro país', fit: 'full', proof: 'Inglés C1; dicto cursos en vivo online y publico mi trabajo en GitHub.' },
+          { id: 'remote', t: 'Remoto para otro país', fit: 'full', proof: 'Contractor remoto a tiempo completo; inglés C1, cursos en vivo online y trabajo público en GitHub.' },
           { id: 'english', t: 'Inglés avanzado', fit: 'full', proof: 'Inglés C1 certificado (EF SET).' },
           { id: 'now', t: 'Incorporación inmediata', fit: 'full', proof: 'Disponibilidad inmediata.' },
         ] },
@@ -114,21 +111,18 @@ export const recruiters = {
         { c: 'Machine Learning and MLOps', e: '10 models in production (risk, collections, sales, customers and FX) with automated data validation; fraud models built from scratch.', l: { t: 'Project: university dropout', h: proj('en', 'university-dropout') } },
         { c: 'Customer analytics and recommendation', e: 'Segmentation, retention and loyalty across 7 channels; recommender on 2 years of retail sales: 45 in 100 customers buy a new recommended product, versus 30 with best sellers.', l: { t: 'Project: retail recommender', h: proj('en', 'retail-recommender') } },
         { c: 'Data platform on Azure', e: 'Daily ingestion of 30+ GB and 100+ tables, cut from 10 hours to 45 minutes, with Data Factory, Databricks and Synapse.', l: null },
-        { c: 'Data governance and quality', e: 'Quality rules and validation before every model run; personal-data handling under Peru’s Law 29733.', l: { t: 'Project: microfinance delinquency', h: proj('en', 'microfinance-delinquency') } },
         { c: 'Generative AI', e: 'Search assistant over Peru’s data protection law and its regulation, with hybrid search and measured evaluation.', l: { t: 'Project: data protection assistant', h: proj('en', 'data-protection-assistant') } },
-        { c: 'Leading teams and vendors', e: 'Direct team of 10 in CRM and customer experience; coordination of 5 to 10 data specialists and vendors; 10+ information processes automated.', l: null },
-        { c: 'AI governance', e: 'Public guides on Peru’s AI Law 31814 and data governance for generative AI, including the obligations for a credit model.', l: { t: 'Note: AI Law 31814', h: '/en/blog/peru-ai-law-31814-what-companies-must-do/' } },
-        { c: 'CRM and customer experience', e: '10,000+ contracts and 5,000+ customers across 7 service channels, as head of CRM and customer experience.', l: null },
-        { c: 'Teaching and communication', e: '1,000+ professionals and students trained since 2009; IEEE Senior Member and Scopus co-author.', l: { t: 'Courses', h: '/en/courses/' } },
+        { c: 'Data and AI governance', e: 'Quality rules and validation before every model run; personal data under Peru’s Law 29733; public guides on Peru’s AI Law 31814.', l: { t: 'Note: AI Law 31814', h: '/en/blog/peru-ai-law-31814-what-companies-must-do/' } },
+        { c: 'Leadership and enablement', e: '10 direct reports in CRM and customer experience (7 channels); coordinated 5 to 10 data specialists and vendors; 1,000+ professionals trained since 2009.', l: null },
       ],
     },
     fit: {
       k: 'Simulator', t: 'Do I fit your opening?', lead: 'Tick what your role requires and see instantly what I cover, with the proof for each point. I’ll also tell you honestly what isn’t my strength.',
       groups: [
         { k: 'Leadership', items: [
-          { id: 'lead-team', t: 'Lead a data team', fit: 'full', proof: 'Teams of 5 to 10 specialists and vendors.' },
+          { id: 'lead-team', t: 'Lead a data team', fit: 'full', proof: '10 direct reports; coordinated 5 to 10 data specialists and vendors.' },
           { id: 'lead-strat', t: 'Set data and AI strategy and roadmap', fit: 'full', proof: 'Portfolio of 10 models prioritized by business value.' },
-          { id: 'lead-big', t: 'Teams of 20+ people', fit: 'no', proof: 'My largest team was 10 people, specialists and vendors combined.' },
+          { id: 'lead-big', t: 'Teams of 20+ people', fit: 'no', proof: 'My largest direct team was 10 people.' },
         ] },
         { k: 'Technical', items: [
           { id: 'azure', t: 'Azure (Data Factory, Databricks, Synapse)', fit: 'full', proof: 'Ingestion cut from 10 hours to 45 minutes on Azure.' },
@@ -149,7 +143,7 @@ export const recruiters = {
         ] },
         { k: 'Conditions', items: [
           { id: 'lima', t: 'On-site or hybrid in Lima', fit: 'full', proof: 'I live in Lima.' },
-          { id: 'remote', t: 'Remote for another country', fit: 'full', proof: 'English C1; I teach live online courses and publish my work on GitHub.' },
+          { id: 'remote', t: 'Remote for another country', fit: 'full', proof: 'Full-time remote contractor; English C1, live online teaching and public work on GitHub.' },
           { id: 'english', t: 'Advanced English', fit: 'full', proof: 'Certified English C1 (EF SET).' },
           { id: 'now', t: 'Immediate start', fit: 'full', proof: 'Available immediately.' },
         ] },

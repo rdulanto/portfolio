@@ -6,7 +6,7 @@ export const ui = {
   es: {
     htmlTitle: 'Ricardo Dulanto · Analytics & ML/AI Manager en Perú',
     description: 'Analytics & ML/AI Manager con 14+ años en banca: 10 modelos de ML en producción. Disponible como contractor remoto (LatAm, EE. UU., Europa) o en Lima.',
-    nav: { cases: 'Casos', diag: 'Diagnóstico gratis', services: 'Consultoría', courses: 'Cursos', roles: 'Roles', about: 'Sobre mí', projects: 'Proyectos', notes: 'Blog', credentials: 'Credenciales', contact: 'Contacto', label: 'Principal', menu: 'Abrir menú', footer: 'Enlaces' },
+    nav: { cases: 'Casos', diag: 'Diagnóstico gratis', services: 'Consultoría', courses: 'Cursos', roles: 'Roles', about: 'Sobre mí', projects: 'Proyectos', notes: 'Blog', credentials: 'Credenciales', contact: 'Contacto', label: 'Principal', menu: 'Abrir menú', footer: 'Enlaces', forBiz: 'Para empresas' },
     skip: 'Ir al contenido', switchLabel: 'Read in English', themeLabel: 'Cambiar tema claro u oscuro',
     ctaShort: 'Agendar llamada', ctaSecondary: 'Ver perfil en LinkedIn',
     available: 'Disponible para roles de liderazgo en Analytics, Machine Learning e IA, como contractor remoto o en Lima, y para consultorías',
@@ -243,7 +243,7 @@ export const ui = {
   en: {
     htmlTitle: 'Ricardo Dulanto · Analytics & ML/AI Manager, Peru',
     description: 'Analytics & ML/AI Manager with 14+ years in banking: 10 ML models in production. Available as a remote contractor (LatAm, US, Europe) or in Lima.',
-    nav: { cases: 'Case studies', diag: 'Free assessment', services: 'Consulting', courses: 'Courses', roles: 'Roles', about: 'About', projects: 'Projects', notes: 'Blog', credentials: 'Credentials', contact: 'Contact', label: 'Main', menu: 'Open menu', footer: 'Links' },
+    nav: { cases: 'Case studies', diag: 'Free assessment', services: 'Consulting', courses: 'Courses', roles: 'Roles', about: 'About', projects: 'Projects', notes: 'Blog', credentials: 'Credentials', contact: 'Contact', label: 'Main', menu: 'Open menu', footer: 'Links', forBiz: 'For companies' },
     skip: 'Skip to content', switchLabel: 'Leer en español', themeLabel: 'Switch light or dark theme',
     ctaShort: 'Book a call', ctaSecondary: 'View LinkedIn profile',
     available: 'Available for Analytics, Machine Learning and AI leadership roles, as a remote contractor or in Lima, and for consulting',

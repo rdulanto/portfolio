@@ -35,17 +35,18 @@ const person = {
   knowsAbout: ['Machine Learning', 'Advanced Analytics', 'Credit Risk Modeling', 'Collections Analytics', 'Fraud Detection', 'Customer Analytics', 'Recommender Systems', 'Artificial Intelligence', 'MLOps', 'Data Governance', 'Business Intelligence', 'Microsoft Azure', 'Databricks'],
 };
 const graph = { '@context': 'https://schema.org', '@graph': [person, ...jsonld] };
+// Menú pensado para reclutadores (decisión de Rick, 2026-12-08). Los servicios siguen vivos en el pie.
 const links = [
   { href: paths.roles(lang), label: t.nav.roles },
-  { href: paths.consulting(lang), label: t.nav.services },
-  { href: paths.projects(lang), label: t.nav.cases },
-  { href: simPaths.maturity(lang), label: t.nav.diag },
-  { href: paths.courses(lang), label: t.nav.courses },
+  { href: paths.projects(lang), label: t.nav.projects },
+  { href: notesIndex(lang), label: t.nav.notes },
   { href: paths.about(lang), label: t.nav.about },
 ];
-const footLinks = [
-  ...links,
-  { href: notesIndex(lang), label: t.nav.notes },
+const footLinks = links;
+const bizLinks = [
+  { href: paths.consulting(lang), label: t.nav.services },
+  { href: simPaths.maturity(lang), label: t.nav.diag },
+  { href: paths.courses(lang), label: t.nav.courses },
 ];
 const here = Astro.url.pathname;
 ---
@@ -114,11 +115,17 @@ const here = Astro.url.pathname;
         <Logo href={home} />
         <p>{t.footerTag}</p>
       </div>
-      <nav class="foot-links" aria-label={t.nav.footer}>
-        {footLinks.map((l) => <a href={l.href}>{l.label}</a>)}
-        <a href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a>
-        <a href={SITE.github} rel="noopener" target="_blank">GitHub</a>
-      </nav>
+      <div class="foot-navs">
+        <nav class="foot-links" aria-label={t.nav.footer}>
+          {footLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+          <a href={SITE.github} rel="noopener" target="_blank">GitHub</a>
+        </nav>
+        <nav class="foot-links" aria-label={t.nav.forBiz}>
+          <span class="foot-k">{t.nav.forBiz}</span>
+          {bizLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      </div>
       <p class="legal">© {new Date().getFullYear()} Ricardo Dulanto · {t.footer}</p>
     </div>
   </footer>
@@ -186,8 +193,10 @@ const here = Astro.url.pathname;
   .foot-links { display: flex; gap: 0 20px; flex-wrap: wrap; justify-content: flex-end; }
   .foot-links a { color: var(--ink); text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
   .foot-links a:hover { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .foot-navs { display: grid; gap: 0; justify-items: end; }
+  .foot-k { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .82rem; font-weight: 600; }
   .legal { grid-column: 1 / -1; margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: .82rem; }
 
   @media (max-width: 1180px) { .desk { display: none; } .menu { display: block; } }
-  @media (max-width: 520px) { .head-cta { display: none; } .bar { gap: 8px; } .foot { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .head-cta { display: none; } .bar { gap: 8px; } .foot { grid-template-columns: 1fr; } .foot-navs { justify-items: start; } .foot-links { justify-content: flex-start; } }
 </style>
