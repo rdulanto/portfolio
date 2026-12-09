@@ -54,7 +54,8 @@ const gaId = SITE.gaId;
     const href = el.getAttribute('href') || '';
     const where = el.closest('section, header, footer, nav')?.id || el.closest('section, header, footer, nav')?.className.split(' ')[0] || '';
     if (href.includes('calendar.app.google')) send('book_call', { where });
-    else if (/linkedin\.com|github\.com/.test(href)) send('outbound', { to: new URL(href, location.href).hostname, where });
+    else if (/linkedin\.com/.test(href)) { send('linkedin_click', { where }); send('outbound', { to: new URL(href, location.href).hostname, where }); }
+    else if (/github\.com/.test(href)) send('outbound', { to: new URL(href, location.href).hostname, where });
     else if (el.matches('.chat-fab, [data-ask-outlier]')) send('outlier_open', { where });
   });
   // Lectura completa de una nota del blog: el lector llegó al final del artículo.
