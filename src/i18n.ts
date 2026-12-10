@@ -24,7 +24,7 @@ export const ui = {
       { k: '10 modelos', t: 'de machine learning llevados a producción con MLOps (riesgo, cobranzas, comercial, clientes y tipo de cambio), con equipos de 5 a 10 especialistas' },
       { k: '10 h → 45 min', t: 'ingesta diaria de +30 GB y +100 tablas en un banco de microfinanzas: los datos llegan a los modelos y al negocio 9 horas antes' },
       { k: '+10,000', t: 'contratos y +5,000 clientes gestionados en 7 canales de atención, como jefe de CRM y experiencia del cliente' },
-      { k: '1,000+', t: 'profesionales y estudiantes formados en Python, machine learning y analítica, en 8 universidades e institutos desde 2009' },
+      { k: '1,000+', t: 'profesionales y estudiantes formados en analítica y machine learning en 8 universidades e institutos desde 2009' },
     ],
     credLine: ['14+ años en banca y microfinanzas', 'IEEE Senior Member', 'Coautor en Scopus', '2 maestrías en Dirección de TI', 'Maestría en IA en curso'],
     home3: {
@@ -261,7 +261,7 @@ export const ui = {
       { k: '10 models', t: 'of machine learning taken to production with MLOps (risk, collections, sales, customers and FX), with teams of 5 to 10 specialists' },
       { k: '10 h → 45 min', t: 'daily ingestion of 30+ GB and 100+ tables at a microfinance bank: models and the business get their data 9 hours earlier' },
       { k: '10,000+', t: 'contracts and 5,000+ customers managed across 7 service channels, as head of CRM and customer experience' },
-      { k: '1,000+', t: 'professionals and students trained in Python, machine learning and analytics at 8 universities and institutes since 2009' },
+      { k: '1,000+', t: 'professionals and students trained in analytics and machine learning at 8 universities and institutes since 2009' },
     ],
     credLine: ['14+ years in banking and microfinance', 'IEEE Senior Member', 'Scopus co-author', '2 master’s degrees in IT management', 'MSc in AI in progress'],
     home3: {
