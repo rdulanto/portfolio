@@ -11,6 +11,7 @@ slug: credit-risk-collections
 ref: riesgo-credito
 image: /img/riesgo-credito-dashboard-en.png
 thumb: /img/riesgo-credito-thumb.webp
+repo: https://github.com/rdulanto/riesgo-credito-cobranza
 pipeline:
   - { k: Data, t: UCI (CC BY 4.0), d: "30,000 credit card clients, 6 months of payment history" }
   - { k: Quality, t: Documented cleaning, d: "Out-of-dictionary codes and past-only features" }
@@ -85,7 +86,8 @@ A finding I did not expect: ranking by default probability alone covers **less**
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install pandas scikit-learn lightgbm xlrd matplotlib
+pip install -r requirements.txt
+python src/descargar.py     # downloads the UCI data
 python src/analisis.py      # metrics, cost cutoff, bias and collections
 python src/figuras.py en    # summary image
 ```

@@ -11,6 +11,7 @@ slug: riesgo-credito-cobranza
 ref: riesgo-credito
 image: /img/riesgo-credito-dashboard.png
 thumb: /img/riesgo-credito-thumb.webp
+repo: https://github.com/rdulanto/riesgo-credito-cobranza
 pipeline:
   - { k: Datos, t: UCI (CC BY 4.0), d: "30,000 clientes de tarjeta, 6 meses de historia de pago" }
   - { k: Calidad, t: Limpieza documentada, d: "Códigos fuera de diccionario y variables solo del pasado" }
@@ -85,7 +86,8 @@ Un hallazgo que no esperaba: ordenar solo por probabilidad de impago cubre **men
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install pandas scikit-learn lightgbm xlrd matplotlib
+pip install -r requirements.txt
+python src/descargar.py     # descarga los datos de UCI
 python src/analisis.py      # métricas, corte por costo, sesgo y cobranza
 python src/figuras.py es    # imagen del resumen
 ```
