@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { ui, type Lang } from '../i18n';
+import { BOOKING, SITE } from '../config';
 import RecDashboard from './RecDashboard.astro';
 const { entry, altHref } = Astro.props;
 const lang = entry.data.lang as Lang;
@@ -43,6 +44,11 @@ const home = lang === 'es' ? '/proyectos/' : '/en/projects/';
     )}
     {entry.data.dashboard === 'recomendador' && <RecDashboard lang={lang} />}
     <div class="prose"><Content /></div>
+    <aside class="card cta">
+      <p>{t.contactLead}</p>
+      <a class="btn btn-primary" href={BOOKING} rel="noopener" target="_blank">{t.ctaPrimary} <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href={SITE.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+    </aside>
   </article>
 </Base>
 <style>
@@ -69,6 +75,8 @@ const home = lang === 'es' ? '/proyectos/' : '/en/projects/';
   .stack { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 16px 0 0; }
   .stack .mono { margin-right: 12px; }
   .prose { max-width: 65ch; }
+  .cta { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cta p { flex-basis: 100%; margin: 0 0 4px; }
   .prose :global(h3) { font-size: 1.05rem; margin: 1.8em 0 .4em; }
   .prose :global(pre) { font-family: var(--mono); font-size: .82rem; line-height: 1.6; background: var(--sand) !important; color: var(--ink) !important; border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; }
   .prose :global(pre span) { color: inherit !important; }
