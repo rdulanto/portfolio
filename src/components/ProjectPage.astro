@@ -73,6 +73,9 @@ const home = lang === 'es' ? '/proyectos/' : '/en/projects/';
   .prose :global(pre) { font-family: var(--mono); font-size: .82rem; line-height: 1.6; background: var(--sand) !important; color: var(--ink) !important; border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; }
   .prose :global(pre span) { color: inherit !important; }
   .prose :global(:not(pre) > code) { font-family: var(--mono); font-size: .85em; background: var(--sand); padding: 1px 6px; border-radius: 4px; }
+  .prose :global(img) { width: 100%; margin: 16px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  :global([data-theme="dark"]) .prose :global(img) { filter: brightness(.85); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .prose :global(img) { filter: brightness(.85); } }
   .prose :global(h2) { font-size: 1.85rem; line-height: 1.12; margin-top: 2.2em; }
   .prose :global(table) { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 16px 0; display: block; overflow-x: auto; }
   .prose :global(th), .prose :global(td) { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
