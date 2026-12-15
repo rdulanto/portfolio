@@ -6,7 +6,8 @@ import { BOOKING } from '../config';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].chat;
-const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limit: t.limit, book: t.book };
+const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limit: t.limit, book: t.book,
+  leave: t.leave, offer: t.offer, sending: t.sending, sent: t.sent, fSend: t.fSend };
 ---
 <div class="chat" data-chat>
   <script type="application/json" set:html={JSON.stringify(cfg)} />
@@ -45,7 +46,26 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
       </button>
     </form>
     <p class="chat-fine">{t.fine}</p>
+    <p class="chat-leave-row"><button type="button" class="chat-leave" data-chat-leave>{t.leave} <span aria-hidden="true">→</span></button></p>
   </div>
+
+  <template data-recado-tpl>
+    <form class="recado" novalidate>
+      <p class="recado-t">{t.leaveTitle}</p>
+      <p class="recado-lead">{t.leaveLead}</p>
+      <label>{t.fName}<input name="name" required maxlength="80" autocomplete="name" /></label>
+      <label>{t.fContact}<input name="contact" required maxlength="120" autocomplete="email" placeholder={t.fContactPh} /></label>
+      <label>{t.fCompany}<input name="company" maxlength="80" autocomplete="organization" /></label>
+      <label>{t.fMsg}<textarea name="message" required minlength="10" maxlength="1200" rows="4" placeholder={t.fMsgPh}></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <label class="recado-ok"><input type="checkbox" name="consent" required /> <span>{t.fConsent}</span></label>
+      <p class="recado-err" role="alert" hidden></p>
+      <div class="recado-btns">
+        <button type="submit" class="btn btn-primary">{t.fSend}</button>
+        <button type="button" class="btn btn-ghost" data-recado-cancel>{t.fCancel}</button>
+      </div>
+    </form>
+  </template>
 </div>
 
 <script>
@@ -56,7 +76,9 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
   // Texto plano del modelo → HTML seguro: párrafos, listas con guiones y enlaces solo a destinos conocidos.
-  let C: { lang: string; booking: string; thinking: string; error: string; limit: string; book: string };
+  let C: { lang: string; booking: string; thinking: string; error: string; limit: string; book: string; leave: string; offer: string; sending: string; sent: string; fSend: string };
+  // Señales de que el visitante quiere algo de Ricardo (contratar, cotizar, proponer): ahí Outlier ofrece el recado.
+  const INTENT = /(contrat|propuesta|cotiz|presupuesto|vacante|posici[oó]n|oportunidad|entrevista|consultor[ií]a para|necesito|nuestra empresa|mi empresa|hire|hiring|quote|proposal|position|opening|opportunit|interview|our company|we need|my company)/i;
   function render(text: string): string {
     const link = (s: string) =>
       s
@@ -98,6 +120,9 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
     const turns: Turn[] = [];
     let busy = false;
     let opened = false;
+    let offered = false;
+    const tpl = root.querySelector<HTMLTemplateElement>('[data-recado-tpl]')!;
+    const leaveBtn = root.querySelector<HTMLButtonElement>('[data-chat-leave]')!;
 
     const open = () => {
       panel.hidden = false;
@@ -128,7 +153,66 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
       return el;
     };
     const cta = () =>
-      `<p><a class="btn btn-ghost chat-book" href="${esc(C.booking)}" target="_blank" rel="noopener">${esc(C.book)}</a></p>`;
+      `<p class="chat-ctas"><a class="btn btn-ghost chat-book" href="${esc(C.booking)}" target="_blank" rel="noopener">${esc(C.book)}</a>` +
+      `<button type="button" class="btn btn-ghost chat-book" data-leave>${esc(C.leave)}</button></p>`;
+    log.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('[data-leave]')) showRecado();
+    });
+
+    // Recado: formulario dentro del chat. Se envía con la conversación para que Outlier la resuma.
+    let recadoOpen = false;
+    function showRecado() {
+      if (recadoOpen || busy) return;
+      recadoOpen = true;
+      track('recado_open');
+      form.hidden = true;
+      leaveBtn.hidden = true;
+      const wrap = bubble('note', '');
+      wrap.classList.add('recado-wrap');
+      wrap.append(tpl.content.cloneNode(true));
+      const f = wrap.querySelector<HTMLFormElement>('form')!;
+      const err = f.querySelector<HTMLElement>('.recado-err')!;
+      const submit = f.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const shownAt = Date.now();
+      const done = () => { recadoOpen = false; form.hidden = false; leaveBtn.hidden = false; };
+      f.querySelector('[data-recado-cancel]')!.addEventListener('click', () => { wrap.remove(); done(); input.focus(); });
+      log.scrollTop += wrap.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
+      f.querySelector<HTMLInputElement>('input[name="name"]')!.focus({ preventScroll: true });
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!f.reportValidity()) return;
+        const fd = new FormData(f);
+        let contact = String(fd.get('contact') || '').trim();
+        if (/^(www\.|[a-z]{2}\.)?linkedin\.com\//i.test(contact)) contact = `https://${contact}`;
+        contact = contact.replace(/^http:\/\//i, 'https://').replace(/\?.*$/, '');
+        submit.disabled = true;
+        submit.textContent = C.sending;
+        err.hidden = true;
+        try {
+          const r = await fetch('/api/recado', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              lang: C.lang, name: fd.get('name'), contact, company: fd.get('company'), message: fd.get('message'),
+              website: fd.get('website'), consent: fd.get('consent') === 'on', elapsed: Date.now() - shownAt, messages: turns,
+            }),
+          });
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok || !data.ok) throw new Error(data.error || C.error);
+          const name = String(fd.get('name') || '').trim().split(' ')[0];
+          wrap.innerHTML = `<p>${esc(C.sent.replace('{name}', name).replace('{contact}', contact))}</p>`;
+          track('recado_sent');
+          form.hidden = false;
+          recadoOpen = false;
+        } catch (ex) {
+          err.textContent = ex instanceof Error && ex.message !== 'Failed to fetch' ? ex.message : C.error;
+          err.hidden = false;
+          submit.disabled = false;
+          submit.textContent = C.fSend;
+        }
+      });
+    }
+    leaveBtn.addEventListener('click', showRecado);
 
     const grow = () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 120)}px`; };
     input.addEventListener('input', grow);
@@ -162,6 +246,10 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
         if (!r.ok || typeof data.reply !== 'string') throw new Error(data.error || C.error);
         wait.innerHTML = render(data.reply);
         turns.push({ role: 'assistant', content: data.reply });
+        if (!offered && INTENT.test(q)) {
+          offered = true;
+          bubble('note', `<p>${esc(C.offer)}</p><p class="chat-ctas"><button type="button" class="btn btn-primary chat-book" data-leave>${esc(C.leave)}</button></p>`);
+        }
       } catch (err) {
         turns.pop();
         wait.className = 'msg note';
@@ -243,7 +331,32 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
   .chat-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
   .chat-send { flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }
   .chat-send[disabled] { opacity: .5; cursor: not-allowed; }
-  .chat-fine { margin: 0; padding: 0 16px 12px; font-size: .72rem; line-height: 1.4; color: var(--muted); }
+  .chat-fine { margin: 0; padding: 0 16px 4px; font-size: .72rem; line-height: 1.4; color: var(--muted); }
+  .chat-leave-row { margin: 0; padding: 0 8px 8px; }
+  .chat-leave { min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--link); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; border-radius: 8px; }
+  .chat-leave:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .chat-leave:hover { text-decoration: underline; text-underline-offset: 3px; } }
+  .chat-leave[hidden], .chat-form[hidden] { display: none; }
+  .chat-log :global(.chat-ctas) { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chat-log :global(.chat-ctas .chat-book) { margin-top: 4px; }
+
+  .chat-log :global(.recado-wrap) { color: var(--ink); }
+  .chat-log :global(.recado) { display: flex; flex-direction: column; gap: 12px; }
+  .chat-log :global(.recado-t) { font-weight: 600; font-size: 1rem; }
+  .chat-log :global(.recado-lead) { color: var(--muted); font-size: .85rem; }
+  .chat-log :global(.recado label) { display: flex; flex-direction: column; gap: 4px; font-size: .82rem; font-weight: 600; }
+  .chat-log :global(.recado input:not([type="checkbox"])), .chat-log :global(.recado textarea) { min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
+  .chat-log :global(.recado input::placeholder), .chat-log :global(.recado textarea::placeholder) { color: var(--muted); }
+  .chat-log :global(.recado input:focus-visible), .chat-log :global(.recado textarea:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .chat-log :global(.recado .recado-ok) { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--muted); line-height: 1.4; }
+  .chat-log :global(.recado .recado-ok input) { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--ink); }
+  .chat-log :global(.recado .hp) { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .chat-log :global(.recado-err) { color: var(--ink); background: var(--sand); padding: 8px 12px; border-radius: 8px; font-size: .85rem; }
+  .chat-log :global(.recado-err[hidden]) { display: none; }
+  .chat-log :global(.recado-btns) { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chat-log :global(.recado-btns .btn) { min-height: 44px; font-size: .88rem; }
+  .chat-log :global(.recado-btns .btn[disabled]) { opacity: .6; cursor: progress; }
 
   @media (max-width: 720px) {
     .chat-fab { right: 16px; bottom: 16px; }
