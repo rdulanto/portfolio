@@ -323,10 +323,10 @@ async function recado(req: Request, env: Env): Promise<Response> {
 
   const f = await ficha(env, input);
   const isEmail = EMAIL_RE.test(input.contact);
-  const subject = `Recado web · ${f?.tipo || 'nuevo'}${f?.urgencia ? ` · urgencia ${f.urgencia}` : ''} · ${input.name}`;
+  const subject = `Mensaje de ${input.name} desde tu web · ${f?.tipo || 'nuevo'}${f?.urgencia ? ` · urgencia ${f.urgencia}` : ''}`;
   const body = [
     f ? `FICHA DE OUTLIER\nTipo: ${f.tipo}\nUrgencia: ${f.urgencia}\nResumen: ${f.resumen}\nSiguiente paso: ${f.siguiente}\n` : 'FICHA DE OUTLIER\n(no se pudo generar; lee el mensaje)\n',
-    `DATOS\nNombre: ${input.name}\nEmpresa: ${input.company || '-'}\nContacto: ${input.contact}\nIdioma del sitio: ${input.lang.toUpperCase()}\nConsentimiento: sí\n`,
+    `DATOS\nNombre: ${input.name}\n${input.company ? `Empresa: ${input.company}\n` : ''}Contacto: ${input.contact}\nIdioma del sitio: ${input.lang.toUpperCase()}\nAceptó el aviso de datos: sí\n`,
     `MENSAJE\n${input.message}\n`,
     input.turns.length
       ? `CONVERSACIÓN CON OUTLIER\n${input.turns.map((x) => `${x.role === 'user' ? 'Visitante' : 'Outlier'}: ${x.content}`).join('\n\n')}\n`
