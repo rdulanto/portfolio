@@ -74,4 +74,6 @@ const gaId = SITE.gaId;
   .consent p { margin: 0; flex: 1 1 260px; }
   .consent div { display: flex; gap: 8px; }
   .consent .btn { padding: 8px 14px; font-size: .85rem; }
+  /* Tablet y laptop pequeña: el aviso se alinea a la izquierda para no tapar el botón del chat (abajo a la derecha). */
+  @media (min-width: 721px) and (max-width: 1199px) { .consent { left: 24px; right: 260px; bottom: 24px; margin: 0; } }
 </style>
