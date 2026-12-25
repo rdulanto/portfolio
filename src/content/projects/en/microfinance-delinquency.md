@@ -9,7 +9,7 @@ kpiText: "points of delinquency gap with banks, 2019 to 2026"
 lang: en
 slug: microfinance-delinquency
 ref: morosidad
-image: /img/morosidad-dashboard.png
+image: /img/morosidad-dashboard.webp
 thumb: /img/morosidad-thumb.webp
 demo: https://morosidad-microfinanzas-peru-production.up.railway.app/
 repo: https://github.com/rdulanto/morosidad-microfinanzas-peru

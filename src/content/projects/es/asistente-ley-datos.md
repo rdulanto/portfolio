@@ -9,7 +9,7 @@ kpiText: "artículo correcto en primer lugar, frente a búsqueda por palabras"
 lang: es
 slug: asistente-ley-datos-personales
 ref: rag-ley-datos
-image: /img/rag-ley-datos-dashboard.png
+image: /img/rag-ley-datos-dashboard.webp
 thumb: /img/rag-ley-datos-thumb.webp
 repo: https://github.com/rdulanto/asistente-ley-datos-personales
 pipeline:

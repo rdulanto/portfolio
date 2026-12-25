@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+// Las dos fuentes que se ven primero, para pedirlas antes de leer el CSS.
+import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import serifFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 import Logo from '../components/Logo.astro';
 import Analytics from '../components/Analytics.astro';
 import Chat from '../components/Chat.astro';
@@ -8,6 +11,7 @@ import { SITE, BOOKING } from '../config';
 import { paths } from '../data/offer';
 import { notesIndex } from '../lib/notes';
 import { simPaths } from '../data/simulators';
+import { privacyPath } from '../data/privacy';
 
 // altHref: la misma página en el otro idioma; null si no existe (no se anuncia alternativa).
 // type/published: 'article' en artículos del blog. jsonld: datos estructurados extra de la página.
@@ -73,6 +77,7 @@ const here = Astro.url.pathname;
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+  {[interFont, serifFont].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script is:inline>
     // Aplica el tema elegido antes de pintar, para que no parpadee.
@@ -129,7 +134,11 @@ const here = Astro.url.pathname;
           {bizLinks.map((l) => <a href={l.href}>{l.label}</a>)}
         </nav>
       </div>
-      <p class="legal">© {new Date().getFullYear()} Ricardo Dulanto · {t.footer}</p>
+      <div class="legal">
+        <p>© {new Date().getFullYear()} Ricardo Dulanto · {t.footer}</p>
+        <a href={privacyPath(lang)}>{t.consent.more}</a>
+        <button type="button" data-cookie-settings>Cookies</button>
+      </div>
     </div>
   </footer>
   <Chat lang={lang} />
@@ -198,7 +207,10 @@ const here = Astro.url.pathname;
   .foot-links a:hover { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .foot-navs { display: grid; gap: 0; justify-items: end; }
   .foot-k { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .82rem; font-weight: 600; }
-  .legal { grid-column: 1 / -1; margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: .82rem; }
+  .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: .82rem; }
+  .legal p { margin: 8px auto 8px 0; }
+  .legal a, .legal button { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; }
+  .legal a:hover, .legal button:hover { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
   @media (max-width: 1180px) { .desk { display: none; } .menu { display: block; } }
   @media (max-width: 520px) { .head-cta { display: none; } .bar { gap: 8px; } .foot { grid-template-columns: 1fr; } .foot-navs { justify-items: start; } .foot-links { justify-content: flex-start; } }

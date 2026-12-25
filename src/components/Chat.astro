@@ -3,6 +3,7 @@
 // No guarda nada: la conversación vive en la memoria de la pestaña y se pierde al cerrarla.
 import { ui, type Lang } from '../i18n';
 import { BOOKING } from '../config';
+import { privacyPath } from '../data/privacy';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].chat;
@@ -46,7 +47,7 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </form>
-    <p class="chat-fine">{t.fine}</p>
+    <p class="chat-fine">{t.fine} <a href={privacyPath(lang)}>{t.privacy}</a>.</p>
     <p class="chat-leave-row"><button type="button" class="chat-leave" data-chat-leave>{t.leave} <span aria-hidden="true">→</span></button></p>
   </div>
 
@@ -59,11 +60,11 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
       <label>{t.fMsg}<textarea name="message" required minlength="10" maxlength="1200" rows="3" placeholder={t.fMsgPh}></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
       <p class="recado-err" role="alert" hidden></p>
+      <p class="recado-fine">{t.fConsent} <a href={privacyPath(lang)} target="_blank">{t.privacy}</a>.</p>
       <div class="recado-btns">
         <button type="submit" class="btn btn-primary">{t.fSend}</button>
         <button type="button" class="btn btn-ghost" data-recado-cancel>{t.fCancel}</button>
       </div>
-      <p class="recado-fine">{t.fConsent}</p>
     </form>
   </template>
 </div>
@@ -348,6 +349,7 @@ const cfg = { lang, booking: BOOKING, thinking: t.thinking, error: t.error, limi
   .chat-send { flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }
   .chat-send[disabled] { opacity: .5; cursor: not-allowed; }
   .chat-fine { margin: 0; padding: 0 16px 4px; font-size: .72rem; line-height: 1.4; color: var(--muted); }
+  .chat-fine a, .chat-log :global(.recado-fine a) { color: var(--link); }
   .chat-leave-row { margin: 0; padding: 0 8px 8px; }
   .chat-leave { min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--link); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; border-radius: 8px; }
   .chat-leave:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

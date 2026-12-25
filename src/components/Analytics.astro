@@ -1,16 +1,17 @@
 ---
 import { SITE } from '../config';
 import { ui, type Lang } from '../i18n';
+import { privacyPath } from '../data/privacy';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].consent;
 const gaId = SITE.gaId;
 ---
 {gaId && (
   <div id="consent" class="consent" hidden data-ga={gaId}>
-    <p>{t.text}</p>
+    <p>{t.text} <a href={privacyPath(lang)}>{t.more}</a></p>
     <div>
       <button type="button" class="btn btn-ghost" data-choice="no">{t.no}</button>
-      <button type="button" class="btn btn-primary" data-choice="yes">{t.yes}</button>
+      <button type="button" class="btn btn-ghost" data-choice="yes">{t.yes}</button>
     </div>
   </div>
 )}
@@ -40,8 +41,21 @@ const gaId = SITE.gaId;
       if (!c) return;
       try { localStorage.setItem(KEY, c); } catch {}
       box.hidden = true;
-      if (c === 'yes') load();
+      if (c === 'yes' && saved !== 'yes') load();
+      // Si antes había aceptado y ahora rechaza: se borran las cookies de Google y se recarga sin analítica.
+      if (c === 'no' && saved === 'yes') {
+        document.cookie.split(';').map((x) => x.split('=')[0].trim()).filter((n) => n.startsWith('_ga')).forEach((n) => {
+          for (const d of ['', `;domain=${location.hostname}`, `;domain=.${location.hostname.replace(/^www\./, '')}`]) document.cookie = `${n}=;max-age=0;path=/${d}`;
+        });
+        location.reload();
+      }
+      saved = c;
     });
+    // «Cookies» en el pie y en la página de privacidad: vuelve a mostrar la pregunta.
+    document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => {
+      box.hidden = false;
+      box.querySelector<HTMLButtonElement>('button')?.focus();
+    }));
   }
   // Eventos clave para medir qué trae reservas (solo se envían si el visitante aceptó la analítica).
   const send = (name: string, params: Record<string, unknown> = {}) => {
@@ -71,6 +85,7 @@ const gaId = SITE.gaId;
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,.08); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: .9rem; }
   .consent[hidden] { display: none; }
+  .consent a { color: var(--link); }
   .consent p { margin: 0; flex: 1 1 260px; }
   .consent div { display: flex; gap: 8px; }
   .consent .btn { padding: 8px 14px; font-size: .85rem; }

@@ -9,7 +9,7 @@ kpiText: "correct article ranked first, vs. keyword search"
 lang: en
 slug: data-protection-assistant
 ref: rag-ley-datos
-image: /img/rag-ley-datos-dashboard.png
+image: /img/rag-ley-datos-dashboard.webp
 thumb: /img/rag-ley-datos-thumb.webp
 repo: https://github.com/rdulanto/asistente-ley-datos-personales
 pipeline:

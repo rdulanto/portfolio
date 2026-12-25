@@ -9,7 +9,7 @@ kpiText: "of university students drop out each year; 3 in 4 over money or work"
 lang: en
 slug: university-dropout
 ref: desercion
-image: /img/desercion-dashboard.png
+image: /img/desercion-dashboard.webp
 thumb: /img/desercion-thumb.webp
 demo: https://desercion-universitaria-peru-production.up.railway.app/
 repo: https://github.com/rdulanto/desercion-universitaria-peru

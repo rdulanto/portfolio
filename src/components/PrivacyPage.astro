@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n';
+import { privacy, privacyPath } from '../data/privacy';
+
+const { lang } = Astro.props as { lang: Lang };
+const v = privacy[lang];
+---
+<Base lang={lang} title={`${v.title} · Ricardo Dulanto`} description={v.lead} altHref={privacyPath(lang === 'es' ? 'en' : 'es')}>
+  <article class="wrap article">
+    <h1>{v.title}</h1>
+    <p class="lead">{v.lead}</p>
+    <p class="upd">{v.updated}</p>
+    {v.blocks.map((b, i) => (
+      <section aria-labelledby={`p${i}`}>
+        <h2 id={`p${i}`}>{b.t}</h2>
+        {b.p?.map((x) => <p>{x}</p>)}
+        {b.li && <ul>{b.li.map((x) => <li>{x}</li>)}</ul>}
+        {b.end && <p>{b.end}</p>}
+      </section>
+    ))}
+    <div class="btns">
+      <button type="button" class="btn btn-ghost" data-cookie-settings>{v.cookiesBtn}</button>
+      <a class="btn btn-ghost" href={lang === 'es' ? '#mensaje' : '#message'} data-open-message>{v.msgBtn}</a>
+    </div>
+  </article>
+</Base>
+<style>
+  .article { max-width: 720px; padding-top: 40px; padding-bottom: 96px; }
+  h1 { font-size: clamp(2.25rem, 4.6vw, 3rem); margin: 12px 0 16px; text-wrap: balance; }
+  .upd { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
+  section { padding: 0; border: 0; margin-top: 40px; }
+  h2 { font-size: 1.6rem; line-height: 1.15; margin: 0 0 12px; }
+  section p { margin: 0 0 12px; max-width: 65ch; }
+  ul { margin: 0 0 12px; padding-left: 20px; max-width: 65ch; }
+  li { margin-bottom: 8px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+</style>

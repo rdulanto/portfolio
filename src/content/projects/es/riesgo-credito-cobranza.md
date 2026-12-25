@@ -9,7 +9,7 @@ kpiText: "del monto en riesgo cubierto llamando al 10% de los clientes"
 lang: es
 slug: riesgo-credito-cobranza
 ref: riesgo-credito
-image: /img/riesgo-credito-dashboard.png
+image: /img/riesgo-credito-dashboard.webp
 thumb: /img/riesgo-credito-thumb.webp
 repo: https://github.com/rdulanto/riesgo-credito-cobranza
 pipeline:

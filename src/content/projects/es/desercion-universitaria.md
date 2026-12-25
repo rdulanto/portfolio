@@ -9,7 +9,7 @@ kpiText: "de universitarios interrumpe sus estudios cada año; 3 de cada 4 por d
 lang: es
 slug: desercion-universitaria
 ref: desercion
-image: /img/desercion-dashboard.png
+image: /img/desercion-dashboard.webp
 thumb: /img/desercion-thumb.webp
 demo: https://desercion-universitaria-peru-production.up.railway.app/
 repo: https://github.com/rdulanto/desercion-universitaria-peru

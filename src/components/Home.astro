@@ -46,8 +46,12 @@ const head = hlAt < 0 ? [t.headline, '', ''] : [t.headline.slice(0, hlAt), t.hea
       </div>
       <div class="hero-art">
         <span class="blob" aria-hidden="true"></span>
-        <img class="cut" src="/img/ricardo-dulanto-recorte.webp" alt="Ricardo Dulanto" width="900" height="773" fetchpriority="high" />
-        {[1, 2, 3, 4, 5, 6].map((n) => <img class={`trz t${n}`} src="/img/portada-trazos.webp" alt="" width="1200" height="1200" aria-hidden="true" />)}
+        {/* En móvil este bloque no se muestra: la foto se cambia por un píxel y los trazos no se descargan. */}
+        <picture>
+          <source media="(max-width: 720px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+          <img class="cut" src="/img/ricardo-dulanto-recorte.webp" alt="Ricardo Dulanto" width="900" height="773" fetchpriority="high" />
+        </picture>
+        {[1, 2, 3, 4, 5, 6].map((n) => <img class={`trz t${n}`} src="/img/portada-trazos.webp" alt="" width="1200" height="1200" loading="lazy" aria-hidden="true" />)}
         <ol class="flow" aria-hidden="true">{t.heroFlow.map((f) => <li>{f}</li>)}</ol>
       </div>
     </div>

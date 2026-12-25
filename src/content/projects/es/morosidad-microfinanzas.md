@@ -9,7 +9,7 @@ kpiText: "puntos de brecha de morosidad con la banca, de 2019 a 2026"
 lang: es
 slug: morosidad-microfinanzas
 ref: morosidad
-image: /img/morosidad-dashboard.png
+image: /img/morosidad-dashboard.webp
 thumb: /img/morosidad-thumb.webp
 demo: https://morosidad-microfinanzas-peru-production.up.railway.app/
 repo: https://github.com/rdulanto/morosidad-microfinanzas-peru

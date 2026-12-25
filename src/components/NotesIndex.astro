@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { ui, type Lang } from '../i18n';
 import { publishedNotes, notePath } from '../lib/notes';
+import { srcset } from '../lib/img';
 import { noteCovers, ILUS } from '../data/illustrations';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -16,7 +17,7 @@ const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { year: '
     {notes.length === 0 && <p>{lang === 'es' ? 'El primer artículo llega muy pronto.' : 'The first article is coming soon.'}</p>}
     {notes.map((n) => (
       <a class={`item${noteCovers[n.data.ref] ? ' has-cover' : ''}`} href={notePath(lang, n.data.slug)}>
-        {noteCovers[n.data.ref] && <img class="thumb draw" src={noteCovers[n.data.ref]} alt="" width={ILUS.w} height={ILUS.h} loading="lazy" decoding="async" />}
+        {noteCovers[n.data.ref] && <img class="thumb draw" src={noteCovers[n.data.ref]} srcset={srcset(noteCovers[n.data.ref])} sizes="260px" alt="" width={ILUS.w} height={ILUS.h} loading="lazy" decoding="async" />}
         <div>
         <p class="mono"><span class="cat">{t.cats[n.data.category]}</span> · <time datetime={n.data.date.toISOString()}>{fmt.format(n.data.date)}</time></p>
         <h2>{n.data.title}{n.data.draft && <span class="tag">draft</span>}</h2>

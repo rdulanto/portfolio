@@ -9,7 +9,7 @@ kpiText: "of money at risk covered by calling 10% of clients"
 lang: en
 slug: credit-risk-collections
 ref: riesgo-credito
-image: /img/riesgo-credito-dashboard-en.png
+image: /img/riesgo-credito-dashboard-en.webp
 thumb: /img/riesgo-credito-thumb.webp
 repo: https://github.com/rdulanto/riesgo-credito-cobranza
 pipeline:

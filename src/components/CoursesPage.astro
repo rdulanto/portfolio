@@ -5,6 +5,7 @@ import { ui, NB, type Lang } from '../i18n';
 import { courses } from '../data/offer';
 import { trainingPaths } from '../data/training';
 import PhotoStrip from './PhotoStrip.astro';
+import { srcset } from '../lib/img';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const v = t.v2;
@@ -34,7 +35,7 @@ const coursePhotos = [
           <p class="lead">{v.trainSims.d}</p>
           <p class="tsims-talk">{v.trainSims.talk} <a class="link" href={BOOKING} rel="noopener" target="_blank">{v.trainSims.talkLink} <span aria-hidden="true">→</span></a></p>
         </div>
-        <img class="draw tsims-ilus" src="/img/ilus/cursos.webp" alt="" width="1400" height="930" loading="lazy" decoding="async" />
+        <img class="draw tsims-ilus" src="/img/ilus/cursos.webp" srcset={srcset('/img/ilus/cursos.webp')} sizes="(max-width: 900px) 380px, 480px" alt="" width="1400" height="930" loading="lazy" decoding="async" />
       </div>
       <div class="tsims-grid">
         {v.trainSims.items.map((s) => (

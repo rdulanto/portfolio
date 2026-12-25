@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { SITE, BOOKING } from '../config';
 import { ui, type Lang } from '../i18n';
 import { notesIndex } from '../lib/notes';
+import { srcset } from '../lib/img';
 import { noteCovers, ILUS } from '../data/illustrations';
 const { entry, altHref } = Astro.props;
 const lang = entry.data.lang as Lang;
@@ -19,7 +20,7 @@ const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-PE' : 'en-US', { year: '
     <a href={notesIndex(lang)} class="back link">{t.backNotes}</a>
     <p class="tags"><span class="cat">{t.cats[entry.data.category as 'guia' | 'investigacion']}</span> · {entry.data.tags.join(' · ')}</p>
     <h1>{entry.data.title}</h1>
-    {cover && <img class="cover draw" src={cover} alt="" width={ILUS.w} height={ILUS.h} decoding="async" />}
+    {cover && <img class="cover draw" src={cover} srcset={srcset(cover)} sizes="(max-width: 720px) 100vw, 672px" alt="" width={ILUS.w} height={ILUS.h} decoding="async" />}
     <p class="meta"><time datetime={entry.data.date.toISOString()}>{fmt.format(entry.data.date)}</time> · Ricardo Dulanto</p>
     <div class="prose"><Content /></div>
     <aside class="card cta">
