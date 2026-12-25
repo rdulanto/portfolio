@@ -1,28 +1,31 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Method from './Method.astro';
 import Tools from './Tools.astro';
-import { BOOKING, SITE } from '../config';
+import { BOOKING } from '../config';
 import { ui, type Lang } from '../i18n';
 import { paths } from '../data/offer';
 import { publishedNotes, notePath } from '../lib/notes';
 import { simPaths } from '../data/simulators';
 import { trainingPaths } from '../data/training';
+import { methodRefs } from '../data/method';
 
 // Portada para una sola tribu: líderes de negocio y analítica en finanzas y retail.
-// Pensada para reclutadores y hiring managers (decisión de Rick, 2026-12-08). Orden: primera pantalla
-// (rol + disponibilidad + 3 puertas), resultados, caso destacado, quién está detrás,
-// consultoría (una sola franja) y cierre.
+// Le habla primero al gerente con una necesidad, luego al reclutador y al final va lo técnico (decisión de
+// Rick, 2026-12-24). Orden: primera pantalla y 3 puertas, resultados, cómo trabajo, caso destacado,
+// consultoría, quién está detrás, herramientas y cierre.
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const h = t.home3;
 const allProjects = (await getCollection('projects', (p) => p.data.lang === lang))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const featured = allProjects.find((p) => p.data.ref === 'recomendador');
-const others = allProjects.filter((p) => p !== featured).slice(0, 3);
+const methodHref = methodRefs.map((r) => paths.project(lang, allProjects.find((p) => p.data.ref === r)!.data.slug));
+const others = allProjects.filter((p) => p !== featured && !methodRefs.includes(p.data.ref)).slice(0, 3);
 const law = (await publishedNotes(lang)).find((n) => n.data.ref === 'ley-31814');
-const doorHref = [paths.about(lang), simPaths.maturity(lang), trainingPaths.finder(lang)];
-const doorIlus = ['g-conocer', 'g-empresa', 'g-equipo'];
+const doorHref = [simPaths.maturity(lang), paths.about(lang), trainingPaths.finder(lang)];
+const doorIlus = ['g-empresa', 'g-conocer', 'g-equipo'];
 const consultLinks = [paths.consulting(lang), simPaths.maturity(lang), law ? notePath(lang, law.data.slug) : paths.consulting(lang)];
 // Titular con una palabra resaltada a plumón (si la palabra no aparece, se muestra tal cual).
 const hlAt = t.headline.indexOf(t.headlineMark);
@@ -36,8 +39,8 @@ const head = hlAt < 0 ? [t.headline, '', ''] : [t.headline.slice(0, hlAt), t.hea
         <h1 id="hero-t">{head[0]}{head[1] && <span class="hl-mark">{head[1]}</span>}{head[2]}</h1>
         <p class="hero-lead">{h.lead}</p>
         <div class="ctas">
-          <a class="btn btn-primary" href={paths.roles(lang)}>{h.ctaRoles} <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href={SITE.linkedin} rel="noopener" target="_blank">{t.ctaSecondary}</a>
+          <a class="btn btn-primary" href={BOOKING} rel="noopener" target="_blank">{h.ctaNeed} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href={paths.roles(lang)}>{h.ctaRoles}</a>
         </div>
         <p class="micro">{h.micro}</p>
       </div>
@@ -76,7 +79,7 @@ const head = hlAt < 0 ? [t.headline, '', ''] : [t.headline.slice(0, hlAt), t.hea
     ))}
   </section>
 
-  <Tools lang={lang} />
+  <Method lang={lang} hrefs={methodHref} />
 
   {featured && (
     <section id="proyectos" class="case-sec" aria-labelledby="case-t">
@@ -103,16 +106,6 @@ const head = hlAt < 0 ? [t.headline, '', ''] : [t.headline.slice(0, hlAt), t.hea
     </section>
   )}
 
-  <section class="wrap behind" aria-labelledby="behind-t">
-    <span class="av" aria-hidden="true"><picture><source srcset="/img/ricardo-dulanto-profesional.webp" type="image/webp" /><img src="/img/ricardo-dulanto-profesional.jpg" alt="" width="800" height="1000" loading="lazy" /></picture></span>
-    <div>
-      <h2 id="behind-t" class="behind-k">{h.behind.k}</h2>
-      <p>{h.behind.d}</p>
-      <ul class="creds">{t.credLine.slice(1).map((c) => <li>{c}</li>)}</ul>
-    </div>
-    <a class="btn btn-ghost" href={paths.about(lang)}>{h.behind.cta} <span class="arrow" aria-hidden="true">→</span></a>
-  </section>
-
   <section class="wrap consult" aria-labelledby="consult-t">
     <p class="eyebrow">{h.consult.k}</p>
     <h2 id="consult-t">{h.consult.t}</h2>
@@ -123,6 +116,18 @@ const head = hlAt < 0 ? [t.headline, '', ''] : [t.headline.slice(0, hlAt), t.hea
       ))}
     </ul>
   </section>
+
+  <section class="wrap behind" aria-labelledby="behind-t">
+    <span class="av" aria-hidden="true"><picture><source srcset="/img/ricardo-dulanto-profesional.webp" type="image/webp" /><img src="/img/ricardo-dulanto-profesional.jpg" alt="" width="800" height="1000" loading="lazy" /></picture></span>
+    <div>
+      <h2 id="behind-t" class="behind-k">{h.behind.k}</h2>
+      <p>{h.behind.d}</p>
+      <ul class="creds">{t.credLine.slice(1).map((c) => <li>{c}</li>)}</ul>
+    </div>
+    <a class="btn btn-ghost" href={paths.about(lang)}>{h.behind.cta} <span class="arrow" aria-hidden="true">→</span></a>
+  </section>
+
+  <Tools lang={lang} />
 
   <section id="contacto" class="band close">
     <img class="chalk" src="/img/portada-trazos.webp" alt="" width="1200" height="1200" loading="lazy" aria-hidden="true" />

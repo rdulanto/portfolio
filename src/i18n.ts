@@ -30,13 +30,14 @@ export const ui = {
     home3: {
       eyebrow: 'Analytics & ML/AI Manager · Disponible como contractor remoto o en Lima',
       lead: 'Tengo más de 14 años de experiencia en banca y microfinanzas. Comienzo por entender la necesidad, luego ordeno los datos y construyo la solución. Así llegué a tener 10 modelos funcionando en el día a día del negocio.',
+      ctaNeed: 'Cuéntame tu necesidad',
       ctaRoles: 'Ver roles y disponibilidad',
       ctaCases: 'Ver casos',
       micro: 'Español nativo, inglés conversacional. Horario flexible para LatAm, EE. UU. o Europa.',
       doorsLabel: 'Elige por dónde empezar',
       doors: [
-        { k: 'Para conocerme', t: 'Qué he hecho y en qué puedo ayudar a tu área.', p: 'Mi experiencia en CRM, ingeniería de datos y docencia.', cta: 'Ver mi trayectoria' },
         { k: 'Para tu empresa', t: 'Si tienes una necesidad de cobranza, riesgo o ventas, comienzo por ver qué datos tienes.', p: 'El diagnóstico toma de 2 a 3 semanas.', cta: 'Mide la madurez de tu empresa' },
+        { k: 'Para conocerme', t: 'Qué he hecho y en qué puedo ayudar a tu área.', p: 'Mi experiencia en CRM, ingeniería de datos y docencia.', cta: 'Ver mi trayectoria' },
         { k: 'Para tu equipo', t: 'Enseño a tu equipo a trabajar con datos, con ejercicios de tu propio sector.', p: 'He enseñado a más de 1,000 personas desde 2009.', cta: '¿Qué curso necesita tu equipo?' },
       ],
       proofsLabel: 'Resultados',
@@ -277,13 +278,14 @@ export const ui = {
     home3: {
       eyebrow: 'Analytics & ML/AI Manager · Available as a remote contractor or in Lima',
       lead: 'I have more than 14 years of experience in banking and microfinance. I start by understanding the need, then I put the data in order and build the solution. That is how I got 10 models working in the day-to-day of the business.',
+      ctaNeed: 'Tell me what you need',
       ctaRoles: 'See roles and availability',
       ctaCases: 'See case studies',
       micro: 'Native Spanish, conversational English. Flexible hours for LatAm, US or Europe.',
       doorsLabel: 'Choose where to start',
       doors: [
-        { k: 'To get to know me', t: 'What I have done and how I can help your area.', p: 'My experience in CRM, data engineering and teaching.', cta: 'See my background' },
         { k: 'For your company', t: 'If you have a need in collections, risk or sales, I start by looking at the data you have.', p: 'The diagnosis takes 2 to 3 weeks.', cta: 'Assess your company’s maturity' },
+        { k: 'To get to know me', t: 'What I have done and how I can help your area.', p: 'My experience in CRM, data engineering and teaching.', cta: 'See my background' },
         { k: 'For your team', t: 'I teach your team to work with data, using exercises from your own industry.', p: 'I have taught more than 1,000 people since 2009.', cta: 'Which course does your team need?' },
       ],
       proofsLabel: 'Results',
