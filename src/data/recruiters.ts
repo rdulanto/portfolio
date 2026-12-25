@@ -29,7 +29,7 @@ export const recruiters = {
       head: ['Competencia', 'Evidencia', 'Dónde verlo'],
       rows: [
         { c: 'Machine Learning y MLOps', e: '10 modelos en producción (riesgo, cobranzas, fraude, ventas, clientes y tipo de cambio) con validación automática de datos. Los de fraude los construí desde cero.', l: { t: 'Proyecto: deserción universitaria', h: proj('es', 'desercion-universitaria') } },
-        { c: 'Otras soluciones en producción', e: 'CRM, simuladores, herramientas comerciales y workflows.', l: null },
+        { c: 'Otras soluciones en producción', e: 'Para el área comercial de un banco: simulador financiero, workflow para aprobar convenios, plataforma de referidos, plataforma de primer contacto con el cliente y CRM adaptado al Perú.', l: null },
         { c: 'Analítica de clientes y recomendación', e: 'Segmentación, retención y fidelización en 7 canales; recomendador sobre 2 años de ventas retail: el modelo acertó un producto nuevo para 45 de cada 100 clientes, frente a 30 al recomendar lo más vendido.', l: { t: 'Proyecto: recomendador retail', h: proj('es', 'recomendador-retail') } },
         { c: 'Plataforma de datos en Azure', e: 'Ingesta diaria de +30 GB y +100 tablas, de 10 horas a 45 minutos, con Data Factory, Databricks y Synapse.', l: null },
         { c: 'IA generativa', e: 'Proyecto propio: asistente de búsqueda sobre la Ley 29733 y su reglamento, con búsqueda híbrida y evaluación medida.', l: { t: 'Proyecto: asistente de datos personales', h: proj('es', 'asistente-ley-datos-personales') } },
@@ -110,7 +110,7 @@ export const recruiters = {
       head: ['Competency', 'Evidence', 'Where to see it'],
       rows: [
         { c: 'Machine Learning and MLOps', e: '10 models in production (risk, collections, fraud, sales, customers and FX) with automated data validation. I built the fraud models from scratch.', l: { t: 'Project: university dropout', h: proj('en', 'university-dropout') } },
-        { c: 'Other solutions in production', e: 'CRM, simulators, sales tools and workflows.', l: null },
+        { c: 'Other solutions in production', e: 'For a bank’s sales area: financial simulator, workflow to approve partner company agreements, referral platform, first-contact platform for customers, and a CRM adapted to Peru.', l: null },
         { c: 'Customer analytics and recommendation', e: 'Segmentation, retention and loyalty across 7 channels; recommender on 2 years of retail sales: the model was right about a new product for 45 of every 100 customers, versus 30 when recommending best sellers.', l: { t: 'Project: retail recommender', h: proj('en', 'retail-recommender') } },
         { c: 'Data platform on Azure', e: 'Daily ingestion of 30+ GB and 100+ tables, cut from 10 hours to 45 minutes, with Data Factory, Databricks and Synapse.', l: null },
         { c: 'Generative AI', e: 'My own project: search assistant over Peru’s data protection law and its regulation, with hybrid search and measured evaluation.', l: { t: 'Project: data protection assistant', h: proj('en', 'data-protection-assistant') } },
