@@ -31,11 +31,11 @@ Quise saber si el valor del pedido cambia según el país. Hice un ANOVA sobre e
 
 Pero el país explica solo el 2% de la variación del ticket. Con 36 mil pedidos, cualquier diferencia mínima sale significativa. Es una lección clásica y aquí la vi con números: el p-valor te dice si hay diferencia, no si importa. Para eso está el tamaño del efecto.
 
-## Cómo mides cambia qué modelo gana
+## El modelo que gana depende de la forma de medir
 
 Probé tres enfoques: popularidad, filtrado colaborativo ítem-ítem ("quienes compraron esto también compraron aquello") y factorización de matrices con ALS. Dos decisiones de evaluación pesaron más que el algoritmo:
 
-- **Corte en el tiempo.** Entrené con compras hasta agosto de 2011 y evalué con septiembre a diciembre. Mezclar fechas al azar le habría dado al modelo información del futuro.
+- **Corte en el tiempo.** Entrené con compras hasta agosto de 2011 y evalué con setiembre a diciembre. Mezclar fechas al azar le habría dado al modelo información del futuro.
 - **Solo productos nuevos.** Si cuentas como acierto recomendar lo que el cliente ya compra siempre, cualquier modelo se ve brillante. Pero eso no genera una venta adicional.
 
 Los hiperparámetros los ajusté con otra ventana, de junio a agosto. En esa validación ganó el ítem-ítem, y en la prueba final ganó ALS por poco. Me quedo con los dos: ALS acierta un poco más, y el ítem-ítem se explica en una frase y recomienda una parte más grande del catálogo.

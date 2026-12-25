@@ -1,5 +1,5 @@
 ---
-title: "Gobierno de datos para IA generativa: qué cambia respecto al gobierno clásico"
+title: "¿Qué cambia en el gobierno de datos con la IA generativa?"
 summary: "Durante años trabajé con tablas y reportes. Cuando armé un asistente que lee documentos, vi que las reglas de siempre no alcanzaban. Aquí comparto qué cambia y qué se mantiene."
 date: 2026-11-23
 lang: es
@@ -11,7 +11,7 @@ category: investigacion
 
 Durante años mi trabajo fue que los datos llegaran a tiempo y cuadraran. En el banco de microfinanzas movíamos más de 30 GB y más de 100 tablas cada día, y el gobierno de datos giraba alrededor de eso: un dueño por dato, reglas de calidad sobre columnas, un glosario y permisos por tabla.
 
-Todo eso sigue sirviendo. Pero cuando armé mi [asistente sobre la Ley 29733](/proyectos/asistente-ley-datos-personales/), me di cuenta de que un asistente con IA generativa no consulta tablas. Lee documentos, contratos y manuales, y responde con frases que suenan bien aunque estén mal. Eso obliga a estirar el gobierno de datos en varios frentes. Te cuento los cinco que veo más claros.
+Todo eso sigue sirviendo. Pero cuando armé mi [asistente sobre la Ley 29733](/proyectos/asistente-ley-datos-personales/), me di cuenta de que un asistente con IA generativa no consulta tablas. Lee documentos, contratos y manuales, y responde con frases que suenan bien aunque estén mal. Eso obliga a estirar el gobierno de datos en varios frentes. Comparto los cinco que veo más claros.
 
 ## El activo ahora es el documento
 

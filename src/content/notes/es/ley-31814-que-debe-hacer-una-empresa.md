@@ -1,5 +1,5 @@
 ---
-title: "Ley peruana de IA: qué debe hacer una empresa con el reglamento de la Ley 31814"
+title: "Ley 31814 de IA en el Perú: ¿qué debe hacer una empresa?"
 summary: "Leí el reglamento de la ley de IA pensando en los modelos de crédito. Comienzo con lo que pide, sigo con los plazos y al final comparto cómo empezaría yo."
 date: 2026-11-23
 lang: es
@@ -21,7 +21,7 @@ El reglamento separa los sistemas de IA en tres grupos. Los de uso indebido est�
 
 Para quienes trabajamos en banca y microfinanzas, la línea clave es esta: **la evaluación crediticia de personas es riesgo alto**. La detección de fraude queda expresamente fuera. Es decir, si tienes un scoring que aprueba o rechaza créditos, ese modelo está en la categoría más exigente. También entran la selección de personal y la evaluación de estudiantes, algo que me toca de cerca como docente.
 
-## Qué te piden por cada sistema de riesgo alto
+## ¿Qué te piden por cada sistema de riesgo alto?
 
 Leí el reglamento junto con los resúmenes de [Quimera](https://groupquimera.com.pe/guias/ley-inteligencia-artificial-peru-empresas) y [AyP Digital](https://aypdigital.com/blog/ley-31814-inteligencia-artificial-peru-implicancias-empresas/). En corto, te piden cinco cosas:
 
@@ -44,7 +44,7 @@ La evaluación de impacto, según el artículo 32, es voluntaria para el sector 
 
 Las pequeñas empresas tienen 2 años y las microempresas 3, contados desde el 10 de setiembre de 2025.
 
-## Cómo empezaría yo
+## ¿Cómo empezaría yo?
 
 Primero haría el inventario. Una lista de cada modelo y cada herramienta de IA que se usa en la empresa, incluidos los chats que la gente usa por su cuenta. Casi siempre aparecen más de los que uno cree.
 

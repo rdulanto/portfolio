@@ -1,11 +1,11 @@
 ---
 title: Deserción universitaria en el Perú
 question: ¿Quién deja la universidad en el Perú y por qué?
-summary: Cada año interrumpe el 4% de los universitarios, tres de cada cuatro por dinero. En las privadas la tasa es más del doble que en las públicas, y la diferencia no se explica por el ingreso del hogar.
+summary: Cada año interrumpe sus estudios el 4% de los universitarios, tres de cada cuatro por dinero o porque trabajan. En las privadas la tasa es más del doble que en las públicas, y la diferencia no se explica por el ingreso del hogar.
 tags: [Educación, Regresión logística, Encuestas]
 date: 2026-11-16
 kpi: "4.1%"
-kpiText: "de universitarios abandona cada año; 3 de cada 4 por dinero"
+kpiText: "de universitarios interrumpe sus estudios cada año; 3 de cada 4 por dinero o trabajo"
 lang: es
 slug: desercion-universitaria
 ref: desercion
@@ -23,7 +23,7 @@ stack: [Python, pandas, statsmodels, scikit-learn, Streamlit, Plotly, pytest, Ra
 
 ## La pregunta de negocio
 
-Cada año interrumpe la universidad el 4.1% de los estudiantes, y tres de cada cuatro lo hacen por dinero. En las privadas la tasa es más del doble que en las públicas. Este análisis comienza con una necesidad: saber quiénes se van y por qué, para decidir dónde poner becas, financiamiento y tutoría.
+Cada año interrumpe la universidad el 4.1% de los estudiantes, y tres de cada cuatro lo hacen por dinero o porque trabajan. En las privadas la tasa es más del doble que en las públicas. Este análisis comienza con una necesidad: saber quiénes se van y por qué, para decidir dónde poner becas, financiamiento y tutoría.
 
 ## Paso a paso
 
@@ -69,7 +69,7 @@ Dashboard bilingüe en Streamlit y Plotly, desplegado en Railway. Lee las tablas
 - Hay entre 80 y 140 casos por año, así que las comparaciones finas tienen intervalos amplios.
 - Una encuesta de hogares no basta para una alerta temprana: falta lo que ve la universidad (notas, pagos, asistencia).
 
-## Cómo reproducirlo
+## Para reproducirlo
 
 ```bash
 pip install -r requirements.txt
@@ -79,6 +79,6 @@ python src/analysis.py      # recalcula los resultados
 pip install -r requirements-dev.txt && pytest
 ```
 
-## Qué haría en una universidad
+## ¿Qué haría en una universidad?
 
 Un sistema de alerta temprana con los datos propios de la institución (notas, pagos, asistencia y uso de plataformas), enfocado en primer año y en estudiantes con problemas económicos, y medido igual que aquí: entrenado con unos años y probado en uno que no vio.

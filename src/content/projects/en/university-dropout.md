@@ -1,11 +1,11 @@
 ---
 title: University dropout in Peru
 question: Who drops out of university in Peru, and why?
-summary: About 4% of university students drop out each year, three in four over money. Private universities have more than twice the rate of public ones, and household income does not explain the gap.
+summary: About 4% of university students drop out each year, three in four over money or work. Private universities have more than twice the rate of public ones, and household income does not explain the gap.
 tags: [Education, Logistic regression, Surveys]
 date: 2026-11-16
 kpi: "4.1%"
-kpiText: "of university students drop out each year; 3 in 4 over money"
+kpiText: "of university students drop out each year; 3 in 4 over money or work"
 lang: en
 slug: university-dropout
 ref: desercion
@@ -23,7 +23,7 @@ stack: [Python, pandas, statsmodels, scikit-learn, Streamlit, Plotly, pytest, Ra
 
 ## The business question
 
-Each year 4.1% of university students drop out, and three in four do so over money. The rate at private universities is more than double that of public ones. This analysis starts with a need: knowing who leaves and why, to decide where to put scholarships, financing and tutoring.
+Each year 4.1% of university students drop out, and three in four do so over money or because they work. The rate at private universities is more than double that of public ones. This analysis starts with a need: knowing who leaves and why, to decide where to put scholarships, financing and tutoring.
 
 ## Step by step
 

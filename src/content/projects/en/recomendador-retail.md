@@ -15,7 +15,7 @@ thumb: /img/recomendador-thumb.webp
 pipeline:
   - { k: Data, t: Online Retail II (UCI), d: "1.07 million invoice lines, 2009-2011" }
   - { k: Quality, t: Cleaning and statistics, d: "Documented rules, IQR and ANOVA" }
-  - { k: Model, t: Popularity, item-item and ALS, d: "78 hyperparameter combinations" }
+  - { k: Model, t: "Popularity, item-item and ALS", d: "78 hyperparameter combinations" }
   - { k: Product, t: Static dashboard, d: "Per-customer recommendations on this page" }
 stack: [Python, pandas, SciPy, statsmodels, implicit, NumPy, pytest, Astro]
 ---
@@ -67,7 +67,7 @@ I picked hyperparameters on a different window, June to August, so as not to tun
 
 | Model | Hit@10 | NDCG@10 |
 | --- | --- | --- |
-| Recent popularity | 30.5% | 0.053 |
+| Recent popularity | 30.5% | 0.052 |
 | Item-item collaborative filtering | 41.0% | 0.084 |
 | Matrix factorization (ALS) | 44.7% | 0.089 |
 

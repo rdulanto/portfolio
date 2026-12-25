@@ -1,5 +1,5 @@
 ---
-title: "Agentes de IA en banca: dónde sí y dónde no"
+title: "¿Dónde usar agentes de IA en banca y dónde todavía no?"
 summary: "Un agente de IA puede ejecutar tareas, y en banca eso hay que pensarlo con calma. Divido el análisis en tres partes: dónde lo usaría, dónde todavía no y qué controles pondría antes de darle permisos."
 date: 2026-11-23
 lang: es
@@ -15,7 +15,7 @@ Lo veo desde la experiencia de haber tenido diez modelos funcionando en un banco
 
 El interés es real. Según [Deloitte](https://www.deloitte.com/us/en/insights/industry/financial-services/agentic-ai-risks-banking.html) (marzo de 2026), una de cada tres instituciones financieras ya está separando presupuesto para IA agéntica. El mismo informe cuenta más de 350 riesgos asociados a comportamiento autónomo en la base de riesgos de IA del MIT.
 
-## Dónde sí los usaría hoy
+## ¿Dónde los usaría hoy?
 
 En tareas que preparan trabajo para una persona que revisa y decide. Por ejemplo:
 
@@ -27,7 +27,7 @@ En tareas que preparan trabajo para una persona que revisa y decide. Por ejemplo
 
 En todos, quien decide sigue siendo una persona. Incluso los supervisores financieros van por ese camino: un [informe de S&P Global](https://www.spglobal.com/en/research-insights/special-reports/closing-the-gap-financial-supervisors-ai-adoption) (mayo de 2026) describe que sus agentes se quedan mayormente en tareas de revisión y no deciden solos.
 
-## Dónde todavía no
+## ¿Dónde todavía no?
 
 **Aprobar o rechazar créditos.** En el Perú, el [reglamento de la Ley 31814](/blog/ley-31814-que-debe-hacer-una-empresa/) pone la evaluación crediticia de personas como riesgo alto, con transparencia, explicación y supervisión humana obligatorias. Un agente que decide solo no encaja ahí. Deloitte menciona justamente el caso de un agente que rechaza solicitudes sin una razón clara.
 
@@ -37,7 +37,7 @@ En todos, quien decide sigue siendo una persona. Incluso los supervisores financ
 
 **Cadenas de agentes sin supervisión.** Cuando el error de uno es la entrada del siguiente, el error se multiplica. Deloitte describe agentes de conciliación y liquidación que se reactivan entre sí sin fin.
 
-## Los controles que pondría antes de darles permisos
+## ¿Qué controles pondría antes de darles permisos?
 
 Cada agente registrado, con su propósito, su nivel de riesgo y una persona responsable. Permisos mínimos y con fecha de vencimiento: solo las herramientas y los datos que necesita. Un registro de cada acción, con qué herramienta y por qué, porque sin eso no hay auditoría. Umbrales claros (montos, tipos de cliente, nivel de confianza) a partir de los cuales el agente se detiene y le pasa el caso a una persona. Y pruebas antes de cada cambio, más monitoreo diario, igual que hacíamos con los modelos de riesgo.
 

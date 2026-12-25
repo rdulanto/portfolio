@@ -15,7 +15,7 @@ thumb: /img/recomendador-thumb.webp
 pipeline:
   - { k: Datos, t: Online Retail II (UCI), d: "1.07 millones de líneas de factura, 2009-2011" }
   - { k: Calidad, t: Limpieza y estadística, d: "Reglas documentadas, IQR y ANOVA" }
-  - { k: Modelo, t: Popularidad, ítem-ítem y ALS, d: "78 combinaciones de hiperparámetros" }
+  - { k: Modelo, t: "Popularidad, ítem-ítem y ALS", d: "78 combinaciones de hiperparámetros" }
   - { k: Producto, t: Dashboard estático, d: "Recomendaciones por cliente en esta página" }
 stack: [Python, pandas, SciPy, statsmodels, implicit, NumPy, pytest, Astro]
 ---
@@ -59,7 +59,7 @@ Después quise saber si el ticket cambia según el país. El ANOVA sobre el loga
 
 ### 6. Validación y ajuste de hiperparámetros
 
-Entrené solo con compras hasta agosto de 2011 y evalué con septiembre a diciembre, que ningún modelo vio. Conté solo los aciertos en productos que el cliente compraba por primera vez, porque recomendarle lo que ya compra no aporta nada.
+Entrené solo con compras hasta agosto de 2011 y evalué con setiembre a diciembre, que ningún modelo vio. Conté solo los aciertos en productos que el cliente compraba por primera vez, porque recomendarle lo que ya compra no aporta nada.
 
 Los hiperparámetros los elegí con otra ventana, de junio a agosto, para no ajustarlos mirando la prueba: 6 valores de vecinos para el ítem-ítem y 72 combinaciones de factores, regularización, alpha e iteraciones para ALS.
 
@@ -67,13 +67,13 @@ Los hiperparámetros los elegí con otra ventana, de junio a agosto, para no aju
 
 | Modelo | Hit@10 | NDCG@10 |
 | --- | --- | --- |
-| Popularidad reciente | 30.5% | 0.053 |
+| Popularidad reciente | 30.5% | 0.052 |
 | Filtrado colaborativo ítem-ítem | 41.0% | 0.084 |
 | Factorización de matrices (ALS) | 44.7% | 0.089 |
 
 ALS le acertó a 45 de cada 100 clientes con al menos un producto nuevo entre los 10 recomendados. Recomendar lo más vendido llegó a 30. El ítem-ítem quedó muy cerca y, en la validación, incluso salió primero. Por eso no lo descartaría: es más simple de explicar y recomienda una parte más grande del catálogo (36% contra 20%).
 
-## Qué haría distinto con datos de una empresa
+## ¿Qué haría distinto con datos de una empresa?
 
 - Medir el impacto con una prueba A/B real, no solo con datos históricos.
 - Quitar productos sin stock y agregar margen, para recomendar lo que conviene vender y no solo lo que es probable.

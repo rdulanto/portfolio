@@ -2,7 +2,7 @@
 export const methodRefs = ['riesgo-credito', 'asignacion-creditos'];
 export const method = {
   es: {
-    k: 'Cómo trabajo', t: 'Comienzo por la necesidad y sigo hasta que la solución se usa',
+    k: '¿Cómo trabajo?', t: 'Comienzo por la necesidad y sigo hasta que la solución se usa',
     steps: [
       { t: 'Entiendo la necesidad', d: 'Hago entrevistas y defino los requerimientos con el área. Así sabemos qué decisión queremos mejorar.' },
       { t: 'Diseño la solución', d: 'Divido la problemática en partes, reviso qué datos hacen falta y defino la arquitectura.' },

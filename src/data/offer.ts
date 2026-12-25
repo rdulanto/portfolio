@@ -20,16 +20,16 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'gov', slug: 'diagnostico-datos-gobierno', n: '01', cat: 'Diagnóstico',
       title: 'Diagnóstico de datos y gobierno',
-      purpose: 'Antes de invertir en IA conviene saber qué datos tienes y quién responde por ellos. Con ese análisis se decide qué arreglar primero.',
+      purpose: 'Antes de invertir en IA conviene saber qué datos tienes y quién responde por ellos. Con ese análisis decidimos qué arreglar primero.',
       forWhom: [
         'Tienes varias ideas de IA o analítica y no sabes si tus datos las soportan.',
         'Los reportes no cuadran entre áreas y nadie es dueño del dato.',
         'Un regulador, auditor o directorio te pide orden en datos personales o calidad.',
       ],
       deliverables: [
-        { t: 'Mapa de madurez', d: 'Dónde estás en gobierno, calidad, arquitectura y seguridad de datos, con evidencia por dimensión.' },
+        { t: 'Mapa de madurez', d: 'Tu nivel en gobierno, calidad, arquitectura y seguridad de datos, con evidencia por dimensión.' },
         { t: 'Registro de riesgos y calidad', d: 'Los problemas de datos que más cuestan, con su impacto, dueño propuesto y esfuerzo para resolverlos.' },
-        { t: 'Hoja de ruta de 90 días', d: 'Qué hacer primero, quién lo hace y cómo medir el avance. La implementación se acuerda aparte.' },
+        { t: 'Hoja de ruta de 90 días', d: 'Las acciones en orden, con un responsable y la forma de medir el avance. La implementación la vemos aparte.' },
       ],
       steps: [
         { t: 'Entender', d: 'Entrevistas con negocio y TI, revisión de fuentes, reportes y políticas existentes.' },
@@ -39,8 +39,8 @@ export const services: Record<Lang, Service[]> = {
       duration: '2 a 3 semanas', format: 'Remoto o en Lima', related: 'morosidad',
       faq: [
         { q: '¿Necesito tener una estrategia de datos escrita?', a: 'No. El diagnóstico sirve justamente para construir la base de esa estrategia.' },
-        { q: '¿Incluye implementar las mejoras?', a: 'No. Entrega el plan; la implementación se propone por separado si la necesitas.' },
-        { q: '¿Cubre la Ley de Protección de Datos Personales?', a: 'Sí, revisa el tratamiento de datos personales como una de las dimensiones de riesgo.' },
+        { q: '¿Incluye implementar las mejoras?', a: 'No. Te entrego el plan y, si lo necesitas, la implementación la vemos aparte.' },
+        { q: '¿Cubre la Ley de Protección de Datos Personales?', a: 'Sí. Reviso cómo se tratan los datos personales, porque es una de las dimensiones de riesgo.' },
       ],
     },
     {
@@ -62,7 +62,7 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Construir', d: 'Preparación de datos, modelado, validación fuera de muestra y revisión de sesgos.' },
         { t: 'Operar', d: 'Despliegue, monitoreo y entrega al equipo con un periodo de acompañamiento.' },
       ],
-      duration: '6 a 10 semanas por caso', format: 'Remoto con sesiones en Lima', related: 'desercion',
+      duration: '6 a 10 semanas por caso', format: 'Remoto con sesiones en Lima', related: 'riesgo-credito',
       faq: [
         { q: '¿Trabajas solo con Azure?', a: 'Es donde tengo más experiencia, pero el enfoque aplica a otras nubes.' },
         { q: '¿Quién mantiene el modelo después?', a: 'Tu equipo. Por eso el traspaso y la documentación son parte del servicio.' },
@@ -81,23 +81,23 @@ export const services: Record<Lang, Service[]> = {
       deliverables: [
         { t: 'Matriz de casos de uso', d: 'Casos priorizados por valor, riesgo y datos disponibles, con el costo estimado de cada uno.' },
         { t: 'Piloto evaluado', d: 'Un asistente o flujo con LLM probado contra un conjunto de preguntas reales y métricas de acierto.' },
-        { t: 'Política de uso responsable', d: 'Qué datos pueden usarse, qué revisa una persona y cómo cumplir la Ley 31814 y su reglamento.' },
+        { t: 'Política de uso responsable', d: 'Los datos que se pueden usar, lo que siempre revisa una persona y la forma de cumplir la Ley 31814 y su reglamento.' },
       ],
       steps: [
         { t: 'Descubrir', d: 'Talleres con las áreas para levantar tareas repetitivas y documentos clave.' },
         { t: 'Pilotear', d: 'Construcción de un piloto pequeño, con evaluación desde el inicio.' },
         { t: 'Escalar', d: 'Resultados, costos reales y plan para llevarlo a más áreas con control.' },
       ],
-      duration: '4 a 6 semanas', format: 'Remoto o en Lima', related: 'ley-datos',
+      duration: '4 a 6 semanas', format: 'Remoto o en Lima', related: 'rag-ley-datos',
       faq: [
-        { q: '¿Mis datos salen de la empresa?', a: 'Se define al inicio. Hay opciones con modelos en tu propia nube o con datos anonimizados.' },
-        { q: '¿Qué modelo de IA usan?', a: 'El que mejor resuelva el caso a un costo razonable; se compara más de uno en el piloto.' },
+        { q: '¿Mis datos salen de la empresa?', a: 'Eso lo definimos al inicio. Hay opciones con modelos en tu propia nube o con datos anonimizados.' },
+        { q: '¿Qué modelo de IA usas?', a: 'El que mejor resuelva el caso a un costo razonable. En el piloto comparo más de uno.' },
         { q: '¿Cómo se mide el resultado?', a: 'Con un conjunto de preguntas o tareas reales y su tasa de acierto, antes y después.' },
       ],
     },
     {
       id: 'lead', slug: 'liderazgo-datos-ia', n: '04', cat: 'Liderazgo',
-      title: 'Liderazgo de datos e IA por horas',
+      title: 'Liderazgo de datos e IA a tiempo parcial',
       purpose: 'Trabajo con tu equipo de datos de uno a tres días por semana, mientras creces o contratas.',
       forWhom: [
         'Tu equipo de datos crece y no tiene un líder con experiencia.',
@@ -117,8 +117,8 @@ export const services: Record<Lang, Service[]> = {
       duration: 'De 1 a 3 días por semana, desde 3 meses', format: 'Híbrido en Lima o remoto',
       faq: [
         { q: '¿Es lo mismo que un consultor?', a: 'No. Asumo responsabilidad sobre resultados y equipo, como un líder interno con dedicación parcial.' },
-        { q: '¿Puede convertirse en un puesto a tiempo completo?', a: 'Sí, se puede conversar si ambas partes lo ven conveniente.' },
-        { q: '¿Qué pasa al terminar?', a: 'Se deja un plan y, si lo necesitas, apoyo para seleccionar a quien asuma el rol.' },
+        { q: '¿Puede convertirse en un puesto a tiempo completo?', a: 'Sí, lo podemos conversar si a los dos nos parece conveniente.' },
+        { q: '¿Qué pasa al terminar?', a: 'Te dejo un plan y, si lo necesitas, te apoyo a seleccionar a quien asuma el rol.' },
       ],
     },
   ],
@@ -145,8 +145,8 @@ export const services: Record<Lang, Service[]> = {
       duration: '2 to 3 weeks', format: 'Remote or in Lima', related: 'morosidad',
       faq: [
         { q: 'Do I need a written data strategy?', a: 'No. The assessment is what lays the groundwork for that strategy.' },
-        { q: 'Does it include implementing the fixes?', a: 'No. It delivers the plan; implementation is proposed separately if you need it.' },
-        { q: 'Does it cover Peru’s Personal Data Protection Law?', a: 'Yes, personal data processing is reviewed as one of the risk dimensions.' },
+        { q: 'Does it include implementing the fixes?', a: 'No. I give you the plan and, if you need it, we look at the implementation separately.' },
+        { q: 'Does it cover Peru’s Personal Data Protection Law?', a: 'Yes. I review how personal data is handled, because it is one of the risk dimensions.' },
       ],
     },
     {
@@ -168,7 +168,7 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Build', d: 'Data preparation, modeling, out-of-sample validation and bias review.' },
         { t: 'Operate', d: 'Deployment, monitoring and handover to the team with a support period.' },
       ],
-      duration: '6 to 10 weeks per use case', format: 'Remote with sessions in Lima', related: 'desercion',
+      duration: '6 to 10 weeks per use case', format: 'Remote with sessions in Lima', related: 'riesgo-credito',
       faq: [
         { q: 'Do you only work with Azure?', a: 'It is where I have the most experience, but the approach applies to other clouds.' },
         { q: 'Who maintains the model afterwards?', a: 'Your team. That is why handover and documentation are part of the service.' },
@@ -194,10 +194,10 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Pilot', d: 'Build a small pilot, with evaluation from the start.' },
         { t: 'Scale', d: 'Results, real costs and a plan to extend it to more areas with control.' },
       ],
-      duration: '4 to 6 weeks', format: 'Remote or in Lima', related: 'ley-datos',
+      duration: '4 to 6 weeks', format: 'Remote or in Lima', related: 'rag-ley-datos',
       faq: [
-        { q: 'Does my data leave the company?', a: 'That is decided up front. There are options with models in your own cloud or with anonymized data.' },
-        { q: 'Which AI model do you use?', a: 'Whichever solves the case best at a reasonable cost; the pilot compares more than one.' },
+        { q: 'Does my data leave the company?', a: 'We decide that at the start. There are options with models in your own cloud or with anonymized data.' },
+        { q: 'Which AI model do you use?', a: 'Whichever solves the case best at a reasonable cost. In the pilot I compare more than one.' },
         { q: 'How is the result measured?', a: 'With a set of real questions or tasks and their accuracy rate, before and after.' },
       ],
     },
@@ -223,8 +223,8 @@ export const services: Record<Lang, Service[]> = {
       duration: '1 to 3 days a week, from 3 months', format: 'Hybrid in Lima or remote',
       faq: [
         { q: 'Is this the same as a consultant?', a: 'No. I take responsibility for results and the team, like an internal leader working part time.' },
-        { q: 'Can it become a full-time role?', a: 'Yes, it can be discussed if both sides see it as a good fit.' },
-        { q: 'What happens at the end?', a: 'A plan is left in place and, if needed, help selecting the person who takes over.' },
+        { q: 'Can it become a full-time role?', a: 'Yes, we can talk about it if it makes sense for both of us.' },
+        { q: 'What happens at the end?', a: 'I leave you a plan and, if you need it, I help you choose the person who takes over.' },
       ],
     },
   ],
@@ -234,7 +234,7 @@ export const courses: Record<Lang, Course[]> = {
   es: [
     { id: 'py', title: 'Python para análisis de datos', who: 'Analistas y profesionales que hoy trabajan en Excel.', outcome: 'Limpiar, analizar y visualizar datos reales con pandas, y automatizar reportes repetitivos.', modules: ['Python y notebooks sin miedo', 'pandas: limpiar y combinar datos', 'Visualización para decidir', 'Automatizar un reporte de punta a punta'], hours: '16 h', format: 'In company · en vivo online' },
     { id: 'ml', title: 'Machine Learning aplicado al negocio', who: 'Analistas con base de Python y líderes que deciden proyectos de ML.', outcome: 'Plantear un problema como modelo, entrenarlo, validarlo y explicar su valor en soles.', modules: ['De la pregunta de negocio al modelo', 'Clasificación: abandono y riesgo', 'Clustering: segmentar sin etiquetas', 'Validar, explicar y evitar la fuga de información'], hours: '20 h', format: 'In company · en vivo online', sample: NB + '01_churn_telco.ipynb' },
-    { id: 'genai', title: 'IA generativa para equipos', who: 'Equipos de cualquier área que ya usan o van a usar asistentes de IA.', outcome: 'Usar asistentes con criterio: buenas instrucciones, verificación de resultados y datos que no deben compartirse.', modules: ['Qué hace bien y qué hace mal un LLM', 'Instrucciones que funcionan', 'Verificar antes de confiar', 'Reglas de uso responsable y la Ley 31814'], hours: '8 h', format: 'In company · taller presencial u online' },
+    { id: 'genai', title: 'IA generativa para equipos', who: 'Equipos de cualquier área que ya usan o van a usar asistentes de IA.', outcome: 'Usar asistentes con criterio: buenas instrucciones, verificación de resultados y datos que no deben compartirse.', modules: ['¿Qué hace bien y qué hace mal un LLM?', 'Instrucciones que funcionan', 'Verificar antes de confiar', 'Reglas de uso responsable y la Ley 31814'], hours: '8 h', format: 'In company · taller presencial u online' },
     { id: 'gov', title: 'Gobierno y calidad de datos', who: 'Dueños de datos, analistas, auditoría y TI.', outcome: 'Definir roles, políticas e indicadores de calidad, y armar un primer plan de gobierno.', modules: ['Roles: dueños, custodios y usuarios', 'Calidad: reglas, pruebas e indicadores', 'Datos personales y cumplimiento', 'Gobierno de datos para IA'], hours: '12 h', format: 'In company · en vivo online', sample: NB + '02_calidad_datos_secado.ipynb' },
     { id: 'mlops', title: 'MLOps en Azure', who: 'Ingenieros y científicos de datos que quieren que sus modelos se usen.', outcome: 'Construir un pipeline de entrenamiento y scoring con validación de datos y monitoreo.', modules: ['Arquitectura de datos en Azure', 'Pipelines con Data Factory y Databricks', 'Validación automática de datos', 'Despliegue y monitoreo de modelos'], hours: '16 h', format: 'In company · en vivo online' },
     { id: 'ti', title: 'Tecnologías de la información para la gestión', who: 'Gerentes y profesionales no técnicos.', outcome: 'Entender cómo la tecnología, los datos y la IA crean valor, y cómo evaluar proyectos de TI.', modules: ['Estrategia y TI', 'Datos y analítica para decidir', 'IA en la empresa: casos y riesgos', 'Evaluar y priorizar proyectos'], hours: '12 h', format: 'In company · formato universitario o ejecutivo' },
@@ -254,7 +254,7 @@ export const roles: Record<Lang, Role[]> = {
     { id: 'head', title: 'Head o Gerente de Datos e IA', what: 'Estrategia de datos e IA, portafolio de proyectos y un equipo que entrega soluciones que se usan.', proof: ['10 modelos de ML puestos en uso con MLOps en Azure', 'Equipos de 5 a 10 especialistas y proveedores', 'Más de 14 años en banca y microfinanzas'] },
     { id: 'eng', title: 'Gerente de Ingeniería de Datos', what: 'Plataforma de datos, ingesta, calidad y arquitectura en la nube.', proof: ['Ingesta diaria de +30 GB y +100 tablas, de 10 horas a 45 minutos', 'Azure Data Factory, Databricks y Synapse'] },
     { id: 'gov', title: 'Líder de Gobierno de Datos', what: 'Políticas, roles, calidad y cumplimiento de datos personales e IA.', proof: ['Validación automática de datos en MLOps', 'Asistente de IA sobre la Ley 29733 (proyecto público)'] },
-    { id: 'frac', title: 'Data & AI Lead por horas', what: 'Liderazgo senior de uno a tres días por semana, mientras la empresa crece o contrata.', proof: ['Experiencia como subgerente de ingeniería de datos', 'Diagnóstico y primer avance en ciclos de 2 a 3 semanas', '+10 procesos de información automatizados'] },
+    { id: 'frac', title: 'Data & AI Lead a tiempo parcial', what: 'Liderazgo senior de uno a tres días por semana, mientras la empresa crece o contrata.', proof: ['Experiencia como subgerente de ingeniería de datos', 'Diagnóstico y primer avance en ciclos de 2 a 3 semanas', '+10 procesos de información automatizados'] },
   ],
   en: [
     { id: 'head', title: 'Head of Data & AI', what: 'Data and AI strategy, a project portfolio and a team that delivers solutions people use.', proof: ['10 ML models put to use with MLOps on Azure', 'Teams of 5 to 10 specialists and vendors', '14+ years in banking and microfinance'] },

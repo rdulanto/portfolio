@@ -82,7 +82,7 @@ Un hallazgo que no esperaba: ordenar solo por probabilidad de impago cubre **men
 - No se sabe si llamar cambia el resultado. Para medir el efecto real de la cobranza hace falta un experimento con grupo de control.
 - El costo del error (3, 5 o 10 veces) es un supuesto; en una cartera real se estima con datos de recupero.
 
-## Cómo reproducirlo
+## Para reproducirlo
 
 ```bash
 python -m venv .venv && source .venv/bin/activate

@@ -16,7 +16,7 @@ pipeline:
   - { k: Reglas, t: Lo que no se puede romper, d: "Plazos, casos solo para seniors, conflictos de interés y horas" }
   - { k: Costo, t: Lo que se quiere bajar, d: "Horas pagadas, espera del cliente y riesgo de mora" }
   - { k: Búsqueda, t: El mejor reparto, d: "Descarta el 99% de opciones antes de buscar" }
-  - { k: Decisión, t: Qué pasa si algo cambia, d: "Un asesor falta, llegan más casos o sube el riesgo" }
+  - { k: Decisión, t: "¿Qué pasa si algo cambia?", d: "Un asesor falta, llegan más casos o sube el riesgo" }
 stack: [Python, OR-Tools, pandas]
 ---
 
@@ -28,13 +28,13 @@ Hoy el jefe de agencia arma ese reparto a mano. Y si un asesor falta, tiene minu
 
 ![Las reglas de la agencia que el modelo debe respetar](/img/mype/mype-04.webp)
 
-## Cómo lo resolví
+## ¿Cómo lo resolví?
 
 Le di al modelo las reglas y una sola cuenta en soles: lo que se paga al asesor, lo que espera el cliente y la pérdida que se espera por mora según quién evalúe. El modelo busca el reparto que cumple todas las reglas y deja esa cuenta lo más baja posible.
 
 Con 12 solicitudes y 5 asesores hay 244 millones de repartos posibles. Antes de buscar, el modelo descarta los que rompen alguna regla y se queda con el 1%. Luego programé mi propia búsqueda y la comparé con OR-Tools, la librería de optimización de Google: las dos llegan al mismo resultado.
 
-## Qué encontré
+## ¿Qué encontré?
 
 | Pregunta | Respuesta |
 | --- | --- |

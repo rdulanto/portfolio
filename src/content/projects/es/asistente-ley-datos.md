@@ -67,7 +67,7 @@ App en Streamlit con dos pestañas: preguntar y cómo se evaluó. Cada respuesta
 - El modelo de embeddings pesa unos 2.2 GB, así que el servidor necesita al menos 3 GB de RAM.
 - Herramienta educativa: no es asesoría legal.
 
-## Cómo reproducirlo
+## Para reproducirlo
 
 ```bash
 pip install -r requirements.txt
@@ -77,6 +77,6 @@ python src/evaluate.py      # mide los cinco sistemas
 pip install -r requirements-dev.txt && pytest
 ```
 
-## Qué haría en una empresa
+## ¿Qué haría en una empresa?
 
 Aplicaría el mismo método a las políticas internas: glosario de negocio, conjunto de preguntas etiquetadas por el área de cumplimiento y una medición antes de cada cambio, para saber si el asistente mejora o solo cambia.
