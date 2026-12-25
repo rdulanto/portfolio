@@ -1,6 +1,6 @@
 ---
 title: "Gobierno de datos para IA generativa: qué cambia respecto al gobierno clásico"
-summary: "Durante años cuidé tablas, pipelines y reportes. Cuando armé mi primer asistente sobre documentos, me di cuenta de que el gobierno de datos tenía que estirarse. Estos son los cinco cambios que veo."
+summary: "Durante años trabajé con tablas y reportes. Cuando armé un asistente que lee documentos, vi que las reglas de siempre no alcanzaban. Aquí comparto qué cambia y qué se mantiene."
 date: 2026-11-23
 lang: es
 slug: gobierno-de-datos-para-ia-generativa
@@ -39,6 +39,6 @@ En analítica el linaje va de la fuente al reporte. Con IA generativa también h
 
 ## Lo que no cambia
 
-Los roles son los mismos: dueños, custodios y usuarios. Lo que crece es el inventario, que ahora incluye documentos, índices, preguntas de prueba e instrucciones. Una empresa que ya tiene gobierno de datos no parte de cero. Una que no lo tiene lo va a descubrir en su primer piloto.
+Los roles son los mismos: dueños, custodios y usuarios. Lo que crece es el inventario, que ahora incluye documentos, índices, preguntas de prueba e instrucciones. Si tu empresa ya tiene gobierno de datos, buena parte del trabajo está hecha. Si no, conviene comenzar por ahí.
 
 Mi consejo, antes de elegir el modelo: define qué documentos entran y quién los aprueba, con qué preguntas vas a medir la calidad y quién puede ver qué. Con eso resuelto, el piloto tiene en qué apoyarse.

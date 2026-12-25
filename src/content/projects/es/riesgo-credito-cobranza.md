@@ -22,7 +22,7 @@ stack: [Python, pandas, scikit-learn, LightGBM, matplotlib]
 
 ## La pregunta de negocio
 
-Un área de cobranza no puede llamar a todos. Cada mañana decide a quién contactar con la gente que tiene, y lo habitual es empezar por los más atrasados. La pregunta es si un modelo de riesgo cambia esa decisión y cuánto vale el cambio. **Respuesta corta:** sí. Con la misma capacidad, ordenar por pérdida esperada (probabilidad de impago por deuda) cubre el 61% del monto en riesgo, frente al 45% de llamar primero a los más atrasados.
+Un área de cobranza no puede llamar a todos, así que tiene que elegir. Lo habitual es comenzar por los más atrasados. Probé otro orden, que junta la probabilidad de impago con la deuda (la pérdida esperada). Con las mismas llamadas, ese orden cubre el 61% del monto en riesgo, y el habitual cubre el 45%.
 
 ## Paso a paso
 

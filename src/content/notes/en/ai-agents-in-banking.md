@@ -1,6 +1,6 @@
 ---
 title: "AI agents in banking: where they fit and where they don’t"
-summary: "An AI agent does not just answer: it acts. After years with models in production in banking, here is where I would use agents today, where not yet and which controls I would set before granting permissions."
+summary: "An AI agent can carry out tasks, and in banking that needs careful thought. I divide the analysis into three parts: where I would use one, where not yet and which controls I would set before granting permissions."
 date: 2026-11-23
 lang: en
 slug: ai-agents-in-banking
@@ -43,4 +43,4 @@ Every agent registered, with its purpose, risk level and a responsible person. M
 
 ## My recommendation
 
-Start with an agent that prepares work for a team that already exists. Measure how much time it saves and how often the person has to correct it. Expand permissions only with that evidence in hand. In banking, an agent that saves real hours without incidents is worth far more than one that promises full autonomy and nobody dares to switch on.
+Start with an agent that prepares work for a team that already exists. Measure how much time it saves and how often the person has to correct it. Expand permissions only with that evidence in hand. In banking I prefer to start with an agent that does little and does it well.

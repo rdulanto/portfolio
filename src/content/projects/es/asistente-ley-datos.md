@@ -22,7 +22,7 @@ stack: [Python, rank-bm25, multilingual-e5-large, fastembed, Claude API, Streaml
 
 ## La pregunta de negocio
 
-Las áreas comerciales, de riesgos y de datos preguntan sobre cumplimiento con sus propias palabras ("nos hackearon", "quiero borrar mis datos"), y la norma usa otras ("incidente de seguridad", "supresión"). Un asistente que no encuentra el artículo correcto da respuestas que suenan bien pero no se pueden verificar. **Respuesta corta:** con preguntas nuevas, el sistema híbrido pone el artículo correcto en primer lugar el 60% de las veces, frente a 27% de una búsqueda por palabras.
+La problemática es que la gente pregunta con unas palabras y la ley responde con otras. Alguien dice "nos hackearon" y la norma dice "incidente de seguridad". Si el asistente no encuentra el artículo correcto, la respuesta suena bien pero no se puede verificar. Por eso comparé cinco formas de buscar. La mejor puso el artículo correcto en primer lugar en el 60% de las preguntas nuevas; buscar por palabras llegó a 27%.
 
 ## Paso a paso
 

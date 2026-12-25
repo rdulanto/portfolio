@@ -1,6 +1,6 @@
 ---
 title: "What I learned building a recommender system"
-summary: "I built a recommender on two years of real sales from an online store. The model beat recommending best sellers, but my takeaways are about cleaning, a misleading p-value and how you measure a hit."
+summary: "I built a recommender with two years of sales from an online store. The model worked better than recommending best sellers. But I learned more from cleaning the data and deciding how to measure a hit, and that is what I share here."
 date: 2026-12-07
 lang: en
 slug: what-i-learned-building-a-recommender
@@ -11,13 +11,13 @@ category: investigacion
 
 I recently finished a [recommender system](/en/projects/retail-recommender/) on public data: two years of invoices from a UK online store that sells gifts. The question was simple. Which new product should I offer each customer so they buy again?
 
-The headline result is quick to tell. A matrix factorization model got 45 out of 100 customers to buy at least one product they had never bought. Recommending the best sellers of the last three months reached 30. But what taught me the most happened before and after the model.
+The headline result is quick to tell. A matrix factorization model correctly picked at least one product that was new to the customer for 45 out of 100 customers. Recommending the best sellers of the last three months reached 30. But what taught me the most happened before and after the model.
 
 ## Almost a quarter of the data was unusable
 
 The file has 1.07 million invoice lines. 243 thousand have no customer ID. For a recommender those rows are useless, because there is no one to recommend to. Add cancelled invoices, postage charges, bank fees and 26 thousand exact duplicates.
 
-In the ML projects I took to production, cleaning was always the longest and least visible part. Here I logged every rule with how many rows it removes. Not for neatness: if someone asks why the model ignores a quarter of the sales, the answer has to be at hand.
+In the ML projects I took to production, cleaning was always the longest and least visible part. Here I logged every rule with how many rows it removes. I did it because someone will ask why the model leaves those sales out, and I want to have the answer.
 
 ## An outlier is not an error
 
@@ -42,6 +42,6 @@ I tuned hyperparameters on a different window, June to August. Item-item won on 
 
 ## What I would do in a company
 
-A result on historical data is a hypothesis, not a sale. The next step would be an A/B test, removing out-of-stock products and weighting by margin, to recommend what is worth selling and not only what is likely. New customers with no history are a separate case: for them, popularity is still the best option.
+This result comes from historical data and still has to be tested with real customers. The next step would be an A/B test, removing out-of-stock products and weighting by margin, to recommend what is worth selling and not only what is likely. New customers with no history are a separate case: for them, popularity is still the best option.
 
 The code is in the [repository](https://github.com/rdulanto/recomendador-retail), and the dashboard with per-customer recommendations is on the [project page](/en/projects/retail-recommender/). If you are considering something similar for your business, [let's talk for 20 minutes](https://calendar.app.google/LpuvurdHaRBMeS2X9).

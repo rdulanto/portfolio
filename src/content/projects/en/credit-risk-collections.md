@@ -22,7 +22,7 @@ stack: [Python, pandas, scikit-learn, LightGBM, matplotlib]
 
 ## The business question
 
-A collections team cannot call everyone. Every morning it decides who to contact with the people it has, and the usual practice is to start with the most overdue. The question is whether a risk model changes that decision and how much the change is worth. **Short answer:** yes. With the same capacity, ranking by expected loss (default probability times debt) covers 61% of the money at risk, versus 45% when calling the most overdue first.
+A collections team cannot call everyone, so it has to choose. The usual practice is to start with the most overdue. I tried another order, which combines default probability with debt (the expected loss). With the same calls, that order covers 61% of the money at risk, and the usual one covers 45%.
 
 ## Step by step
 

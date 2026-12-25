@@ -1,6 +1,6 @@
 ---
 title: "Ley peruana de IA: qué debe hacer una empresa con el reglamento de la Ley 31814"
-summary: "Si en tu empresa hay un modelo que aprueba o rechaza créditos, esta ley ya te alcanza. Te cuento qué pide el reglamento, qué plazos corren y cómo empezaría yo."
+summary: "Leí el reglamento de la ley de IA pensando en los modelos de crédito. Comienzo con lo que pide, sigo con los plazos y al final comparto cómo empezaría yo."
 date: 2026-11-23
 lang: es
 slug: ley-31814-que-debe-hacer-una-empresa
@@ -9,7 +9,7 @@ tags: [Regulación, IA responsable, Gobierno de datos]
 category: guia
 ---
 
-Cuando era subgerente de Ingeniería de Datos en un banco de microfinanzas, teníamos diez modelos de machine learning en producción: riesgo, cobranzas, gestión comercial, clientes y tipo de cambio. Si hoy me tocara estar en ese puesto, la primera pregunta que me haría es cuáles de esos modelos caen en la categoría de riesgo alto del nuevo reglamento. Y la respuesta no sería "ninguno".
+Cuando era subgerente de Ingeniería de Datos en un banco de microfinanzas, teníamos diez modelos de machine learning en producción: riesgo, cobranzas, fraude, ventas, clientes y tipo de cambio. Si hoy me tocara estar en ese puesto, la primera pregunta que me haría es cuáles de esos modelos caen en la categoría de riesgo alto del nuevo reglamento. Y la respuesta no sería "ninguno".
 
 Por eso escribo esto. El 9 de setiembre de 2025 se publicó el [Decreto Supremo 115-2025-PCM](https://busquedas.elperuano.pe/dispositivo/NL/2436426-1), que reglamenta la Ley 31814 de inteligencia artificial. Entró en vigencia en enero de 2026, y para las empresas de finanzas, salud, educación, justicia y seguridad el plazo de adecuación de un año ya venció en setiembre de 2026.
 
@@ -54,7 +54,7 @@ Para cada uno armaría una ficha sencilla: para qué sirve, qué datos usa, cóm
 
 Y al final le pondría dueño a cada sistema: una persona que responda por él y que tenga autoridad para apagarlo.
 
-Nada de esto es nuevo para un equipo que ya hace gobierno de datos. La diferencia es que ahora tiene fecha y una ley detrás.
+Nada de esto es nuevo para un equipo que ya hace gobierno de datos. Lo nuevo es que ahora hay una ley y un plazo.
 
 ## Lo que todavía no está claro
 

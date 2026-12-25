@@ -23,7 +23,7 @@ stack: [Python, pandas, statsmodels, scikit-learn, Streamlit, Plotly, pytest, Ra
 
 ## La pregunta de negocio
 
-Para una universidad, cada estudiante que se va es ingreso perdido y un indicador de calidad que mira el regulador. Para quien financia crédito educativo, es riesgo de impago. Saber quién se va, y por qué, define dónde poner becas, financiamiento y tutoría. **Respuesta corta:** el 4.1% interrumpe cada año, tres de cada cuatro por dinero, y en las privadas la tasa es más del doble.
+Cada año interrumpe la universidad el 4.1% de los estudiantes, y tres de cada cuatro lo hacen por dinero. En las privadas la tasa es más del doble que en las públicas. Este análisis comienza con una necesidad: saber quiénes se van y por qué, para decidir dónde poner becas, financiamiento y tutoría.
 
 ## Paso a paso
 

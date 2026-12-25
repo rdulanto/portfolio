@@ -1,6 +1,6 @@
 ---
 title: "Data governance for generative AI: what changes from classic governance"
-summary: "For years I looked after tables, pipelines and reports. When I built my first assistant over documents, I realized data governance had to stretch. These are the five changes I see."
+summary: "For years I worked with tables and reports. When I built an assistant that reads documents, I saw that the usual rules were not enough. Here I share what changes and what stays the same."
 date: 2026-11-23
 lang: en
 slug: data-governance-for-generative-ai
@@ -39,6 +39,6 @@ In analytics, lineage goes from source to report. With generative AI you also ha
 
 ## What does not change
 
-The roles are the same: owners, stewards and users. What grows is the inventory, which now includes documents, indexes, test questions and instructions. A company that already has data governance does not start from zero. One that does not will find out in its first pilot.
+The roles are the same: owners, stewards and users. What grows is the inventory, which now includes documents, indexes, test questions and instructions. If your company already has data governance, much of the work is done. If not, that is a good place to start.
 
 My advice, before choosing the model: decide which documents go in and who approves them, which questions you will use to measure quality and who can see what. With that settled, the pilot has something to stand on.

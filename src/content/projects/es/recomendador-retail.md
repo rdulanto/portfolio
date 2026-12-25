@@ -5,7 +5,7 @@ summary: Probé tres formas de recomendar sobre dos años de ventas reales. La f
 tags: [Sistemas de recomendación, Machine learning, Estadística]
 date: 2026-12-07
 kpi: "30% → 45%"
-kpiText: "de clientes que compró un producto recomendado: lo más vendido frente al modelo"
+kpiText: "de clientes con al menos un acierto: lo más vendido frente al modelo"
 lang: es
 slug: recomendador-retail
 ref: recomendador
@@ -22,7 +22,7 @@ stack: [Python, pandas, SciPy, statsmodels, implicit, NumPy, pytest, Astro]
 
 ## La pregunta de negocio
 
-Una tienda que ya tiene clientes gana más vendiéndoles un producto adicional que buscando clientes nuevos. El problema es elegir qué ofrecer: si recomiendas lo que todos compran, el cliente ya lo conoce. Quería saber cuánto mejora un modelo que aprende de las compras de cada cliente frente a esa regla simple.
+Quería saber qué producto nuevo ofrecerle a cada cliente. Lo simple es recomendar lo más vendido, pero eso el cliente ya lo conoce. Entonces comparé esa regla con dos modelos que aprenden de las compras de cada cliente.
 
 ## Paso a paso
 

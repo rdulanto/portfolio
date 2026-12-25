@@ -20,7 +20,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'gov', slug: 'diagnostico-datos-gobierno', n: '01', cat: 'Diagnóstico',
       title: 'Diagnóstico de datos y gobierno',
-      purpose: 'Saber qué datos tienes, quién responde por ellos y qué arreglar primero, antes de invertir en IA.',
+      purpose: 'Antes de invertir en IA conviene saber qué datos tienes y quién responde por ellos. Con ese análisis se decide qué arreglar primero.',
       forWhom: [
         'Tienes varias ideas de IA o analítica y no sabes si tus datos las soportan.',
         'Los reportes no cuadran entre áreas y nadie es dueño del dato.',
@@ -46,7 +46,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'ml', slug: 'machine-learning-mlops-azure', n: '02', cat: 'Construir',
       title: 'Machine Learning y MLOps en Azure',
-      purpose: 'Llevar un modelo de la idea a producción, y que siga funcionando cuando cambian los datos.',
+      purpose: 'Construyo el modelo, lo pongo en producción y dejo alertas, porque los datos cambian y el modelo se desajusta.',
       forWhom: [
         'Tienes un caso claro (riesgo, cobranza, abandono, demanda) y datos históricos.',
         'Hay modelos en notebooks que nunca llegaron a producción.',
@@ -72,7 +72,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'genai', slug: 'adopcion-ia-generativa', n: '03', cat: 'Adopción',
       title: 'Adopción de IA generativa',
-      purpose: 'Elegir uno o dos casos de uso con retorno, construir el piloto y fijar reglas de uso responsable.',
+      purpose: 'Comenzamos con una necesidad, la probamos en pequeño y medimos. Si funciona, definimos las reglas para que la use más gente.',
       forWhom: [
         'El equipo ya usa ChatGPT o Copilot por su cuenta, sin reglas ni medición.',
         'Quieres un asistente sobre tus documentos, normas o procesos internos.',
@@ -85,7 +85,7 @@ export const services: Record<Lang, Service[]> = {
       ],
       steps: [
         { t: 'Descubrir', d: 'Talleres con las áreas para levantar tareas repetitivas y documentos clave.' },
-        { t: 'Pilotear', d: 'Construcción del piloto (RAG, agentes o automatización) con evaluación desde el día uno.' },
+        { t: 'Pilotear', d: 'Construcción de un piloto pequeño, con evaluación desde el inicio.' },
         { t: 'Escalar', d: 'Resultados, costos reales y plan para llevarlo a más áreas con control.' },
       ],
       duration: '4 a 6 semanas', format: 'Remoto o en Lima', related: 'ley-datos',
@@ -98,7 +98,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'lead', slug: 'liderazgo-datos-ia', n: '04', cat: 'Liderazgo',
       title: 'Liderazgo de datos e IA por horas',
-      purpose: 'Dirección senior de datos e IA de uno a tres días por semana, sin contratar a tiempo completo.',
+      purpose: 'Trabajo con tu equipo de datos de uno a tres días por semana, mientras creces o contratas.',
       forWhom: [
         'Tu equipo de datos crece y no tiene un líder con experiencia en producción.',
         'Necesitas ordenar un portafolio de proyectos de IA y decidir cuáles seguir.',
@@ -126,7 +126,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'gov', slug: 'data-governance-assessment', n: '01', cat: 'Assess',
       title: 'Data & governance assessment',
-      purpose: 'Know what data you have, who owns it and what to fix first, before investing in AI.',
+      purpose: 'Before investing in AI, it helps to know what data you have and who answers for it. That analysis decides what to fix first.',
       forWhom: [
         'You have several AI or analytics ideas and don’t know whether your data can support them.',
         'Reports don’t match across teams and nobody owns the data.',
@@ -152,7 +152,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'ml', slug: 'machine-learning-mlops-azure', n: '02', cat: 'Build',
       title: 'Machine Learning & MLOps on Azure',
-      purpose: 'Take a model from idea to production, and keep it working when the data changes.',
+      purpose: 'I build the model, put it in production and set up alerts, because data changes and the model drifts.',
       forWhom: [
         'You have a clear case (risk, collections, churn, demand) and historical data.',
         'There are models in notebooks that never reached production.',
@@ -178,7 +178,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'genai', slug: 'generative-ai-adoption', n: '03', cat: 'Adopt',
       title: 'Generative AI adoption',
-      purpose: 'Pick one or two use cases with real return, build the pilot and set rules for responsible use.',
+      purpose: 'We start with one need, test it small and measure. If it works, we define the rules so more people can use it.',
       forWhom: [
         'Your team already uses ChatGPT or Copilot on its own, with no rules or measurement.',
         'You want an assistant over your documents, regulations or internal processes.',
@@ -191,7 +191,7 @@ export const services: Record<Lang, Service[]> = {
       ],
       steps: [
         { t: 'Discover', d: 'Workshops with each area to surface repetitive tasks and key documents.' },
-        { t: 'Pilot', d: 'Build the pilot (RAG, agents or automation) with evaluation from day one.' },
+        { t: 'Pilot', d: 'Build a small pilot, with evaluation from the start.' },
         { t: 'Scale', d: 'Results, real costs and a plan to extend it to more areas with control.' },
       ],
       duration: '4 to 6 weeks', format: 'Remote or in Lima', related: 'ley-datos',
@@ -204,7 +204,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'lead', slug: 'fractional-data-ai-leadership', n: '04', cat: 'Lead',
       title: 'Fractional Data & AI leadership',
-      purpose: 'Senior data and AI direction one to three days a week, without a full-time hire.',
+      purpose: 'I work with your data team one to three days a week, while you grow or hire.',
       forWhom: [
         'Your data team is growing and lacks a leader with production experience.',
         'You need to sort out a portfolio of AI projects and decide which to keep.',

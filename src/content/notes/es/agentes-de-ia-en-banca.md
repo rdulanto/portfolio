@@ -1,6 +1,6 @@
 ---
 title: "Agentes de IA en banca: dónde sí y dónde no"
-summary: "Un agente de IA no solo responde: actúa. Después de años con modelos en producción en banca, te cuento dónde los usaría hoy, dónde todavía no y qué controles pondría antes de darles permisos."
+summary: "Un agente de IA puede ejecutar tareas, y en banca eso hay que pensarlo con calma. Divido el análisis en tres partes: dónde lo usaría, dónde todavía no y qué controles pondría antes de darle permisos."
 date: 2026-11-23
 lang: es
 slug: agentes-de-ia-en-banca
@@ -43,4 +43,4 @@ Cada agente registrado, con su propósito, su nivel de riesgo y una persona resp
 
 ## Mi recomendación
 
-Empieza con un agente que le prepare trabajo a un equipo que ya existe. Mide cuánto tiempo ahorra y cuántas veces la persona tiene que corregirlo. Y amplía permisos solo con esa evidencia en la mano. En banca, un agente que ahorra horas reales sin incidentes vale mucho más que uno que promete autonomía total y que nadie se atreve a encender.
+Empieza con un agente que le prepare trabajo a un equipo que ya existe. Mide cuánto tiempo ahorra y cuántas veces la persona tiene que corregirlo. Y amplía permisos solo con esa evidencia en la mano. En banca prefiero comenzar con un agente que haga poco y lo haga bien.

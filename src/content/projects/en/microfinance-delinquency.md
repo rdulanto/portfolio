@@ -23,7 +23,7 @@ stack: [Python, pandas, statsmodels, Streamlit, Plotly, pytest, Railway]
 
 ## The business question
 
-Delinquency drives how much a bank provisions, what rate it lends at and to whom. For a microfinance lender, knowing whether risk has normalized after the pandemic decides whether it can grow again. **Short answer:** yes, and below 2019; the gap with banks fell from 2.3 to 1.0 points.
+Delinquency at the largest microfinance lender is already below 2019. I started with this question because that figure decides how much a lender provisions, what rate it charges and whether it can grow again. Then I compared it with banks: the gap fell from 2.3 to 1.0 points.
 
 ## Step by step
 

@@ -23,7 +23,7 @@ stack: [Python, pandas, statsmodels, Streamlit, Plotly, pytest, Railway]
 
 ## La pregunta de negocio
 
-La morosidad decide cuánto provisiona un banco, a qué tasa presta y a quién. Para una microfinanciera, saber si el riesgo ya se normalizó tras la pandemia define si puede volver a crecer. **Respuesta corta:** sí, y por debajo de 2019; la brecha con la banca bajó de 2.3 a 1.0 puntos.
+La morosidad de la microfinanciera más grande ya está por debajo de 2019. Comencé por esta pregunta porque de ese dato depende cuánto provisiona una entidad, a qué tasa presta y si puede volver a crecer. Después la comparé con la banca: la diferencia bajó de 2.3 a 1.0 puntos.
 
 ## Paso a paso
 

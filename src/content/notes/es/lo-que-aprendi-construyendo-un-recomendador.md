@@ -1,6 +1,6 @@
 ---
 title: "Lo que aprendí construyendo un sistema de recomendación"
-summary: "Armé un recomendador con dos años de ventas reales de una tienda en línea. El modelo le ganó a recomendar lo más vendido, pero las lecciones que me llevo están en la limpieza, en un p-valor engañoso y en cómo se mide el acierto."
+summary: "Armé un recomendador con dos años de ventas de una tienda en línea. El modelo funcionó mejor que recomendar lo más vendido. Pero aprendí más limpiando los datos y decidiendo cómo medir el acierto, y eso es lo que comparto aquí."
 date: 2026-12-07
 lang: es
 slug: lo-que-aprendi-construyendo-un-recomendador
@@ -17,7 +17,7 @@ El resultado principal se cuenta rápido. Un modelo de factorización de matrice
 
 El archivo trae 1.07 millones de líneas de factura. 243 mil no tienen código de cliente. Para un recomendador esas filas no sirven, porque no hay a quién recomendarle. A eso se suman facturas anuladas, cobros de envío, comisiones bancarias y 26 mil duplicados exactos.
 
-En los proyectos de ML que me tocó llevar a producción, la limpieza siempre fue la parte más larga y la menos vista. Aquí dejé cada regla registrada con cuántas filas quita. No por prolijidad: si alguien pregunta por qué el modelo ignora a una cuarta parte de las ventas, la respuesta tiene que estar a mano.
+En los proyectos de ML que me tocó llevar a producción, la limpieza siempre fue la parte más larga y la menos vista. Aquí dejé cada regla registrada con cuántas filas quita. Lo hice porque alguien va a preguntar por qué el modelo deja fuera esas ventas, y quiero tener la respuesta.
 
 ## Un atípico no es un error
 
@@ -42,6 +42,6 @@ Los hiperparámetros los ajusté con otra ventana, de junio a agosto. En esa val
 
 ## Lo que haría en una empresa
 
-Un resultado sobre datos históricos es una hipótesis, no una venta. El siguiente paso sería una prueba A/B, quitar productos sin stock y ponderar por margen, para recomendar lo que conviene vender y no solo lo que es probable. Los clientes nuevos, sin historial, van aparte: para ellos la popularidad sigue siendo la mejor opción.
+Este resultado sale de datos históricos y falta probarlo con clientes reales. El siguiente paso sería una prueba A/B, quitar productos sin stock y ponderar por margen, para recomendar lo que conviene vender y no solo lo que es probable. Los clientes nuevos, sin historial, van aparte: para ellos la popularidad sigue siendo la mejor opción.
 
 El código y los datos están en el [repositorio](https://github.com/rdulanto/recomendador-retail), y el dashboard con las recomendaciones por cliente está en la [página del proyecto](/proyectos/recomendador-retail/). Si estás pensando en algo parecido para tu negocio, [conversemos 20 minutos](https://calendar.app.google/LpuvurdHaRBMeS2X9).
