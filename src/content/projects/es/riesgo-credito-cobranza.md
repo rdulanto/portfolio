@@ -9,7 +9,7 @@ kpiText: "del monto en riesgo cubierto llamando al 10% de los clientes"
 lang: es
 slug: riesgo-credito-cobranza
 ref: riesgo-credito
-image: /img/riesgo-credito-dashboard.png
+image: /img/riesgo-credito-dashboard.webp
 thumb: /img/riesgo-credito-thumb.webp
 repo: https://github.com/rdulanto/riesgo-credito-cobranza
 pipeline:
@@ -22,7 +22,7 @@ stack: [Python, pandas, scikit-learn, LightGBM, matplotlib]
 
 ## La pregunta de negocio
 
-Un área de cobranza no puede llamar a todos. Cada mañana decide a quién contactar con la gente que tiene, y lo habitual es empezar por los más atrasados. La pregunta es si un modelo de riesgo cambia esa decisión y cuánto vale el cambio. **Respuesta corta:** sí. Con la misma capacidad, ordenar por pérdida esperada (probabilidad de impago por deuda) cubre el 61% del monto en riesgo, frente al 45% de llamar primero a los más atrasados.
+Un área de cobranza no puede llamar a todos, así que tiene que elegir. Lo habitual es comenzar por los más atrasados. Probé otro orden, que junta la probabilidad de impago con la deuda (la pérdida esperada). Con las mismas llamadas, ese orden cubre el 61% del monto en riesgo, y el habitual cubre el 45%.
 
 ## Paso a paso
 
@@ -82,7 +82,7 @@ Un hallazgo que no esperaba: ordenar solo por probabilidad de impago cubre **men
 - No se sabe si llamar cambia el resultado. Para medir el efecto real de la cobranza hace falta un experimento con grupo de control.
 - El costo del error (3, 5 o 10 veces) es un supuesto; en una cartera real se estima con datos de recupero.
 
-## Cómo reproducirlo
+## Para reproducirlo
 
 ```bash
 python -m venv .venv && source .venv/bin/activate

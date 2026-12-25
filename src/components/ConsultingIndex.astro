@@ -5,6 +5,7 @@ import { BOOKING } from '../config';
 import { ui, type Lang } from '../i18n';
 import { services } from '../data/offer';
 import { simPaths } from '../data/simulators';
+import { srcset } from '../lib/img';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const v = t.v2;
@@ -28,7 +29,7 @@ const v = t.v2;
       <p class="eyebrow">{v.mural.k}</p>
       <h2 id="mural-t">{v.mural.t}</h2>
       <p class="lead">{v.mural.d}</p>
-      <img class="mural draw" src="/img/ilus/mural.webp" alt={v.mural.alt} width="2000" height="857" loading="lazy" decoding="async" />
+      <img class="mural draw" src="/img/ilus/mural.webp" srcset={srcset('/img/ilus/mural.webp')} sizes="(max-width: 1120px) 100vw, 1072px" alt={v.mural.alt} width="2000" height="857" loading="lazy" decoding="async" />
       <ol class="mural-steps">
         {v.mural.steps.map((st, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><strong>{st.t}</strong><p>{st.d}</p></li>)}
       </ol>

@@ -1,6 +1,6 @@
 ---
-title: "Ley peruana de IA: qué debe hacer una empresa con el reglamento de la Ley 31814"
-summary: "Si en tu empresa hay un modelo que aprueba o rechaza créditos, esta ley ya te alcanza. Te cuento qué pide el reglamento, qué plazos corren y cómo empezaría yo."
+title: "Ley 31814 de IA en el Perú: ¿qué debe hacer una empresa?"
+summary: "Leí el reglamento de la ley de IA pensando en los modelos de crédito. Comienzo con lo que pide, sigo con los plazos y al final comparto cómo empezaría yo."
 date: 2026-11-23
 lang: es
 slug: ley-31814-que-debe-hacer-una-empresa
@@ -9,11 +9,11 @@ tags: [Regulación, IA responsable, Gobierno de datos]
 category: guia
 ---
 
-Cuando era subgerente de Ingeniería de Datos en un banco de microfinanzas, teníamos diez modelos de machine learning en producción: riesgo, cobranzas, gestión comercial, clientes y tipo de cambio. Si hoy me tocara estar en ese puesto, la primera pregunta que me haría es cuáles de esos modelos caen en la categoría de riesgo alto del nuevo reglamento. Y la respuesta no sería "ninguno".
+Cuando era subgerente de Ingeniería de Datos en un banco de microfinanzas, teníamos diez modelos de machine learning en uso: riesgo, cobranzas, fraude, ventas, clientes y tipo de cambio. Si hoy me tocara estar en ese puesto, la primera pregunta que me haría es cuáles de esos modelos caen en la categoría de riesgo alto del nuevo reglamento. Y la respuesta no sería "ninguno".
 
 Por eso escribo esto. El 9 de setiembre de 2025 se publicó el [Decreto Supremo 115-2025-PCM](https://busquedas.elperuano.pe/dispositivo/NL/2436426-1), que reglamenta la Ley 31814 de inteligencia artificial. Entró en vigencia en enero de 2026, y para las empresas de finanzas, salud, educación, justicia y seguridad el plazo de adecuación de un año ya venció en setiembre de 2026.
 
-Una aclaración antes de seguir: no soy abogado y esto no es asesoría legal. Es la lectura de alguien que ha tenido modelos en producción y que tendría que responder por ellos.
+Una aclaración antes de seguir: no soy abogado y esto no es asesoría legal. Es la lectura de alguien que ha tenido modelos en uso y que tendría que responder por ellos.
 
 ## Lo que más importa si estás en banca
 
@@ -21,7 +21,7 @@ El reglamento separa los sistemas de IA en tres grupos. Los de uso indebido est�
 
 Para quienes trabajamos en banca y microfinanzas, la línea clave es esta: **la evaluación crediticia de personas es riesgo alto**. La detección de fraude queda expresamente fuera. Es decir, si tienes un scoring que aprueba o rechaza créditos, ese modelo está en la categoría más exigente. También entran la selección de personal y la evaluación de estudiantes, algo que me toca de cerca como docente.
 
-## Qué te piden por cada sistema de riesgo alto
+## ¿Qué te piden por cada sistema de riesgo alto?
 
 Leí el reglamento junto con los resúmenes de [Quimera](https://groupquimera.com.pe/guias/ley-inteligencia-artificial-peru-empresas) y [AyP Digital](https://aypdigital.com/blog/ley-31814-inteligencia-artificial-peru-implicancias-empresas/). En corto, te piden cinco cosas:
 
@@ -44,7 +44,7 @@ La evaluación de impacto, según el artículo 32, es voluntaria para el sector 
 
 Las pequeñas empresas tienen 2 años y las microempresas 3, contados desde el 10 de setiembre de 2025.
 
-## Cómo empezaría yo
+## ¿Cómo empezaría yo?
 
 Primero haría el inventario. Una lista de cada modelo y cada herramienta de IA que se usa en la empresa, incluidos los chats que la gente usa por su cuenta. Casi siempre aparecen más de los que uno cree.
 
@@ -54,7 +54,7 @@ Para cada uno armaría una ficha sencilla: para qué sirve, qué datos usa, cóm
 
 Y al final le pondría dueño a cada sistema: una persona que responda por él y que tenga autoridad para apagarlo.
 
-Nada de esto es nuevo para un equipo que ya hace gobierno de datos. La diferencia es que ahora tiene fecha y una ley detrás.
+Nada de esto es nuevo para un equipo que ya hace gobierno de datos. Lo nuevo es que ahora hay una ley y un plazo.
 
 ## Lo que todavía no está claro
 

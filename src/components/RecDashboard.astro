@@ -21,7 +21,7 @@ const t = es ? {
   histAxis: 'Valor del pedido (GBP, escala logarítmica)', out: 'Atípicos',
   anova: '4. ¿El ticket cambia según el país? (ANOVA)', median: 'Mediana del pedido',
   anovaNote: (f: string, e: string) => `ANOVA de una vía sobre el logaritmo del valor: F = ${f}, p < 0.001. La diferencia es real, pero pequeña: el país explica el ${e} de la variación del ticket. Welch y Kruskal-Wallis dan lo mismo; Francia y Alemania no se distinguen entre sí.`,
-  models: '5. ¿Qué modelo recomienda mejor?', modelsNote: (k: string) => `Evaluado en compras de septiembre a diciembre de 2011, que ningún modelo vio. Se mide si acierta productos que el cliente compra por primera vez. Hit@10: el cliente compró al menos uno de los 10 recomendados.`,
+  models: '5. ¿Qué modelo recomienda mejor?', modelsNote: (k: string) => `Evaluado en compras de setiembre a diciembre de 2011, que ningún modelo vio. Se mide si acierta productos que el cliente compra por primera vez. Hit@10: el cliente compró al menos uno de los 10 recomendados.`,
   cols: ['Modelo', 'Hit@10', 'Precisión@10', 'NDCG@10', 'Catálogo cubierto'],
   models_es: { 'Popularidad reciente': 'Popularidad reciente', 'Filtrado colaborativo ítem-ítem': 'Filtrado colaborativo ítem-ítem', 'Factorización de matrices (ALS)': 'Factorización de matrices (ALS)' } as Record<string, string>,
   tune: '6. Ajuste de hiperparámetros (ALS)', tuneNote: (c: number) => `${c} combinaciones probadas en una validación previa (junio a agosto de 2011). Cada celda es el mejor NDCG@10 para ese par; la marcada es la elegida.`, factors: 'Factores', alpha: 'Alpha',

@@ -1,6 +1,6 @@
 ---
 title: "Peru’s AI law: what companies must do under the Law 31814 regulation"
-summary: "If your company has a model that approves or rejects loans, this law already applies to you. Here is what the regulation asks for, the deadlines and how I would start."
+summary: "I read the regulation of Peru’s AI law with credit models in mind. I start with what it asks for, go on to the deadlines and at the end share how I would begin."
 date: 2026-11-23
 lang: en
 slug: peru-ai-law-31814-what-companies-must-do
@@ -9,11 +9,11 @@ tags: [Regulation, Responsible AI, Data governance]
 category: guia
 ---
 
-When I was Deputy Manager of Data Engineering at a microfinance bank, we had ten machine learning models in production: risk, collections, sales, customers and FX. If I were in that seat today, the first thing I would ask is which of those models fall into the new regulation’s high-risk category. And the answer would not be "none".
+When I was Deputy Manager of Data Engineering at a microfinance bank, we had ten machine learning models in use: risk, collections, fraud, sales, customers and FX. If I were in that seat today, the first thing I would ask is which of those models fall into the new regulation’s high-risk category. And the answer would not be "none".
 
 That is why I am writing this. On 9 September 2025 Peru published [Supreme Decree 115-2025-PCM](https://busquedas.elperuano.pe/dispositivo/NL/2436426-1), the regulation of Law 31814 on artificial intelligence. It took effect in January 2026, and for companies in finance, health, education, justice and security the one-year compliance window already closed in September 2026.
 
-One caveat first: I am not a lawyer and this is not legal advice. It is the reading of someone who has had models in production and would have to answer for them.
+One caveat first: I am not a lawyer and this is not legal advice. It is the reading of someone who has had models in use and would have to answer for them.
 
 ## What matters most if you work in banking
 
@@ -54,7 +54,7 @@ For each one I would write a simple record: what it is for, what data it uses, h
 
 Finally, I would give every system an owner: one person who answers for it and has the authority to switch it off.
 
-None of this is new for a team that already does data governance. The difference is that it now has a deadline and a law behind it.
+None of this is new for a team that already does data governance. What is new is that there is now a law and a deadline.
 
 ## What is still unclear
 

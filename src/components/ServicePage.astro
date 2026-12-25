@@ -6,6 +6,7 @@ import ProjectCard from './ProjectCard.astro';
 import { BOOKING } from '../config';
 import { ui, type Lang } from '../i18n';
 import { services, paths, type Service } from '../data/offer';
+import { srcset } from '../lib/img';
 const { lang, s } = Astro.props as { lang: Lang; s: Service };
 const t = ui[lang];
 const v = t.v2;
@@ -29,7 +30,7 @@ const rest = services[lang].filter((x) => x.id !== s.id);
     </dl>
     <div class="ctas"><a class="btn btn-primary" href={BOOKING} rel="noopener" target="_blank">{t.ctaPrimary} <span aria-hidden="true">→</span></a></div>
     </div>
-    {serviceIlus[s.id] && <img class="ph-ilus draw" src={serviceIlus[s.id]} alt="" width={ILUS.w} height={ILUS.h} decoding="async" />}
+    {serviceIlus[s.id] && <img class="ph-ilus draw" src={serviceIlus[s.id]} srcset={srcset(serviceIlus[s.id])} sizes="(max-width: 900px) 420px, 520px" alt="" width={ILUS.w} height={ILUS.h} decoding="async" />}
   </header>
 
   <section>

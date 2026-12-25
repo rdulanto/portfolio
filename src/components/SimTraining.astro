@@ -6,6 +6,7 @@ import { BOOKING } from '../config';
 import { type Lang } from '../i18n';
 import { courses, services, paths } from '../data/offer';
 import { finder, readiness, gapSkills, gapRoles, gapLevels, trainingPaths } from '../data/training';
+import { srcset } from '../lib/img';
 
 interface Props { lang: Lang; kind: 'finder' | 'readiness' | 'gap' }
 const { lang, kind } = Astro.props;
@@ -126,7 +127,7 @@ const title = `${page.h1} · Ricardo Dulanto`;
       <p class="lead">{page.lead}</p>
       <ul class="facts mono">{page.facts.map((f) => <li>{f}</li>)}</ul>
     </div>
-    <img class="t-ilus draw" src="/img/ilus/simuladores.webp" alt="" width="1200" height="797" loading="eager" decoding="async" />
+    <img class="t-ilus draw" src="/img/ilus/simuladores.webp" srcset={srcset('/img/ilus/simuladores.webp')} sizes="(max-width: 900px) 360px, 460px" alt="" width="1200" height="797" loading="eager" decoding="async" />
   </header>
   <div class="wrap sim-wrap">
     {kind === 'gap' ? (

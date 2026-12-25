@@ -1,8 +1,17 @@
-# Cabeceras de seguridad para Cloudflare Pages (mismas que serve.json).
+# Cabeceras de seguridad para Cloudflare (mismas que serve.json).
+# La CSP permite el único script en línea por su hash; scripts/check-csp.mjs lo comprueba en cada build.
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-lGmi3Fx2MA/uHJIFx6cmhC22xPuJrmpflxTF6Ovy5TU=' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+# Archivos con hash en el nombre: no cambian nunca.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+# Imágenes: un día, y luego se actualizan en segundo plano.
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

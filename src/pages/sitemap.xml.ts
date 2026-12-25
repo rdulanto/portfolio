@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { publishedNotes, notePath } from '../lib/notes';
 import { services, paths } from '../data/offer';
+import { privacyPath } from '../data/privacy';
 import { simPaths } from '../data/simulators';
 
 // Se genera al compilar: cada proyecto nuevo entra solo al sitemap.
@@ -12,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...(['es', 'en'] as const).flatMap((l) => [
       paths.home(l), paths.consulting(l), ...services[l].map((s) => paths.service(l, s.slug)),
       paths.courses(l), paths.projects(l), paths.roles(l), paths.about(l), l === 'es' ? '/blog/' : '/en/blog/',
-      simPaths.maturity(l),
+      simPaths.maturity(l), privacyPath(l),
     ]),
     simPaths.sme,
     ...projects.map((p) => paths.project(p.data.lang, p.data.slug)),

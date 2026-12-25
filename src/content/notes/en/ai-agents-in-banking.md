@@ -1,6 +1,6 @@
 ---
 title: "AI agents in banking: where they fit and where they don’t"
-summary: "An AI agent does not just answer: it acts. After years with models in production in banking, here is where I would use agents today, where not yet and which controls I would set before granting permissions."
+summary: "An AI agent can carry out tasks, and in banking that needs careful thought. I divide the analysis into three parts: where I would use one, where not yet and which controls I would set before granting permissions."
 date: 2026-11-23
 lang: en
 slug: ai-agents-in-banking
@@ -11,7 +11,7 @@ category: investigacion
 
 An AI assistant answers questions. An agent goes further: it decides which tools to use, queries systems, drafts, records and, if you let it, executes. In banking that difference matters a lot. A mistake is no longer a bad answer on screen; it can be a misrouted payment or a loan rejected without explanation.
 
-I look at this from having had ten models in production at a microfinance bank. None of them acted on its own: each one went through automated validations, and its output was used by a person or by a process with controls. With agents, that safety net has to be designed from day one.
+I look at this from having had ten models running at a microfinance bank. None of them acted on its own: each one went through automated validations, and its output was used by a person or by a process with controls. With agents, that safety net has to be designed from day one.
 
 The interest is real. According to [Deloitte](https://www.deloitte.com/us/en/insights/industry/financial-services/agentic-ai-risks-banking.html) (March 2026), one in three financial institutions is already setting aside budget for agentic AI. The same report counts more than 350 risks tied to autonomous behavior in MIT’s AI risk repository.
 
@@ -39,8 +39,8 @@ In every case, a person still makes the call. Even financial supervisors are tak
 
 ## The controls I would set before granting permissions
 
-Every agent registered, with its purpose, risk level and a responsible person. Minimum permissions with an expiry date: only the tools and data it needs. A log of every action, with which tool and why, because without it there is no audit. Clear thresholds (amounts, customer types, confidence levels) at which the agent stops and hands the case to a person. And tests before every change, plus monitoring in production, just as we did with risk models.
+Every agent registered, with its purpose, risk level and a responsible person. Minimum permissions with an expiry date: only the tools and data it needs. A log of every action, with which tool and why, because without it there is no audit. Clear thresholds (amounts, customer types, confidence levels) at which the agent stops and hands the case to a person. And tests before every change, plus daily monitoring, just as we did with risk models.
 
 ## My recommendation
 
-Start with an agent that prepares work for a team that already exists. Measure how much time it saves and how often the person has to correct it. Expand permissions only with that evidence in hand. In banking, an agent that saves real hours without incidents is worth far more than one that promises full autonomy and nobody dares to switch on.
+Start with an agent that prepares work for a team that already exists. Measure how much time it saves and how often the person has to correct it. Expand permissions only with that evidence in hand. In banking I prefer to start with an agent that does little and does it well.

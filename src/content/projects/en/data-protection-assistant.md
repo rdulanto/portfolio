@@ -9,7 +9,7 @@ kpiText: "correct article ranked first, vs. keyword search"
 lang: en
 slug: data-protection-assistant
 ref: rag-ley-datos
-image: /img/rag-ley-datos-dashboard.png
+image: /img/rag-ley-datos-dashboard.webp
 thumb: /img/rag-ley-datos-thumb.webp
 repo: https://github.com/rdulanto/asistente-ley-datos-personales
 pipeline:
@@ -22,7 +22,7 @@ stack: [Python, rank-bm25, multilingual-e5-large, fastembed, Claude API, Streaml
 
 ## The business question
 
-Business, risk and data teams ask about compliance in their own words ("we got hacked", "I want my data deleted"), and the law uses others ("security incident", "erasure"). An assistant that cannot find the right article gives answers that sound right but cannot be checked. **Short answer:** on unseen questions, the hybrid system ranks the correct article first 60% of the time, vs. 27% for keyword search.
+The problem is that people ask in some words and the law answers in others. Someone says "we got hacked" and the law says "security incident". If the assistant cannot find the right article, the answer sounds right but cannot be checked. That is why I compared five ways to search. The best one ranked the correct article first for 60% of new questions; keyword search reached 27%.
 
 ## Step by step
 

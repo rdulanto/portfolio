@@ -22,5 +22,6 @@
   // Recados de Outlier: Email Routing debe estar activo en el dominio y el destino, verificado.
   // El destino va en el secreto RECADO_TO (wrangler secret put RECADO_TO), nunca aquí.
   "send_email": [{ "name": "RECADOS" }],
-  "observability": { "enabled": true }
+  // Solo errores: sin registro por visita (traería IP y navegador).
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

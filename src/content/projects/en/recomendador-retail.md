@@ -1,11 +1,11 @@
 ---
 title: Recommender system for an online store
 question: Which new product should I offer each customer so they buy again?
-summary: I tested three ways to recommend on two years of real sales. Matrix factorization got 45 out of 100 customers to buy at least one product they had never bought. Recommending best sellers reached 30.
+summary: I tested three ways to recommend on two years of real sales. Matrix factorization correctly picked at least one product that was new to the customer for 45 out of 100 customers. Recommending best sellers reached 30.
 tags: [Recommender systems, Machine learning, Statistics]
 date: 2026-12-07
 kpi: "30% → 45%"
-kpiText: "of customers who bought a recommended product: best sellers vs. the model"
+kpiText: "of customers with at least one correct pick: best sellers vs. the model"
 lang: en
 slug: retail-recommender
 ref: recomendador
@@ -15,14 +15,14 @@ thumb: /img/recomendador-thumb.webp
 pipeline:
   - { k: Data, t: Online Retail II (UCI), d: "1.07 million invoice lines, 2009-2011" }
   - { k: Quality, t: Cleaning and statistics, d: "Documented rules, IQR and ANOVA" }
-  - { k: Model, t: Popularity, item-item and ALS, d: "78 hyperparameter combinations" }
+  - { k: Model, t: "Popularity, item-item and ALS", d: "78 hyperparameter combinations" }
   - { k: Product, t: Static dashboard, d: "Per-customer recommendations on this page" }
 stack: [Python, pandas, SciPy, statsmodels, implicit, NumPy, pytest, Astro]
 ---
 
 ## The business question
 
-A store with existing customers earns more by selling them one more product than by finding new customers. The hard part is choosing what to offer: if you recommend what everyone buys, the customer already knows it. I wanted to see how much a model that learns from each customer's purchases beats that simple rule.
+I wanted to know which new product to offer each customer. The simple way is to recommend best sellers, but the customer already knows those. So I compared that rule with two models that learn from each customer's purchases.
 
 ## Step by step
 
@@ -67,11 +67,11 @@ I picked hyperparameters on a different window, June to August, so as not to tun
 
 | Model | Hit@10 | NDCG@10 |
 | --- | --- | --- |
-| Recent popularity | 30.5% | 0.053 |
+| Recent popularity | 30.5% | 0.052 |
 | Item-item collaborative filtering | 41.0% | 0.084 |
 | Matrix factorization (ALS) | 44.7% | 0.089 |
 
-ALS got 45 out of 100 customers to buy at least one new product from the top 10. Recommending best sellers reached 30. Item-item came very close and even won on validation. So I would not drop it: it is simpler to explain and recommends a larger share of the catalog (36% vs. 20%).
+ALS correctly picked at least one new product in its top 10 for 45 out of 100 customers. Recommending best sellers reached 30. Item-item came very close and even won on validation. So I would not drop it: it is simpler to explain and recommends a larger share of the catalog (36% vs. 20%).
 
 ## What I would do differently with company data
 
