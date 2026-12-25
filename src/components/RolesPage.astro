@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tools from './Tools.astro';
 import { BOOKING, SITE } from '../config';
 import { ui, type Lang } from '../i18n';
 import { paths } from '../data/offer';
@@ -60,6 +61,8 @@ const fitData = { groups: R.fit.groups, ui: R.fit.ui, linkedin: SITE.linkedin, u
       <p class="more"><a href={paths.projects(lang)}>{v.allProjects} →</a> · <a href={paths.about(lang)}>{t.nav.about} →</a></p>
     </div>
   </section>
+
+  <Tools lang={lang} />
 
   <section class="extras" aria-label={lang === 'es' ? 'Más detalle' : 'More detail'}>
     <div class="wrap">

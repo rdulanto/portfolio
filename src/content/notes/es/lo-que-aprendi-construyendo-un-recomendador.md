@@ -17,7 +17,7 @@ El resultado principal se cuenta rápido. Un modelo de factorización de matrice
 
 El archivo trae 1.07 millones de líneas de factura. 243 mil no tienen código de cliente. Para un recomendador esas filas no sirven, porque no hay a quién recomendarle. A eso se suman facturas anuladas, cobros de envío, comisiones bancarias y 26 mil duplicados exactos.
 
-En los proyectos de ML que me tocó llevar a producción, la limpieza siempre fue la parte más larga y la menos vista. Aquí dejé cada regla registrada con cuántas filas quita. Lo hice porque alguien va a preguntar por qué el modelo deja fuera esas ventas, y quiero tener la respuesta.
+En los proyectos de ML en los que trabajé, la limpieza siempre fue la parte más larga y la menos vista. Aquí dejé cada regla registrada con cuántas filas quita. Lo hice porque alguien va a preguntar por qué el modelo deja fuera esas ventas, y quiero tener la respuesta.
 
 ## Un atípico no es un error
 

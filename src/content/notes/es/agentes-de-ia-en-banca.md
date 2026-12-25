@@ -11,7 +11,7 @@ category: investigacion
 
 Un asistente con IA responde preguntas. Un agente va más allá: decide qué herramientas usar, consulta sistemas, redacta, registra y, si lo dejas, ejecuta. En banca esa diferencia pesa mucho. El error ya no es una mala respuesta en pantalla, puede ser un pago mal enrutado o un crédito rechazado sin explicación.
 
-Lo veo desde la experiencia de haber tenido diez modelos en producción en un banco de microfinanzas. Ninguno actuaba solo: cada uno pasaba por validaciones automáticas y su resultado lo usaba una persona o un proceso con controles. Con los agentes, esa red de seguridad hay que diseñarla desde el inicio.
+Lo veo desde la experiencia de haber tenido diez modelos funcionando en un banco de microfinanzas. Ninguno actuaba solo: cada uno pasaba por validaciones automáticas y su resultado lo usaba una persona o un proceso con controles. Con los agentes, esa red de seguridad hay que diseñarla desde el inicio.
 
 El interés es real. Según [Deloitte](https://www.deloitte.com/us/en/insights/industry/financial-services/agentic-ai-risks-banking.html) (marzo de 2026), una de cada tres instituciones financieras ya está separando presupuesto para IA agéntica. El mismo informe cuenta más de 350 riesgos asociados a comportamiento autónomo en la base de riesgos de IA del MIT.
 
@@ -39,7 +39,7 @@ En todos, quien decide sigue siendo una persona. Incluso los supervisores financ
 
 ## Los controles que pondría antes de darles permisos
 
-Cada agente registrado, con su propósito, su nivel de riesgo y una persona responsable. Permisos mínimos y con fecha de vencimiento: solo las herramientas y los datos que necesita. Un registro de cada acción, con qué herramienta y por qué, porque sin eso no hay auditoría. Umbrales claros (montos, tipos de cliente, nivel de confianza) a partir de los cuales el agente se detiene y le pasa el caso a una persona. Y pruebas antes de cada cambio, más monitoreo en producción, igual que hacíamos con los modelos de riesgo.
+Cada agente registrado, con su propósito, su nivel de riesgo y una persona responsable. Permisos mínimos y con fecha de vencimiento: solo las herramientas y los datos que necesita. Un registro de cada acción, con qué herramienta y por qué, porque sin eso no hay auditoría. Umbrales claros (montos, tipos de cliente, nivel de confianza) a partir de los cuales el agente se detiene y le pasa el caso a una persona. Y pruebas antes de cada cambio, más monitoreo diario, igual que hacíamos con los modelos de riesgo.
 
 ## Mi recomendación
 

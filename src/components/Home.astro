@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Tools from './Tools.astro';
 import { BOOKING, SITE } from '../config';
 import { ui, type Lang } from '../i18n';
 import { paths } from '../data/offer';
@@ -74,6 +75,8 @@ const head = hlAt < 0 ? [t.headline, '', ''] : [t.headline.slice(0, hlAt), t.hea
       </div>
     ))}
   </section>
+
+  <Tools lang={lang} />
 
   {featured && (
     <section id="proyectos" class="case-sec" aria-labelledby="case-t">

@@ -9,11 +9,11 @@ tags: [Regulación, IA responsable, Gobierno de datos]
 category: guia
 ---
 
-Cuando era subgerente de Ingeniería de Datos en un banco de microfinanzas, teníamos diez modelos de machine learning en producción: riesgo, cobranzas, fraude, ventas, clientes y tipo de cambio. Si hoy me tocara estar en ese puesto, la primera pregunta que me haría es cuáles de esos modelos caen en la categoría de riesgo alto del nuevo reglamento. Y la respuesta no sería "ninguno".
+Cuando era subgerente de Ingeniería de Datos en un banco de microfinanzas, teníamos diez modelos de machine learning en uso: riesgo, cobranzas, fraude, ventas, clientes y tipo de cambio. Si hoy me tocara estar en ese puesto, la primera pregunta que me haría es cuáles de esos modelos caen en la categoría de riesgo alto del nuevo reglamento. Y la respuesta no sería "ninguno".
 
 Por eso escribo esto. El 9 de setiembre de 2025 se publicó el [Decreto Supremo 115-2025-PCM](https://busquedas.elperuano.pe/dispositivo/NL/2436426-1), que reglamenta la Ley 31814 de inteligencia artificial. Entró en vigencia en enero de 2026, y para las empresas de finanzas, salud, educación, justicia y seguridad el plazo de adecuación de un año ya venció en setiembre de 2026.
 
-Una aclaración antes de seguir: no soy abogado y esto no es asesoría legal. Es la lectura de alguien que ha tenido modelos en producción y que tendría que responder por ellos.
+Una aclaración antes de seguir: no soy abogado y esto no es asesoría legal. Es la lectura de alguien que ha tenido modelos en uso y que tendría que responder por ellos.
 
 ## Lo que más importa si estás en banca
 

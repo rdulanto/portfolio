@@ -36,7 +36,7 @@ export const finder: Record<Lang, { questions: Q[]; formats: string[]; urgency: 
       { id: 'goal', icon: 'flag', q: '¿Qué quieren lograr primero?', options: [
         { t: 'Automatizar reportes y ganar horas', pts: { py: 3 } },
         { t: 'Predecir: riesgo, abandono o demanda', pts: { ml: 3 } },
-        { t: 'Llevar modelos a producción', pts: { mlops: 3 } },
+        { t: 'Lograr que los modelos se usen', pts: { mlops: 3 } },
         { t: 'Usar IA generativa con criterio y seguridad', pts: { genai: 3 } },
         { t: 'Ordenar los datos y su calidad', pts: { gov: 3 } },
         { t: 'Elegir mejor los proyectos de tecnología', pts: { ti: 3 } },
@@ -79,7 +79,7 @@ export const finder: Record<Lang, { questions: Q[]; formats: string[]; urgency: 
       { id: 'goal', icon: 'flag', q: 'What do they want to achieve first?', options: [
         { t: 'Automate reports and save hours', pts: { py: 3 } },
         { t: 'Predict: risk, churn or demand', pts: { ml: 3 } },
-        { t: 'Take models to production', pts: { mlops: 3 } },
+        { t: 'Get models into daily use', pts: { mlops: 3 } },
         { t: 'Use generative AI with judgment and safely', pts: { genai: 3 } },
         { t: 'Put data and its quality in order', pts: { gov: 3 } },
         { t: 'Choose technology projects better', pts: { ti: 3 } },
@@ -183,7 +183,7 @@ export const gapSkills: { id: string; course: CourseId; es: string; en: string }
   { id: 'data', course: 'py', es: 'Excel y SQL', en: 'Excel and SQL' },
   { id: 'python', course: 'py', es: 'Python', en: 'Python' },
   { id: 'ml', course: 'ml', es: 'Machine Learning', en: 'Machine Learning' },
-  { id: 'mlops', course: 'mlops', es: 'Modelos en producción', en: 'Models in production' },
+  { id: 'mlops', course: 'mlops', es: 'Modelos en uso', en: 'Models in use' },
   { id: 'genai', course: 'genai', es: 'IA generativa', en: 'Generative AI' },
   { id: 'gov', course: 'gov', es: 'Gobierno de datos', en: 'Data governance' },
 ];

@@ -1,0 +1,39 @@
+---
+// Herramientas agrupadas por necesidad (Inicio y Roles).
+import type { Lang } from '../i18n';
+import { tools } from '../data/tools';
+const { lang } = Astro.props as { lang: Lang };
+const c = tools[lang];
+---
+<section class="kit" aria-labelledby="tools-t">
+  <div class="wrap kit-in">
+    <div>
+      <h2 id="tools-t">{c.t}</h2>
+      <p class="kit-d">{c.d}</p>
+    </div>
+    <dl>
+      {c.groups.map((g) => (
+        <div><dt>{g.k}</dt><dd><ul>{g.items.map((x) => <li>{x}</li>)}</ul></dd></div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .kit { padding: 64px 0; border-top: 1px solid var(--line); }
+  .kit-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.12; margin: 0 0 12px; max-width: 18ch; text-wrap: balance; }
+  .kit-d { margin: 0; color: var(--muted); max-width: 40ch; }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  dl > div:first-child { padding-top: 0; }
+  dt { font-weight: 600; font-size: .95rem; }
+  dd { margin: 0; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+  li { font-size: .85rem; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+  @media (max-width: 960px) { .kit-in { grid-template-columns: 1fr; gap: 24px; } }
+  @media (max-width: 720px) {
+    .kit { padding: 48px 0; }
+    dl > div { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>

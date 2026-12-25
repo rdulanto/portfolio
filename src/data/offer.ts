@@ -46,11 +46,11 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'ml', slug: 'machine-learning-mlops-azure', n: '02', cat: 'Construir',
       title: 'Machine Learning y MLOps en Azure',
-      purpose: 'Construyo el modelo, lo pongo en producción y dejo alertas, porque los datos cambian y el modelo se desajusta.',
+      purpose: 'Construyo el modelo, lo pongo a funcionar y dejo alertas, porque los datos cambian y el modelo se desajusta.',
       forWhom: [
         'Tienes un caso claro (riesgo, cobranza, abandono, demanda) y datos históricos.',
-        'Hay modelos en notebooks que nunca llegaron a producción.',
-        'Los modelos en producción fallan sin aviso cuando cambian los datos.',
+        'Hay modelos en notebooks que nadie llegó a usar.',
+        'Los modelos en uso fallan sin aviso cuando cambian los datos.',
       ],
       deliverables: [
         { t: 'Arquitectura y modelo', d: 'Diseño en Azure (Data Factory, Databricks o Azure ML) y un modelo validado con métricas de negocio.' },
@@ -64,7 +64,7 @@ export const services: Record<Lang, Service[]> = {
       ],
       duration: '6 a 10 semanas por caso', format: 'Remoto con sesiones en Lima', related: 'desercion',
       faq: [
-        { q: '¿Trabajas solo con Azure?', a: 'Es donde tengo más experiencia en producción, pero el enfoque aplica a otras nubes.' },
+        { q: '¿Trabajas solo con Azure?', a: 'Es donde tengo más experiencia, pero el enfoque aplica a otras nubes.' },
         { q: '¿Quién mantiene el modelo después?', a: 'Tu equipo. Por eso el traspaso y la documentación son parte del servicio.' },
         { q: '¿Qué pasa si los datos no alcanzan?', a: 'Lo sabrás en las dos primeras semanas, con una recomendación de qué datos conseguir.' },
       ],
@@ -100,7 +100,7 @@ export const services: Record<Lang, Service[]> = {
       title: 'Liderazgo de datos e IA por horas',
       purpose: 'Trabajo con tu equipo de datos de uno a tres días por semana, mientras creces o contratas.',
       forWhom: [
-        'Tu equipo de datos crece y no tiene un líder con experiencia en producción.',
+        'Tu equipo de datos crece y no tiene un líder con experiencia.',
         'Necesitas ordenar un portafolio de proyectos de IA y decidir cuáles seguir.',
         'Buscas cubrir una posición de liderazgo mientras contratas.',
       ],
@@ -152,11 +152,11 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'ml', slug: 'machine-learning-mlops-azure', n: '02', cat: 'Build',
       title: 'Machine Learning & MLOps on Azure',
-      purpose: 'I build the model, put it in production and set up alerts, because data changes and the model drifts.',
+      purpose: 'I build the model, put it to work and set up alerts, because data changes and the model drifts.',
       forWhom: [
         'You have a clear case (risk, collections, churn, demand) and historical data.',
-        'There are models in notebooks that never reached production.',
-        'Production models fail silently when the data changes.',
+        'There are models in notebooks that nobody ever used.',
+        'Models in use fail silently when the data changes.',
       ],
       deliverables: [
         { t: 'Architecture and model', d: 'An Azure design (Data Factory, Databricks or Azure ML) and a model validated on business metrics.' },
@@ -170,7 +170,7 @@ export const services: Record<Lang, Service[]> = {
       ],
       duration: '6 to 10 weeks per use case', format: 'Remote with sessions in Lima', related: 'desercion',
       faq: [
-        { q: 'Do you only work with Azure?', a: 'It is where I have the most production experience, but the approach applies to other clouds.' },
+        { q: 'Do you only work with Azure?', a: 'It is where I have the most experience, but the approach applies to other clouds.' },
         { q: 'Who maintains the model afterwards?', a: 'Your team. That is why handover and documentation are part of the service.' },
         { q: 'What if the data is not enough?', a: 'You will know within the first two weeks, with a recommendation on what data to get.' },
       ],
@@ -206,7 +206,7 @@ export const services: Record<Lang, Service[]> = {
       title: 'Fractional Data & AI leadership',
       purpose: 'I work with your data team one to three days a week, while you grow or hire.',
       forWhom: [
-        'Your data team is growing and lacks a leader with production experience.',
+        'Your data team is growing and lacks an experienced leader.',
         'You need to sort out a portfolio of AI projects and decide which to keep.',
         'You need to cover a leadership role while you hire.',
       ],
@@ -236,7 +236,7 @@ export const courses: Record<Lang, Course[]> = {
     { id: 'ml', title: 'Machine Learning aplicado al negocio', who: 'Analistas con base de Python y líderes que deciden proyectos de ML.', outcome: 'Plantear un problema como modelo, entrenarlo, validarlo y explicar su valor en soles.', modules: ['De la pregunta de negocio al modelo', 'Clasificación: abandono y riesgo', 'Clustering: segmentar sin etiquetas', 'Validar, explicar y evitar la fuga de información'], hours: '20 h', format: 'In company · en vivo online', sample: NB + '01_churn_telco.ipynb' },
     { id: 'genai', title: 'IA generativa para equipos', who: 'Equipos de cualquier área que ya usan o van a usar asistentes de IA.', outcome: 'Usar asistentes con criterio: buenas instrucciones, verificación de resultados y datos que no deben compartirse.', modules: ['Qué hace bien y qué hace mal un LLM', 'Instrucciones que funcionan', 'Verificar antes de confiar', 'Reglas de uso responsable y la Ley 31814'], hours: '8 h', format: 'In company · taller presencial u online' },
     { id: 'gov', title: 'Gobierno y calidad de datos', who: 'Dueños de datos, analistas, auditoría y TI.', outcome: 'Definir roles, políticas e indicadores de calidad, y armar un primer plan de gobierno.', modules: ['Roles: dueños, custodios y usuarios', 'Calidad: reglas, pruebas e indicadores', 'Datos personales y cumplimiento', 'Gobierno de datos para IA'], hours: '12 h', format: 'In company · en vivo online', sample: NB + '02_calidad_datos_secado.ipynb' },
-    { id: 'mlops', title: 'MLOps en Azure', who: 'Ingenieros y científicos de datos que quieren llevar modelos a producción.', outcome: 'Construir un pipeline de entrenamiento y scoring con validación de datos y monitoreo.', modules: ['Arquitectura de datos en Azure', 'Pipelines con Data Factory y Databricks', 'Validación automática de datos', 'Despliegue y monitoreo de modelos'], hours: '16 h', format: 'In company · en vivo online' },
+    { id: 'mlops', title: 'MLOps en Azure', who: 'Ingenieros y científicos de datos que quieren que sus modelos se usen.', outcome: 'Construir un pipeline de entrenamiento y scoring con validación de datos y monitoreo.', modules: ['Arquitectura de datos en Azure', 'Pipelines con Data Factory y Databricks', 'Validación automática de datos', 'Despliegue y monitoreo de modelos'], hours: '16 h', format: 'In company · en vivo online' },
     { id: 'ti', title: 'Tecnologías de la información para la gestión', who: 'Gerentes y profesionales no técnicos.', outcome: 'Entender cómo la tecnología, los datos y la IA crean valor, y cómo evaluar proyectos de TI.', modules: ['Estrategia y TI', 'Datos y analítica para decidir', 'IA en la empresa: casos y riesgos', 'Evaluar y priorizar proyectos'], hours: '12 h', format: 'In company · formato universitario o ejecutivo' },
   ],
   en: [
@@ -244,20 +244,20 @@ export const courses: Record<Lang, Course[]> = {
     { id: 'ml', title: 'Machine Learning for business', who: 'Analysts with basic Python and leaders who decide on ML projects.', outcome: 'Frame a problem as a model, train it, validate it and explain its value in money.', modules: ['From business question to model', 'Classification: churn and risk', 'Clustering: segmenting without labels', 'Validating, explaining and avoiding leakage'], hours: '20 h', format: 'In company · live online', sample: NB + '01_churn_telco.ipynb' },
     { id: 'genai', title: 'Generative AI for teams', who: 'Teams in any area that use or will use AI assistants.', outcome: 'Use assistants with judgment: good instructions, checking results and data that must not be shared.', modules: ['What an LLM does well and badly', 'Instructions that work', 'Verify before you trust', 'Responsible-use rules and Peru’s AI law'], hours: '8 h', format: 'In company · in-person or online workshop' },
     { id: 'gov', title: 'Data governance and quality', who: 'Data owners, analysts, audit and IT.', outcome: 'Define roles, policies and quality metrics, and draft a first governance plan.', modules: ['Roles: owners, stewards and users', 'Quality: rules, tests and metrics', 'Personal data and compliance', 'Data governance for AI'], hours: '12 h', format: 'In company · live online', sample: NB + '02_calidad_datos_secado.ipynb' },
-    { id: 'mlops', title: 'MLOps on Azure', who: 'Data engineers and scientists who want to take models to production.', outcome: 'Build a training and scoring pipeline with data validation and monitoring.', modules: ['Data architecture on Azure', 'Pipelines with Data Factory and Databricks', 'Automated data validation', 'Model deployment and monitoring'], hours: '16 h', format: 'In company · live online' },
+    { id: 'mlops', title: 'MLOps on Azure', who: 'Data engineers and scientists who want their models to be used.', outcome: 'Build a training and scoring pipeline with data validation and monitoring.', modules: ['Data architecture on Azure', 'Pipelines with Data Factory and Databricks', 'Automated data validation', 'Model deployment and monitoring'], hours: '16 h', format: 'In company · live online' },
     { id: 'ti', title: 'Information technology for management', who: 'Managers and non-technical professionals.', outcome: 'Understand how technology, data and AI create value, and how to assess IT projects.', modules: ['Strategy and IT', 'Data and analytics for decisions', 'AI in the enterprise: cases and risks', 'Assessing and prioritizing projects'], hours: '12 h', format: 'In company · university or executive format' },
   ],
 };
 
 export const roles: Record<Lang, Role[]> = {
   es: [
-    { id: 'head', title: 'Head o Gerente de Datos e IA', what: 'Estrategia de datos e IA, portafolio de proyectos y un equipo que entrega modelos a producción.', proof: ['10 modelos de ML llevados a producción con MLOps en Azure', 'Equipos de 5 a 10 especialistas y proveedores', 'Más de 14 años en banca y microfinanzas'] },
+    { id: 'head', title: 'Head o Gerente de Datos e IA', what: 'Estrategia de datos e IA, portafolio de proyectos y un equipo que entrega soluciones que se usan.', proof: ['10 modelos de ML puestos en uso con MLOps en Azure', 'Equipos de 5 a 10 especialistas y proveedores', 'Más de 14 años en banca y microfinanzas'] },
     { id: 'eng', title: 'Gerente de Ingeniería de Datos', what: 'Plataforma de datos, ingesta, calidad y arquitectura en la nube.', proof: ['Ingesta diaria de +30 GB y +100 tablas, de 10 horas a 45 minutos', 'Azure Data Factory, Databricks y Synapse'] },
     { id: 'gov', title: 'Líder de Gobierno de Datos', what: 'Políticas, roles, calidad y cumplimiento de datos personales e IA.', proof: ['Validación automática de datos en MLOps', 'Asistente de IA sobre la Ley 29733 (proyecto público)'] },
     { id: 'frac', title: 'Data & AI Lead por horas', what: 'Liderazgo senior de uno a tres días por semana, mientras la empresa crece o contrata.', proof: ['Experiencia como subgerente de ingeniería de datos', 'Diagnóstico y primer avance en ciclos de 2 a 3 semanas', '+10 procesos de información automatizados'] },
   ],
   en: [
-    { id: 'head', title: 'Head of Data & AI', what: 'Data and AI strategy, a project portfolio and a team that ships models to production.', proof: ['10 ML models taken to production with MLOps on Azure', 'Teams of 5 to 10 specialists and vendors', '14+ years in banking and microfinance'] },
+    { id: 'head', title: 'Head of Data & AI', what: 'Data and AI strategy, a project portfolio and a team that delivers solutions people use.', proof: ['10 ML models put to use with MLOps on Azure', 'Teams of 5 to 10 specialists and vendors', '14+ years in banking and microfinance'] },
     { id: 'eng', title: 'Data Engineering Manager', what: 'Data platform, ingestion, quality and cloud architecture.', proof: ['Daily ingestion of 30+ GB and 100+ tables, cut from 10 hours to 45 minutes', 'Azure Data Factory, Databricks and Synapse'] },
     { id: 'gov', title: 'Data Governance Lead', what: 'Policies, roles, quality and compliance for personal data and AI.', proof: ['Automated data validation in MLOps', 'AI assistant on Peru’s data protection law (public project)'] },
     { id: 'frac', title: 'Fractional Data & AI Lead', what: 'Senior leadership one to three days a week, while the company grows or hires.', proof: ['Former deputy manager of data engineering', 'Assessment and first deliverable in 2-to-3-week cycles', '10+ information processes automated'] },

@@ -17,7 +17,7 @@ The headline result is quick to tell. A matrix factorization model correctly pic
 
 The file has 1.07 million invoice lines. 243 thousand have no customer ID. For a recommender those rows are useless, because there is no one to recommend to. Add cancelled invoices, postage charges, bank fees and 26 thousand exact duplicates.
 
-In the ML projects I took to production, cleaning was always the longest and least visible part. Here I logged every rule with how many rows it removes. I did it because someone will ask why the model leaves those sales out, and I want to have the answer.
+In the ML projects I worked on, cleaning was always the longest and least visible part. Here I logged every rule with how many rows it removes. I did it because someone will ask why the model leaves those sales out, and I want to have the answer.
 
 ## An outlier is not an error
 
