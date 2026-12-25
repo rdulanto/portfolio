@@ -9,7 +9,7 @@ export const method = {
       { t: 'La construyo', d: 'Ordeno los datos y aplico gobierno de datos: reglas de calidad y responsables claros. Luego pruebo varias alternativas.' },
       { t: 'La mido y la ajusto', d: 'Comparo cada alternativa con lo que el negocio hace hoy. La ajusto y me quedo con la que mejor responde.' },
       { t: 'La traduzco al negocio', d: 'La llevo a un dashboard que muestra qué pasa, cuánto impacta y qué conviene hacer.' },
-      { t: 'Acompaño al equipo', d: 'Capacito a quienes la van a usar, doy soporte en sus diferentes niveles y seguimiento a los resultados. Así viene la mejora continua.' },
+      { t: 'Acompaño a los clientes y al equipo', d: 'Capacito, doy soporte a los clientes en los niveles 1, 2 y 3, y también al equipo de datos. Con el seguimiento viene la mejora continua.' },
     ],
     twoT: 'Con esa solución respondo dos preguntas',
     two: [
@@ -25,7 +25,7 @@ export const method = {
       { t: 'I build it', d: 'I put the data in order and apply data governance: quality rules and clear owners. Then I try several options.' },
       { t: 'I measure and adjust it', d: 'I compare each option with what the business does today. I adjust it and keep the one that works best.' },
       { t: 'I translate it for the business', d: 'I take it to a dashboard that shows what is happening, how much it matters and what to do.' },
-      { t: 'I support the team', d: 'I train the people who will use it, give support at its different levels and follow up on the results. That is how it keeps improving.' },
+      { t: 'I support the clients and the team', d: 'I train people and give support to clients at levels 1, 2 and 3, and to the data team too. I follow up, and that is how it keeps improving.' },
     ],
     twoT: 'With that solution I answer two questions',
     two: [

@@ -35,7 +35,7 @@ export const recruiters = {
         { c: 'Optimización', e: 'Trabajo de la maestría: repartir créditos entre asesores cumpliendo todas las reglas. Con datos simulados costó 8.8% menos que hacerlo a mano.', l: { t: 'Proyecto: créditos MYPE', h: proj('es', 'asignacion-creditos-mype') } },
         { c: 'IA generativa', e: 'Proyecto propio: asistente de búsqueda sobre la Ley 29733 y su reglamento, con búsqueda híbrida y evaluación medida.', l: { t: 'Proyecto: asistente de datos personales', h: proj('es', 'asistente-ley-datos-personales') } },
         { c: 'Gobierno de datos e IA', e: 'Diccionarios de datos, un responsable por dato, reglas de calidad y validación antes de cada ejecución de modelos; datos personales según la Ley 29733; guías públicas sobre la Ley 31814 de IA.', l: { t: 'Nota: Ley 31814', h: '/blog/ley-31814-que-debe-hacer-una-empresa/' } },
-        { c: 'Liderazgo y formación', e: '10 personas a cargo directo en CRM y experiencia del cliente (7 canales); coordinación de 5 a 10 especialistas y proveedores en datos; 1,000+ profesionales formados desde 2009.', l: { t: 'Cursos que dicto', h: '/cursos/' } },
+        { c: 'Liderazgo y formación', e: '10 personas a cargo directo en CRM y experiencia del cliente (7 canales); coordinación de 5 a 10 especialistas y proveedores en datos; soporte a clientes en los niveles 1, 2 y 3, y a los distintos roles del equipo de datos; 1,000+ profesionales formados desde 2009.', l: { t: 'Cursos que dicto', h: '/cursos/' } },
       ],
     },
     fit: {
@@ -117,7 +117,7 @@ export const recruiters = {
         { c: 'Optimization', e: 'Master’s degree project: assigning loans to advisors while following every rule. With simulated data it cost 8.8% less than doing it by hand.', l: { t: 'Project: small business loans', h: proj('en', 'sme-loan-assignment') } },
         { c: 'Generative AI', e: 'My own project: search assistant over Peru’s data protection law and its regulation, with hybrid search and measured evaluation.', l: { t: 'Project: data protection assistant', h: proj('en', 'data-protection-assistant') } },
         { c: 'Data and AI governance', e: 'Data dictionaries, data owners, quality rules and validation before every model run; personal data under Peru’s Law 29733; public guides on Peru’s AI Law 31814.', l: { t: 'Note: AI Law 31814', h: '/en/blog/peru-ai-law-31814-what-companies-must-do/' } },
-        { c: 'Leadership and enablement', e: '10 direct reports in CRM and customer experience (7 channels); coordinated 5 to 10 data specialists and vendors; 1,000+ professionals trained since 2009.', l: { t: 'Courses I teach', h: '/en/courses/' } },
+        { c: 'Leadership and enablement', e: '10 direct reports in CRM and customer experience (7 channels); coordinated 5 to 10 data specialists and vendors; support to clients at levels 1, 2 and 3, and to the different roles in the data team; 1,000+ professionals trained since 2009.', l: { t: 'Courses I teach', h: '/en/courses/' } },
       ],
     },
     fit: {
