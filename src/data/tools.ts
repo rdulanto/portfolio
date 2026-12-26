@@ -2,7 +2,7 @@
 export const tools = {
   es: {
     t: 'Herramientas con las que trabajo',
-    d: 'La herramienta la elijo según el problema. Estas son las que uso.',
+    d: 'Primero miro el problema y después elijo la herramienta. Estas son las que uso.',
     groups: [
       { k: 'Analizar y modelar', items: ['Python', 'SQL', 'R', 'pandas', 'scikit-learn', 'OR-Tools'] },
       { k: 'Procesar grandes volúmenes', items: ['Databricks', 'Spark', 'PySpark', 'Azure Synapse'] },
@@ -12,7 +12,7 @@ export const tools = {
   },
   en: {
     t: 'Tools I work with',
-    d: 'I choose the tool to fit the problem. These are the ones I use.',
+    d: 'First I look at the problem and then I choose the tool. These are the ones I use.',
     groups: [
       { k: 'Analyze and model', items: ['Python', 'SQL', 'R', 'pandas', 'scikit-learn', 'OR-Tools'] },
       { k: 'Process large volumes', items: ['Databricks', 'Spark', 'PySpark', 'Azure Synapse'] },
