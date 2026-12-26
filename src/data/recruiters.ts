@@ -11,7 +11,7 @@ const proj = (l: Lang, slug: string) => (l === 'es' ? `/proyectos/${slug}/` : `/
 export const recruiters = {
   es: {
     card: {
-      k: 'Ficha en 30 segundos', t: 'Lo esencial para tu filtro',
+      k: 'En 30 segundos', t: 'Lo primero que querrás saber',
       rows: [
         { k: 'Disponibilidad', v: 'Inmediata' },
         { k: 'Modalidad', v: 'Remoto como contractor a tiempo completo (LatAm, EE. UU., Europa) · Lima, presencial o híbrido' },
@@ -25,7 +25,7 @@ export const recruiters = {
       ],
     },
     comp: {
-      k: 'Competencias', t: '¿Qué sé hacer y dónde lo hice?', lead: 'En cada punto comparto la cifra o el enlace, para que puedas revisarlo.',
+      k: 'Competencias', t: '¿Qué sé hacer y dónde lo hice?', lead: 'Dejo la cifra o el enlace de cada punto, para que lo puedas revisar tú.',
       head: ['Competencia', 'Evidencia', 'Enlace'],
       rows: [
         { c: 'Machine Learning y MLOps', e: '10 modelos en uso (riesgo, cobranzas, fraude, ventas, clientes y tipo de cambio) con validación automática de datos. Los de fraude los construí desde cero.', l: { t: 'Proyecto: riesgo y cobranza', h: proj('es', 'riesgo-credito-cobranza') } },
@@ -39,7 +39,7 @@ export const recruiters = {
       ],
     },
     fit: {
-      k: 'Simulador', t: '¿Encajo con tu vacante?', lead: 'Marca los requerimientos de tu vacante. Te muestro qué cubro, qué cubro en parte y qué no.',
+      k: 'Simulador', t: '¿Encajo con tu vacante?', lead: 'Marca lo que pide tu vacante y te digo qué cubro, qué cubro en parte y qué no. Prefiero que lo sepas desde ahora.',
       groups: [
         { k: 'Liderazgo', items: [
           { id: 'lead-team', t: 'Liderar un equipo de datos', fit: 'full', proof: '10 personas a cargo directo en CRM y experiencia del cliente; en datos coordiné a 5 a 10 especialistas y proveedores.' },
@@ -83,7 +83,7 @@ export const recruiters = {
       },
     },
     plan: {
-      k: 'Primeros 90 días', t: '¿Cómo empezaría como Head of Analytics o de Datos e IA?', lead: 'Comienzo con entrevistas y análisis, luego priorizo y al final ordeno la forma de trabajar. El detalle lo ajusto en la primera semana.',
+      k: 'Primeros 90 días', t: '¿Cómo empezaría como Head of Analytics o de Datos e IA?', lead: 'Empezaría por escuchar. Todavía no conozco tu empresa, así que toma esto como un punto de partida que ajustaría en la primera semana.',
       phases: [
         { d: 'Días 1 a 30', t: 'Escuchar y medir', items: ['Entrevistas con negocio, TI, riesgo y cumplimiento', 'Inventario de datos, modelos y tableros que ya existen', 'Línea base de calidad y tiempos de entrega de datos'], out: 'Diagnóstico con 3 a 5 oportunidades priorizadas por valor' },
         { d: 'Días 31 a 60', t: 'Priorizar y entregar', items: ['Acordar la hoja de ruta con la gerencia', 'Dueños de datos para los indicadores críticos', 'Primera mejora visible: un modelo en piloto con su indicador de negocio'], out: 'Hoja de ruta aprobada y una primera mejora medida' },
@@ -93,7 +93,7 @@ export const recruiters = {
   },
   en: {
     card: {
-      k: '30-second profile', t: 'The essentials for your screen',
+      k: 'In 30 seconds', t: 'What you will want to know first',
       rows: [
         { k: 'Availability', v: 'Immediate' },
         { k: 'Work mode', v: 'Remote, full-time contractor (LatAm, US, Europe) · Lima, on-site or hybrid' },
@@ -107,7 +107,7 @@ export const recruiters = {
       ],
     },
     comp: {
-      k: 'Competencies', t: 'What I can do and where', lead: 'For each point I share the number or the link, so you can check it.',
+      k: 'Competencies', t: 'What I can do and where', lead: 'I leave the number or the link for each point, so you can check it yourself.',
       head: ['Competency', 'Evidence', 'Where to see it'],
       rows: [
         { c: 'Machine Learning and MLOps', e: '10 models in use (risk, collections, fraud, sales, customers and FX) with automated data validation. I built the fraud models from scratch.', l: { t: 'Project: credit risk and collections', h: proj('en', 'credit-risk-collections') } },
@@ -121,7 +121,7 @@ export const recruiters = {
       ],
     },
     fit: {
-      k: 'Simulator', t: 'Do I fit your opening?', lead: 'Tick the requirements of your role. I show you what I cover, what I cover in part and what I don’t.',
+      k: 'Simulator', t: 'Do I fit your opening?', lead: 'Tick what your role asks for and I tell you what I cover, what I cover in part and what I don’t. I prefer that you know it now.',
       groups: [
         { k: 'Leadership', items: [
           { id: 'lead-team', t: 'Lead a data team', fit: 'full', proof: '10 direct reports in CRM and customer experience; in data I coordinated 5 to 10 specialists and vendors.' },
@@ -165,7 +165,7 @@ export const recruiters = {
       },
     },
     plan: {
-      k: 'First 90 days', t: 'How I would start as Head of Analytics or Data & AI', lead: 'I start with interviews and analysis, then I prioritize, and at the end I organize how we work. I adjust the detail in the first week.',
+      k: 'First 90 days', t: 'How I would start as Head of Analytics or Data & AI', lead: 'I would start by listening. I don’t know your company yet, so take this as a starting point that I would adjust in the first week.',
       phases: [
         { d: 'Days 1 to 30', t: 'Listen and measure', items: ['Interviews with business, IT, risk and compliance', 'Inventory of existing data, models and dashboards', 'Baseline for data quality and delivery times'], out: 'An assessment with 3 to 5 opportunities ranked by value' },
         { d: 'Days 31 to 60', t: 'Prioritize and deliver', items: ['Agree on the roadmap with management', 'Data owners for the critical metrics', 'A first visible win: a model in pilot tied to a business metric'], out: 'An approved roadmap and a first measured improvement' },

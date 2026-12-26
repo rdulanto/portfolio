@@ -32,13 +32,13 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Hoja de ruta de 90 días', d: 'Las acciones en orden, con un responsable y la forma de medir el avance. La implementación la vemos aparte.' },
       ],
       steps: [
-        { t: 'Entender', d: 'Entrevistas con negocio y TI, revisión de fuentes, reportes y políticas existentes.' },
-        { t: 'Medir', d: 'Pruebas de calidad sobre datos reales y evaluación de madurez por dimensión.' },
-        { t: 'Priorizar', d: 'Taller con los responsables para acordar el orden y los dueños de cada acción.' },
+        { t: 'Entender', d: 'Converso con negocio y con TI, y reviso las fuentes, los reportes y las políticas que ya tienen.' },
+        { t: 'Medir', d: 'Pruebo la calidad con tus datos reales y veo en qué nivel está cada parte.' },
+        { t: 'Priorizar', d: 'Nos sentamos con los responsables y acordamos qué va primero y quién se encarga.' },
       ],
       duration: '2 a 3 semanas', format: 'Remoto o en Lima', related: 'morosidad',
       faq: [
-        { q: '¿Necesito tener una estrategia de datos escrita?', a: 'No. El diagnóstico sirve justamente para construir la base de esa estrategia.' },
+        { q: '¿Necesito tener una estrategia de datos escrita?', a: 'No. El diagnóstico justamente te ayuda a escribirla.' },
         { q: '¿Incluye implementar las mejoras?', a: 'No. Te entrego el plan y, si lo necesitas, la implementación la vemos aparte.' },
         { q: '¿Cubre la Ley de Protección de Datos Personales?', a: 'Sí. Reviso cómo se tratan los datos personales, porque es una de las dimensiones de riesgo.' },
       ],
@@ -46,7 +46,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'ml', slug: 'machine-learning-mlops-azure', n: '02', cat: 'Construir',
       title: 'Machine Learning y MLOps en Azure',
-      purpose: 'Construyo el modelo, lo pongo a funcionar y dejo alertas, porque los datos cambian y el modelo se desajusta.',
+      purpose: 'Construyo el modelo y lo pongo a funcionar contigo. También dejo alertas, porque los datos cambian y con el tiempo el modelo se desajusta.',
       forWhom: [
         'Tienes un caso claro (riesgo, cobranza, abandono, demanda) y datos históricos.',
         'Hay modelos en notebooks que nadie llegó a usar.',
@@ -58,15 +58,15 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Monitoreo y traspaso', d: 'Alertas de deriva y desempeño, documentación y capacitación del equipo que lo operará.' },
       ],
       steps: [
-        { t: 'Acotar', d: 'Definir la decisión que el modelo mejora, la métrica de éxito y los datos disponibles.' },
-        { t: 'Construir', d: 'Preparación de datos, modelado, validación fuera de muestra y revisión de sesgos.' },
-        { t: 'Operar', d: 'Despliegue, monitoreo y entrega al equipo con un periodo de acompañamiento.' },
+        { t: 'Acotar', d: 'Definimos qué decisión queremos mejorar, cómo sabremos si funcionó y qué datos hay.' },
+        { t: 'Construir', d: 'Preparo los datos, entreno el modelo, lo pruebo con datos que no vio y reviso si tiene sesgos.' },
+        { t: 'Operar', d: 'Lo pongo en marcha, lo monitoreo y se lo entrego a tu equipo. Los acompaño un tiempo mientras se acostumbran.' },
       ],
       duration: '6 a 10 semanas por caso', format: 'Remoto con sesiones en Lima', related: 'riesgo-credito',
       faq: [
         { q: '¿Trabajas solo con Azure?', a: 'Es donde tengo más experiencia, pero el enfoque aplica a otras nubes.' },
         { q: '¿Quién mantiene el modelo después?', a: 'Tu equipo. Por eso el traspaso y la documentación son parte del servicio.' },
-        { q: '¿Qué pasa si los datos no alcanzan?', a: 'Lo sabrás en las dos primeras semanas, con una recomendación de qué datos conseguir.' },
+        { q: '¿Qué pasa si los datos no alcanzan?', a: 'Te lo digo en las dos primeras semanas, junto con los datos que convendría conseguir.' },
       ],
     },
     {
@@ -84,9 +84,9 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Política de uso responsable', d: 'Los datos que se pueden usar, lo que siempre revisa una persona y la forma de cumplir la Ley 31814 y su reglamento.' },
       ],
       steps: [
-        { t: 'Descubrir', d: 'Talleres con las áreas para levantar tareas repetitivas y documentos clave.' },
-        { t: 'Pilotear', d: 'Construcción de un piloto pequeño, con evaluación desde el inicio.' },
-        { t: 'Escalar', d: 'Resultados, costos reales y plan para llevarlo a más áreas con control.' },
+        { t: 'Descubrir', d: 'Me reúno con las áreas para ver qué tareas se repiten y qué documentos usan.' },
+        { t: 'Pilotear', d: 'Armo un piloto pequeño y lo evaluamos desde el primer día.' },
+        { t: 'Escalar', d: 'Vemos los resultados y lo que costó de verdad. Con eso decides si conviene llevarlo a más áreas.' },
       ],
       duration: '4 a 6 semanas', format: 'Remoto o en Lima', related: 'rag-ley-datos',
       faq: [
@@ -110,13 +110,13 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Desarrollo del equipo', d: 'Acompañamiento técnico, revisiones de diseño y plan de capacitación.' },
       ],
       steps: [
-        { t: 'Diagnóstico corto', d: 'Dos semanas para entender equipo, proyectos y expectativas.' },
-        { t: 'Plan', d: 'Plan trimestral aprobado con la gerencia.' },
-        { t: 'Ejecución', d: 'Dedicación fija semanal con reporte mensual de resultados.' },
+        { t: 'Diagnóstico corto', d: 'Me tomo dos semanas para conocer al equipo, los proyectos y lo que esperas.' },
+        { t: 'Plan', d: 'Preparo un plan para el trimestre y lo aprobamos con la gerencia.' },
+        { t: 'Ejecución', d: 'Trabajo con ustedes los días acordados y cada mes te muestro cómo vamos.' },
       ],
       duration: 'De 1 a 3 días por semana, desde 3 meses', format: 'Híbrido en Lima o remoto',
       faq: [
-        { q: '¿Es lo mismo que un consultor?', a: 'No. Asumo responsabilidad sobre resultados y equipo, como un líder interno con dedicación parcial.' },
+        { q: '¿Es lo mismo que un consultor?', a: 'No. Respondo por el equipo y por los resultados, como alguien de la casa que trabaja a tiempo parcial.' },
         { q: '¿Puede convertirse en un puesto a tiempo completo?', a: 'Sí, lo podemos conversar si a los dos nos parece conveniente.' },
         { q: '¿Qué pasa al terminar?', a: 'Te dejo un plan y, si lo necesitas, te apoyo a seleccionar a quien asuma el rol.' },
       ],
@@ -138,13 +138,13 @@ export const services: Record<Lang, Service[]> = {
         { t: '90-day roadmap', d: 'What to do first, who does it and how to measure progress. Implementation is scoped separately.' },
       ],
       steps: [
-        { t: 'Understand', d: 'Interviews with business and IT, review of sources, reports and existing policies.' },
-        { t: 'Measure', d: 'Quality tests on real data and a maturity assessment per dimension.' },
-        { t: 'Prioritize', d: 'A workshop with owners to agree the order and the owner of each action.' },
+        { t: 'Understand', d: 'I talk with business and IT, and I review the sources, reports and policies you already have.' },
+        { t: 'Measure', d: 'I test quality on your real data and see what level each part is at.' },
+        { t: 'Prioritize', d: 'We sit down with the people in charge and agree on what goes first and who takes it.' },
       ],
       duration: '2 to 3 weeks', format: 'Remote or in Lima', related: 'morosidad',
       faq: [
-        { q: 'Do I need a written data strategy?', a: 'No. The assessment is what lays the groundwork for that strategy.' },
+        { q: 'Do I need a written data strategy?', a: 'No. The assessment helps you write it.' },
         { q: 'Does it include implementing the fixes?', a: 'No. I give you the plan and, if you need it, we look at the implementation separately.' },
         { q: 'Does it cover Peru’s Personal Data Protection Law?', a: 'Yes. I review how personal data is handled, because it is one of the risk dimensions.' },
       ],
@@ -152,7 +152,7 @@ export const services: Record<Lang, Service[]> = {
     {
       id: 'ml', slug: 'machine-learning-mlops-azure', n: '02', cat: 'Build',
       title: 'Machine Learning & MLOps on Azure',
-      purpose: 'I build the model, put it to work and set up alerts, because data changes and the model drifts.',
+      purpose: 'I build the model and put it to work with you. I also set up alerts, because data changes and over time the model drifts.',
       forWhom: [
         'You have a clear case (risk, collections, churn, demand) and historical data.',
         'There are models in notebooks that nobody ever used.',
@@ -164,15 +164,15 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Monitoring and handover', d: 'Drift and performance alerts, documentation and training for the team that will run it.' },
       ],
       steps: [
-        { t: 'Scope', d: 'Define the decision the model improves, the success metric and the available data.' },
-        { t: 'Build', d: 'Data preparation, modeling, out-of-sample validation and bias review.' },
-        { t: 'Operate', d: 'Deployment, monitoring and handover to the team with a support period.' },
+        { t: 'Scope', d: 'We define which decision we want to improve, how we will know it worked and what data there is.' },
+        { t: 'Build', d: 'I prepare the data, train the model, test it on data it has not seen and check it for bias.' },
+        { t: 'Operate', d: 'I put it to work, monitor it and hand it over to your team. I stay with them for a while as they get used to it.' },
       ],
       duration: '6 to 10 weeks per use case', format: 'Remote with sessions in Lima', related: 'riesgo-credito',
       faq: [
         { q: 'Do you only work with Azure?', a: 'It is where I have the most experience, but the approach applies to other clouds.' },
         { q: 'Who maintains the model afterwards?', a: 'Your team. That is why handover and documentation are part of the service.' },
-        { q: 'What if the data is not enough?', a: 'You will know within the first two weeks, with a recommendation on what data to get.' },
+        { q: 'What if the data is not enough?', a: 'I tell you within the first two weeks, along with the data worth getting.' },
       ],
     },
     {
@@ -190,9 +190,9 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Responsible-use policy', d: 'Which data can be used, what a person reviews and how to comply with Peru’s AI law (Law 31814).' },
       ],
       steps: [
-        { t: 'Discover', d: 'Workshops with each area to surface repetitive tasks and key documents.' },
-        { t: 'Pilot', d: 'Build a small pilot, with evaluation from the start.' },
-        { t: 'Scale', d: 'Results, real costs and a plan to extend it to more areas with control.' },
+        { t: 'Discover', d: 'I meet with each area to see which tasks repeat and which documents they use.' },
+        { t: 'Pilot', d: 'I build a small pilot and we evaluate it from day one.' },
+        { t: 'Scale', d: 'We look at the results and what it really cost. With that you decide whether to take it to more areas.' },
       ],
       duration: '4 to 6 weeks', format: 'Remote or in Lima', related: 'rag-ley-datos',
       faq: [
@@ -216,13 +216,13 @@ export const services: Record<Lang, Service[]> = {
         { t: 'Team development', d: 'Technical coaching, design reviews and a training plan.' },
       ],
       steps: [
-        { t: 'Short assessment', d: 'Two weeks to understand the team, projects and expectations.' },
-        { t: 'Plan', d: 'A quarterly plan approved by management.' },
-        { t: 'Execution', d: 'A fixed weekly commitment with a monthly results report.' },
+        { t: 'Short assessment', d: 'I take two weeks to get to know the team, the projects and what you expect.' },
+        { t: 'Plan', d: 'I prepare a plan for the quarter and we approve it with management.' },
+        { t: 'Execution', d: 'I work with you on the agreed days, and every month I show you how we are doing.' },
       ],
       duration: '1 to 3 days a week, from 3 months', format: 'Hybrid in Lima or remote',
       faq: [
-        { q: 'Is this the same as a consultant?', a: 'No. I take responsibility for results and the team, like an internal leader working part time.' },
+        { q: 'Is this the same as a consultant?', a: 'No. I answer for the team and the results, like someone from the company who works part time.' },
         { q: 'Can it become a full-time role?', a: 'Yes, we can talk about it if it makes sense for both of us.' },
         { q: 'What happens at the end?', a: 'I leave you a plan and, if you need it, I help you choose the person who takes over.' },
       ],

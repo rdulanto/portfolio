@@ -59,16 +59,16 @@ Rules:
 
 const FAIL: Record<Lang, Record<string, string>> = {
   es: {
-    busy: 'Outlier llegó a su límite por ahora. Intenta más tarde o agenda una llamada de 20 minutos.',
-    off: 'Outlier no está disponible ahora. Puedes agendar una llamada de 20 minutos.',
-    bad: 'No pude leer tu mensaje. Intenta de nuevo con una pregunta más corta.',
-    refusal: 'Esa pregunta no la puedo responder aquí. Si quieres, conversémoslo en una llamada.',
+    busy: 'Por ahora llegué a mi límite de respuestas. Prueba más tarde o agenda una llamada de 20 minutos con Ricardo.',
+    off: 'Ahora no estoy disponible. Si quieres, agenda una llamada de 20 minutos con Ricardo.',
+    bad: 'No pude leer tu pregunta. ¿Me la escribes más corta?',
+    refusal: 'Esa pregunta no la puedo responder aquí. Si quieres, consúltasela a Ricardo en una llamada.',
   },
   en: {
-    busy: 'Outlier has reached its limit for now. Try again later or book a 20-minute call.',
-    off: 'Outlier is not available right now. You can book a 20-minute call.',
-    bad: "I couldn't read your message. Please try a shorter question.",
-    refusal: "I can't answer that here. Happy to talk it through on a call.",
+    busy: 'I have reached my limit of answers for now. Try again later or book a 20-minute call with Ricardo.',
+    off: 'I’m not available right now. If you like, book a 20-minute call with Ricardo.',
+    bad: 'I couldn’t read your question. Could you write a shorter one?',
+    refusal: 'I can’t answer that here. If you like, ask Ricardo on a call.',
   },
 };
 
@@ -201,14 +201,14 @@ async function free(env: Env, lang: Lang, turns: Turn[], t: Record<string, strin
 
 const RECADO_FAIL: Record<Lang, Record<string, string>> = {
   es: {
-    bad: 'Revisa los datos: nombre, un correo o perfil de LinkedIn válido, y el mensaje.',
-    busy: 'Recibí muchos recados seguidos. Intenta en un minuto.',
-    off: 'Los recados no están disponibles ahora. Escríbele por LinkedIn o agenda una llamada.',
+    bad: 'Me falta algo para poder responderte. Revisa tu nombre, tu correo o LinkedIn, y el mensaje.',
+    busy: 'Me llegaron varios mensajes seguidos. Espera un minuto y vuelve a enviarlo, por favor.',
+    off: 'El formulario no está funcionando ahora. Escríbeme por LinkedIn o agenda una llamada.',
   },
   en: {
-    bad: 'Please check: your name, a valid email or LinkedIn profile, and the message.',
-    busy: 'Too many messages in a row. Please try again in a minute.',
-    off: 'Messages are not available right now. Reach him on LinkedIn or book a call.',
+    bad: 'I’m missing something to be able to reply. Please check your name, your email or LinkedIn, and the message.',
+    busy: 'I got several messages in a row. Please wait a minute and send it again.',
+    off: 'The form is not working right now. Write to me on LinkedIn or book a call.',
   },
 };
 
